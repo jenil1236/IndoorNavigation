@@ -23,7 +23,10 @@ export function dijkstra(
   for (const n of nodes) adj.set(n.id, []);
   for (const e of edges) {
     adj.get(e.fromId)?.push({ id: e.toId, edgeId: e.id, time: e.travelTime, dist: e.distance });
-    adj.get(e.toId)?.push({ id: e.fromId, edgeId: e.id, time: e.travelTime, dist: e.distance });
+    // only traverse reverse if bidirectional (escalators are one-way)
+    if (e.bidirectional !== false) {
+      adj.get(e.toId)?.push({ id: e.fromId, edgeId: e.id, time: e.travelTime, dist: e.distance });
+    }
   }
 
   const dist   = new Map<string, number>();
@@ -183,14 +186,17 @@ export function generateDirections(
     const floorChange = cur.floorId !== next.floorId;
 
     if (floorChange) {
-      // vertical transition
       const goingUp = (nextFloor?.level ?? 0) > (curFloor?.level ?? 0);
-      const isElevator = cur.nodeType === "elevator" || next.nodeType === "elevator";
+      const edgeType = edge?.type ?? "walk";
       let verb: DirectionVerb;
-      if (isElevator) verb = goingUp ? "take-elevator-up" : "take-elevator-down";
-      else            verb = goingUp ? "take-stairs-up"   : "take-stairs-down";
+      if (edgeType === "elevator")  verb = goingUp ? "take-elevator-up"  : "take-elevator-down";
+      else if (edgeType === "escalator") verb = goingUp ? "take-elevator-up" : "take-elevator-down";
+      else                          verb = goingUp ? "take-stairs-up"    : "take-stairs-down";
 
-      const action = isElevator ? "Take the elevator" : "Take the stairs";
+      const actionMap: Record<string, string> = {
+        elevator: "Take the elevator", escalator: "Take the escalator", stairs: "Take the stairs",
+      };
+      const action = actionMap[edgeType] ?? "Take the stairs";
       const dir    = goingUp ? "up" : "down";
       steps.push({
         verb,

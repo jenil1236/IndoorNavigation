@@ -43,10 +43,10 @@ export default function IndoorEditor() {
 
   const handleObjectClick = useCallback((obj: import("@/types/editor").EditorObject) => {
     if (mode !== "select") return;
-    if (obj.type === "elevator" || obj.type === "staircase") {
+    if (obj.type === "elevator" || obj.type === "staircase" || obj.type === "escalator") {
       setModalTarget({
         kind: "vertical",
-        objectType: obj.type,
+        objectType: obj.type as "elevator" | "staircase" | "escalator",
         xz: [obj.position[0], obj.position[2]],
         currentFloorId: obj.floorId,
       });

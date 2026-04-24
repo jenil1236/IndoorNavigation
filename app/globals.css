@@ -24,3 +24,10 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer components {
+  .input {
+    @apply w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white
+      placeholder:text-white/20 focus:outline-none focus:border-cyan-500/40 transition;
+  }
+}

@@ -1,19 +1,37 @@
-export type ObjectType = "shop" | "elevator" | "staircase";
+// ── Object types ──────────────────────────────────────────────────────────────
+export type ObjectType = "shop" | "elevator" | "staircase" | "escalator" | "gate";
 export type EditorMode = "select" | "addNode" | "addEdge";
 
-export type NodeType =
+// ── Node schema ───────────────────────────────────────────────────────────────
+export type NodeRole =
+  | "junction"    // corridor intersection
+  | "entry"       // entrance / exit point
+  | "connector"   // stairs / elevator / escalator
+  | "poi";        // point of interest (shop, food, etc.)
+
+export type NodeCategory =
   | "shop"
   | "food"
   | "restroom"
   | "elevator"
   | "staircase"
+  | "escalator"
+  | "gate"
   | "entrance"
   | "exit"
-  | "landmark"
-  | "parking"
-  | "info"
   | "security"
+  | "info"
   | "other";
+
+// ── Edge schema ───────────────────────────────────────────────────────────────
+export type EdgeType = "walk" | "stairs" | "elevator" | "escalator";
+
+// ── Core interfaces ───────────────────────────────────────────────────────────
+export interface Floor {
+  id: string;
+  label: string;
+  level: number;
+}
 
 export interface EditorObject {
   id: string;
@@ -21,21 +39,19 @@ export interface EditorObject {
   position: [number, number, number];
   rotation: number;
   floorId: string;
-}
-
-export interface Floor {
-  id: string;
-  label: string;
-  level: number;
+  linkedNodeId?: string;
+  // display metadata
+  name?: string;
+  description?: string;
 }
 
 export interface NavNode {
   id: string;
   position: [number, number, number];
   floorId: string;
-  // metadata
+  role: NodeRole;
+  category: NodeCategory;
   name: string;
-  nodeType: NodeType;
   description?: string;
 }
 
@@ -43,7 +59,16 @@ export interface NavEdge {
   id: string;
   fromId: string;
   toId: string;
-  // metadata
-  distance: number;   // metres
-  travelTime: number; // seconds (walking)
+  type: EdgeType;
+  bidirectional: boolean;
+  distance: number;    // metres
+  travelTime: number;  // seconds
+}
+
+// ── Unified container ─────────────────────────────────────────────────────────
+export interface IndoorMap {
+  floors: Floor[];
+  objects: EditorObject[];
+  nodes: NavNode[];
+  edges: NavEdge[];
 }

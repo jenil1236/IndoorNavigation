@@ -2,10 +2,12 @@
 import { EditorMode, ObjectType } from "@/types/editor";
 import { useEditorStore } from "./useEditorStore";
 
-const ITEMS: { type: ObjectType; label: string; icon: string; color: string; bg: string }[] = [
-  { type: "shop",      label: "Shop",      icon: "🏪", color: "text-blue-400",   bg: "bg-blue-500/10 hover:bg-blue-500/20 border-blue-500/20" },
-  { type: "elevator",  label: "Elevator",  icon: "🛗", color: "text-green-400",  bg: "bg-green-500/10 hover:bg-green-500/20 border-green-500/20" },
-  { type: "staircase", label: "Staircase", icon: "🪜", color: "text-orange-400", bg: "bg-orange-500/10 hover:bg-orange-500/20 border-orange-500/20" },
+const ITEMS: { type: ObjectType; label: string; color: string; bg: string; dot: string }[] = [
+  { type: "shop",      label: "Shop",      color: "text-blue-400",   bg: "bg-blue-500/10 hover:bg-blue-500/20 border-blue-500/20",     dot: "bg-blue-400" },
+  { type: "elevator",  label: "Elevator",  color: "text-green-400",  bg: "bg-green-500/10 hover:bg-green-500/20 border-green-500/20",   dot: "bg-green-400" },
+  { type: "staircase", label: "Staircase", color: "text-orange-400", bg: "bg-orange-500/10 hover:bg-orange-500/20 border-orange-500/20", dot: "bg-orange-400" },
+  { type: "escalator", label: "Escalator", color: "text-violet-400", bg: "bg-violet-500/10 hover:bg-violet-500/20 border-violet-500/20", dot: "bg-violet-400" },
+  { type: "gate",      label: "Gate",      color: "text-red-400",    bg: "bg-red-500/10 hover:bg-red-500/20 border-red-500/20",         dot: "bg-red-400" },
 ];
 
 const FLOOR_CHIP_COLORS = [
@@ -45,169 +47,137 @@ export default function Sidebar({
     deleteFloor, moveFloorUp, moveFloorDown,
   } = useEditorStore();
 
-  // floors are already sorted highest→lowest from the store
-  const sorted = floors;
-
   return (
-    <aside className="w-56 shrink-0 flex flex-col bg-white/5 backdrop-blur-xl border-r border-white/10 select-none overflow-hidden">
+    <aside className="w-56 shrink-0 flex flex-col bg-[#0d0f14] border-r border-white/8 select-none overflow-hidden">
 
       {/* ── Elements ── */}
-      <div className="flex flex-col gap-2 p-4 pb-3">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35 mb-0.5">Elements</p>
-        {ITEMS.map(({ type, label, icon, color, bg }) => (
+      <div className="flex flex-col gap-1.5 p-4 pb-3">
+        <p className="text-[9px] font-semibold uppercase tracking-widest text-white/30 mb-1">Elements</p>
+        {ITEMS.map(({ type, label, color, bg, dot }) => (
           <div
             key={type}
             draggable
             onDragStart={() => onDragStart(type)}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl border cursor-grab active:cursor-grabbing transition-all duration-150 ${bg} hover:scale-[1.03] active:scale-95`}
+            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border cursor-grab active:cursor-grabbing transition-all duration-150 ${bg} hover:scale-[1.02] active:scale-95`}
           >
-            <span className="text-xl">{icon}</span>
+            <span className={`w-2.5 h-2.5 rounded-sm shrink-0 ${dot}`} />
             <div>
-              <p className={`text-sm font-semibold ${color}`}>{label}</p>
-              <p className="text-[10px] text-white/30">drag to place</p>
+              <p className={`text-xs font-semibold ${color}`}>{label}</p>
+              <p className="text-[9px] text-white/25">drag to place</p>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="mx-4 border-t border-white/10" />
+      <div className="mx-4 border-t border-white/8" />
 
       {/* ── Navigation ── */}
-      <div className="flex flex-col gap-2 p-4 pb-3">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35 mb-0.5">Navigation</p>
+      <div className="flex flex-col gap-1.5 p-4 pb-3">
+        <p className="text-[9px] font-semibold uppercase tracking-widest text-white/30 mb-1">Navigation</p>
 
         <button
           onClick={() => onModeChange(mode === "addNode" ? "select" : "addNode")}
-          className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all duration-150
+          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border transition-all duration-150
             ${mode === "addNode"
-              ? "bg-cyan-500/20 border-cyan-400/40 text-cyan-300"
-              : "bg-white/5 border-white/10 text-white/50 hover:bg-cyan-500/10 hover:border-cyan-500/20 hover:text-cyan-400"
-            }`}
+              ? "bg-cyan-500/20 border-cyan-400/35 text-cyan-300"
+              : "bg-white/4 border-white/8 text-white/45 hover:bg-cyan-500/8 hover:border-cyan-500/20 hover:text-cyan-400"}`}
         >
-          <span className="w-3 h-3 rounded-full bg-cyan-400 shrink-0 shadow-[0_0_6px_#22d3ee]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0" />
           <div>
-            <p className="text-sm font-semibold leading-tight">Add Node</p>
-            <p className="text-[10px] text-white/30 leading-tight">click on floor</p>
+            <p className="text-xs font-semibold leading-tight">Add Node</p>
+            <p className="text-[9px] text-white/25 leading-tight">click on floor</p>
           </div>
-          {mode === "addNode" && <span className="ml-auto text-[9px] text-cyan-400/70">active</span>}
+          {mode === "addNode" && <span className="ml-auto text-[9px] text-cyan-400/60">on</span>}
         </button>
 
         <button
           onClick={() => onModeChange(mode === "addEdge" ? "select" : "addEdge")}
-          className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all duration-150
+          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border transition-all duration-150
             ${mode === "addEdge"
-              ? "bg-sky-500/20 border-sky-400/40 text-sky-300"
-              : "bg-white/5 border-white/10 text-white/50 hover:bg-sky-500/10 hover:border-sky-500/20 hover:text-sky-400"
-            }`}
+              ? "bg-sky-500/20 border-sky-400/35 text-sky-300"
+              : "bg-white/4 border-white/8 text-white/45 hover:bg-sky-500/8 hover:border-sky-500/20 hover:text-sky-400"}`}
         >
-          <span className="w-5 h-0.5 bg-sky-400 shrink-0 rounded-full shadow-[0_0_6px_#38bdf8]" />
+          <span className="w-4 h-0.5 bg-sky-400 shrink-0 rounded-full" />
           <div>
-            <p className="text-sm font-semibold leading-tight">Add Edge</p>
-            <p className="text-[10px] text-white/30 leading-tight">click 2 nodes</p>
+            <p className="text-xs font-semibold leading-tight">Add Edge</p>
+            <p className="text-[9px] text-white/25 leading-tight">click 2 nodes</p>
           </div>
-          {mode === "addEdge" && <span className="ml-auto text-[9px] text-sky-400/70">active</span>}
+          {mode === "addEdge" && <span className="ml-auto text-[9px] text-sky-400/60">on</span>}
         </button>
 
-        <div className="flex justify-between text-[9px] text-white/25 px-1 mt-0.5">
-          <span>{navNodes.filter((n) => n.floorId === activeFloorId).length} nodes</span>
-          <span>{navEdges.length} edges total</span>
+        <div className="flex justify-between text-[9px] text-white/20 px-1 mt-0.5">
+          <span>{navNodes.filter((n) => n.floorId === activeFloorId).length} nodes on floor</span>
+          <span>{navEdges.length} edges</span>
         </div>
       </div>
 
-      <div className="mx-4 border-t border-white/10" />
+      <div className="mx-4 border-t border-white/8" />
 
       {/* ── Floors ── */}
-      <div className="flex flex-col flex-1 min-h-0 p-4 pt-3 gap-2">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35 mb-0.5">Floors</p>
+      <div className="flex flex-col flex-1 min-h-0 p-4 pt-3 gap-1.5">
+        <p className="text-[9px] font-semibold uppercase tracking-widest text-white/30 mb-1">Floors</p>
 
-        {/* Add above */}
         <button
           onClick={addFloorAbove}
-          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[11px] font-medium
-            bg-white/5 border border-white/10 text-white/45
-            hover:bg-white/10 hover:text-white/75 transition-all duration-150 active:scale-95"
+          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[10px] font-medium
+            bg-white/4 border border-white/8 text-white/40
+            hover:bg-white/8 hover:text-white/70 transition-all active:scale-95"
         >
-          ＋ Add floor above
+          + Add floor above
         </button>
 
-        {/* Floor list */}
         <div className="flex flex-col gap-1 overflow-y-auto flex-1 min-h-0">
-          {sorted.map((floor, idx) => {
+          {floors.map((floor, idx) => {
             const isActive = floor.id === activeFloorId;
             const count    = objects.filter((o) => o.floorId === floor.id).length;
             const chip     = chipColor(floor.level);
             const canUp    = idx > 0;
-            const canDown  = idx < sorted.length - 1;
+            const canDown  = idx < floors.length - 1;
             const canDel   = floors.length > 1;
 
             return (
               <div
                 key={floor.id}
                 onClick={() => setActiveFloor(floor.id)}
-                className={`
-                  group flex items-center gap-1.5 w-full px-2 py-1.5 rounded-lg cursor-pointer
+                className={`group flex items-center gap-1.5 w-full px-2 py-1.5 rounded-lg cursor-pointer
                   transition-all duration-150 border
-                  ${isActive
-                    ? "border-white/25 bg-white/10"
-                    : "border-transparent hover:bg-white/5 hover:border-white/10"
-                  }
-                `}
+                  ${isActive ? "border-white/20 bg-white/8" : "border-transparent hover:bg-white/4 hover:border-white/8"}`}
               >
-                {/* colour chip */}
-                <span className={`w-6 h-6 rounded flex items-center justify-center text-[10px] font-bold shrink-0 ${chip}`}>
+                <span className={`w-5 h-5 rounded flex items-center justify-center text-[9px] font-bold shrink-0 ${chip}`}>
                   {floor.label}
                 </span>
-
-                {/* name + count */}
                 <div className="flex flex-col min-w-0 flex-1">
-                  <span className={`text-[11px] font-medium truncate leading-tight ${isActive ? "text-white" : "text-white/50"}`}>
+                  <span className={`text-[10px] font-medium truncate leading-tight ${isActive ? "text-white" : "text-white/45"}`}>
                     {floorName(floor.level)}
                   </span>
-                  <span className="text-[9px] text-white/25 leading-tight">{count} item{count !== 1 ? "s" : ""}</span>
+                  <span className="text-[9px] text-white/20 leading-tight">{count} items</span>
                 </div>
-
-                {/* action buttons — always visible on active, visible on hover otherwise */}
                 <div className={`flex items-center gap-0.5 shrink-0 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"} transition-opacity`}>
-                  {/* move up */}
-                  <button
-                    onClick={(e) => { e.stopPropagation(); moveFloorUp(floor.id); }}
-                    disabled={!canUp}
-                    title="Move up"
-                    className={`w-5 h-5 flex items-center justify-center rounded text-[10px]
-                      ${canUp ? "hover:bg-white/15 text-white/50 hover:text-white" : "text-white/15 cursor-not-allowed"}`}
-                  >▲</button>
-
-                  {/* move down */}
-                  <button
-                    onClick={(e) => { e.stopPropagation(); moveFloorDown(floor.id); }}
-                    disabled={!canDown}
-                    title="Move down"
-                    className={`w-5 h-5 flex items-center justify-center rounded text-[10px]
-                      ${canDown ? "hover:bg-white/15 text-white/50 hover:text-white" : "text-white/15 cursor-not-allowed"}`}
-                  >▼</button>
-
-                  {/* delete */}
-                  <button
-                    onClick={(e) => { e.stopPropagation(); if (canDel) deleteFloor(floor.id); }}
-                    disabled={!canDel}
-                    title="Delete floor"
-                    className={`w-5 h-5 flex items-center justify-center rounded text-[10px]
-                      ${canDel ? "hover:bg-red-500/25 text-white/40 hover:text-red-400" : "text-white/15 cursor-not-allowed"}`}
-                  >✕</button>
+                  <button onClick={(e) => { e.stopPropagation(); moveFloorUp(floor.id); }} disabled={!canUp}
+                    className={`w-4 h-4 flex items-center justify-center rounded text-[9px] ${canUp ? "hover:bg-white/12 text-white/40 hover:text-white" : "text-white/12 cursor-not-allowed"}`}>
+                    ▲
+                  </button>
+                  <button onClick={(e) => { e.stopPropagation(); moveFloorDown(floor.id); }} disabled={!canDown}
+                    className={`w-4 h-4 flex items-center justify-center rounded text-[9px] ${canDown ? "hover:bg-white/12 text-white/40 hover:text-white" : "text-white/12 cursor-not-allowed"}`}>
+                    ▼
+                  </button>
+                  <button onClick={(e) => { e.stopPropagation(); if (canDel) deleteFloor(floor.id); }} disabled={!canDel}
+                    className={`w-4 h-4 flex items-center justify-center rounded text-[9px] ${canDel ? "hover:bg-red-500/20 text-white/30 hover:text-red-400" : "text-white/12 cursor-not-allowed"}`}>
+                    ×
+                  </button>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Add below */}
         <button
           onClick={addFloorBelow}
-          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[11px] font-medium
-            bg-white/5 border border-white/10 text-white/45
-            hover:bg-white/10 hover:text-white/75 transition-all duration-150 active:scale-95"
+          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[10px] font-medium
+            bg-white/4 border border-white/8 text-white/40
+            hover:bg-white/8 hover:text-white/70 transition-all active:scale-95"
         >
-          ＋ Add floor below
+          + Add floor below
         </button>
       </div>
     </aside>

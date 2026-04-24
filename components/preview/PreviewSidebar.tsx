@@ -105,7 +105,7 @@ export default function PreviewSidebar({
               {filteredFrom.map((n) => (
                 <button key={n.id} onMouseDown={() => selectFrom(n.id, n.name)}
                   className="w-full text-left px-3 py-2 text-xs text-white/70 hover:bg-white/10 flex items-center gap-2">
-                  <span className="text-white/30 text-[10px] shrink-0">{n.nodeType}</span>
+                  <span className="text-white/30 text-[10px] shrink-0">{n.category}</span>
                   <span className="truncate">{n.name}</span>
                 </button>
               ))}
@@ -130,7 +130,7 @@ export default function PreviewSidebar({
               {filteredTo.map((n) => (
                 <button key={n.id} onMouseDown={() => selectTo(n.id, n.name)}
                   className="w-full text-left px-3 py-2 text-xs text-white/70 hover:bg-white/10 flex items-center gap-2">
-                  <span className="text-white/30 text-[10px] shrink-0">{n.nodeType}</span>
+                  <span className="text-white/30 text-[10px] shrink-0">{n.category}</span>
                   <span className="truncate">{n.name}</span>
                 </button>
               ))}

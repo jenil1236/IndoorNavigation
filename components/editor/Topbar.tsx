@@ -12,59 +12,43 @@ export default function Topbar({ onDelete, onRotate }: TopbarProps) {
   const canRotate = !!selectedId;
 
   return (
-    <header className="h-14 shrink-0 flex items-center justify-between px-5
-      bg-white/5 backdrop-blur-xl border-b border-white/10">
+    <header className="{h-13 shrink-0 flex items-center justify-between px-5
+      bg-[#0d0f14] border-b border-white/8}">
 
-      <div className="flex items-center gap-2">
-        <span className="text-lg">🗺️</span>
-        <span className="text-sm font-semibold text-white/80 tracking-tight">Indoor Map Editor</span>
-        <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/40">
-          {objects.length} object{objects.length !== 1 ? "s" : ""}
+      <div className="flex items-center gap-2.5">
+        <div className="w-5 h-5 rounded bg-blue-500/20 border border-blue-500/30 flex items-center justify-center">
+          <span className="text-blue-400 text-[10px] font-bold">M</span>
+        </div>
+        <span className="text-sm font-semibold text-white/75 tracking-tight">Indoor Map Editor</span>
+        <span className="text-[9px] px-2 py-0.5 rounded-full bg-white/8 text-white/35">
+          {objects.length} objects
         </span>
       </div>
 
-      <div className="flex items-center gap-2">
-        <button
-          onClick={onRotate}
-          disabled={!canRotate}
-          title="Rotate 45° (R)"
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-            ${canRotate
-              ? "bg-violet-500/20 text-violet-400 border border-violet-500/30 hover:bg-violet-500/30 hover:scale-105 active:scale-95"
-              : "bg-white/5 text-white/20 border border-white/10 cursor-not-allowed"}`}
-        >
-          <span>↻</span> Rotate
+      <div className="flex items-center gap-1.5">
+        <button onClick={onRotate} disabled={!canRotate} title="Rotate 45° (R)"
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all
+            ${canRotate ? "bg-violet-500/15 text-violet-400 border border-violet-500/25 hover:bg-violet-500/25" : "bg-white/4 text-white/18 border border-white/8 cursor-not-allowed"}`}>
+          Rotate
         </button>
 
-        <button
-          onClick={onDelete}
-          disabled={!selectedId}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-            ${selectedId
-              ? "bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30 hover:scale-105 active:scale-95"
-              : "bg-white/5 text-white/20 border border-white/10 cursor-not-allowed"}`}
-        >
-          <span>🗑️</span> Delete
+        <button onClick={onDelete} disabled={!selectedId}
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all
+            ${selectedId ? "bg-red-500/15 text-red-400 border border-red-500/25 hover:bg-red-500/25" : "bg-white/4 text-white/18 border border-white/8 cursor-not-allowed"}`}>
+          Delete
         </button>
 
-        <button
-          onClick={clearAll}
-          disabled={objects.length === 0}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-            ${objects.length > 0
-              ? "bg-white/10 text-white/60 border border-white/15 hover:bg-white/15 hover:scale-105 active:scale-95"
-              : "bg-white/5 text-white/20 border border-white/10 cursor-not-allowed"}`}
-        >
-          <span>✕</span> Clear All
+        <button onClick={clearAll} disabled={objects.length === 0}
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all
+            ${objects.length > 0 ? "bg-white/8 text-white/55 border border-white/12 hover:bg-white/12" : "bg-white/4 text-white/18 border border-white/8 cursor-not-allowed"}`}>
+          Clear Floor
         </button>
 
-        <Link
-          href="/preview"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
-            bg-yellow-400/15 border border-yellow-400/25 text-yellow-300
-            hover:bg-yellow-400/25 hover:scale-105 active:scale-95 transition-all duration-150"
-        >
-          🧭 Preview
+        <Link href="/preview"
+          className="px-3 py-1.5 rounded-lg text-xs font-medium
+            bg-amber-400/15 border border-amber-400/25 text-amber-300
+            hover:bg-amber-400/25 transition-all">
+          Preview
         </Link>
       </div>
     </header>
