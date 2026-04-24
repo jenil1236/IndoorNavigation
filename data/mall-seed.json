@@ -1,0 +1,101 @@
+{
+  "floors": [
+    { "id": "floor-g", "label": "G", "level": 0 },
+    { "id": "floor-1", "label": "1", "level": 1 },
+    { "id": "floor-2", "label": "2", "level": 2 }
+  ],
+  "activeFloorId": "floor-g",
+  "objects": [
+    { "id": "g-elv-1",    "type": "elevator",  "position": [-2.5, 0.00, -2.5], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-elv-2",    "type": "elevator",  "position": [ 2.5, 0.00, -2.5], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-elv-3",    "type": "elevator",  "position": [-2.5, 0.00,  2.5], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-elv-4",    "type": "elevator",  "position": [ 2.5, 0.00,  2.5], "rotation": 0,       "floorId": "floor-g" },
+
+    { "id": "g-stair-n",  "type": "staircase", "position": [ 0.0, 0.00, -8.0], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-stair-s",  "type": "staircase", "position": [ 0.0, 0.00,  8.0], "rotation": 3.14159, "floorId": "floor-g" },
+    { "id": "g-stair-w",  "type": "staircase", "position": [-6.0, 0.00,  0.0], "rotation": -1.5708, "floorId": "floor-g" },
+    { "id": "g-stair-e",  "type": "staircase", "position": [ 6.0, 0.00,  0.0], "rotation":  1.5708, "floorId": "floor-g" },
+
+    { "id": "g-sh-n1",    "type": "shop",      "position": [-2.5, 0.00, -4.5], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-sh-n2",    "type": "shop",      "position": [ 2.5, 0.00, -4.5], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-sh-n3",    "type": "shop",      "position": [-2.5, 0.00, -6.5], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-sh-n4",    "type": "shop",      "position": [ 2.5, 0.00, -6.5], "rotation": 0,       "floorId": "floor-g" },
+
+    { "id": "g-sh-s1",    "type": "shop",      "position": [-2.5, 0.00,  4.5], "rotation": 3.14159, "floorId": "floor-g" },
+    { "id": "g-sh-s2",    "type": "shop",      "position": [ 2.5, 0.00,  4.5], "rotation": 3.14159, "floorId": "floor-g" },
+    { "id": "g-sh-s3",    "type": "shop",      "position": [-2.5, 0.00,  6.5], "rotation": 3.14159, "floorId": "floor-g" },
+    { "id": "g-sh-s4",    "type": "shop",      "position": [ 2.5, 0.00,  6.5], "rotation": 3.14159, "floorId": "floor-g" },
+
+    { "id": "g-sh-w1",    "type": "shop",      "position": [-3.5, 0.00, -1.2], "rotation": -1.5708, "floorId": "floor-g" },
+    { "id": "g-sh-w2",    "type": "shop",      "position": [-3.5, 0.00,  1.2], "rotation": -1.5708, "floorId": "floor-g" },
+    { "id": "g-sh-w3",    "type": "shop",      "position": [-5.2, 0.00, -1.2], "rotation": -1.5708, "floorId": "floor-g" },
+    { "id": "g-sh-w4",    "type": "shop",      "position": [-5.2, 0.00,  1.2], "rotation": -1.5708, "floorId": "floor-g" },
+
+    { "id": "g-sh-e1",    "type": "shop",      "position": [ 3.5, 0.00, -1.2], "rotation":  1.5708, "floorId": "floor-g" },
+    { "id": "g-sh-e2",    "type": "shop",      "position": [ 3.5, 0.00,  1.2], "rotation":  1.5708, "floorId": "floor-g" },
+    { "id": "g-sh-e3",    "type": "shop",      "position": [ 5.2, 0.00, -1.2], "rotation":  1.5708, "floorId": "floor-g" },
+    { "id": "g-sh-e4",    "type": "shop",      "position": [ 5.2, 0.00,  1.2], "rotation":  1.5708, "floorId": "floor-g" },
+
+    { "id": "g-anchor-n", "type": "shop",      "position": [ 0.0, 0.00, -9.5], "rotation": 0,       "floorId": "floor-g" },
+    { "id": "g-anchor-s", "type": "shop",      "position": [ 0.0, 0.00,  9.5], "rotation": 3.14159, "floorId": "floor-g" },
+    { "id": "g-anchor-w", "type": "shop",      "position": [-7.5, 0.00,  0.0], "rotation": -1.5708, "floorId": "floor-g" },
+    { "id": "g-anchor-e", "type": "shop",      "position": [ 7.5, 0.00,  0.0], "rotation":  1.5708, "floorId": "floor-g" },
+
+    { "id": "1-elv-1",    "type": "elevator",  "position": [-2.5, 0.75, -2.5], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-elv-2",    "type": "elevator",  "position": [ 2.5, 0.75, -2.5], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-elv-3",    "type": "elevator",  "position": [-2.5, 0.75,  2.5], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-elv-4",    "type": "elevator",  "position": [ 2.5, 0.75,  2.5], "rotation": 0,       "floorId": "floor-1" },
+
+    { "id": "1-stair-n",  "type": "staircase", "position": [ 0.0, 0.75, -8.0], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-stair-s",  "type": "staircase", "position": [ 0.0, 0.75,  8.0], "rotation": 3.14159, "floorId": "floor-1" },
+    { "id": "1-stair-w",  "type": "staircase", "position": [-6.0, 0.75,  0.0], "rotation": -1.5708, "floorId": "floor-1" },
+    { "id": "1-stair-e",  "type": "staircase", "position": [ 6.0, 0.75,  0.0], "rotation":  1.5708, "floorId": "floor-1" },
+
+    { "id": "1-sh-n1",    "type": "shop",      "position": [-2.5, 0.75, -4.5], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-sh-n2",    "type": "shop",      "position": [ 2.5, 0.75, -4.5], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-sh-n3",    "type": "shop",      "position": [-2.5, 0.75, -6.5], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-sh-n4",    "type": "shop",      "position": [ 2.5, 0.75, -6.5], "rotation": 0,       "floorId": "floor-1" },
+
+    { "id": "1-sh-s1",    "type": "shop",      "position": [-2.5, 0.75,  4.5], "rotation": 3.14159, "floorId": "floor-1" },
+    { "id": "1-sh-s2",    "type": "shop",      "position": [ 2.5, 0.75,  4.5], "rotation": 3.14159, "floorId": "floor-1" },
+    { "id": "1-sh-s3",    "type": "shop",      "position": [-2.5, 0.75,  6.5], "rotation": 3.14159, "floorId": "floor-1" },
+    { "id": "1-sh-s4",    "type": "shop",      "position": [ 2.5, 0.75,  6.5], "rotation": 3.14159, "floorId": "floor-1" },
+
+    { "id": "1-sh-w1",    "type": "shop",      "position": [-3.5, 0.75, -1.2], "rotation": -1.5708, "floorId": "floor-1" },
+    { "id": "1-sh-w2",    "type": "shop",      "position": [-3.5, 0.75,  1.2], "rotation": -1.5708, "floorId": "floor-1" },
+    { "id": "1-sh-w3",    "type": "shop",      "position": [-5.2, 0.75, -1.2], "rotation": -1.5708, "floorId": "floor-1" },
+    { "id": "1-sh-w4",    "type": "shop",      "position": [-5.2, 0.75,  1.2], "rotation": -1.5708, "floorId": "floor-1" },
+
+    { "id": "1-sh-e1",    "type": "shop",      "position": [ 3.5, 0.75, -1.2], "rotation":  1.5708, "floorId": "floor-1" },
+    { "id": "1-sh-e2",    "type": "shop",      "position": [ 3.5, 0.75,  1.2], "rotation":  1.5708, "floorId": "floor-1" },
+    { "id": "1-sh-e3",    "type": "shop",      "position": [ 5.2, 0.75, -1.2], "rotation":  1.5708, "floorId": "floor-1" },
+    { "id": "1-sh-e4",    "type": "shop",      "position": [ 5.2, 0.75,  1.2], "rotation":  1.5708, "floorId": "floor-1" },
+
+    { "id": "1-anchor-n", "type": "shop",      "position": [ 0.0, 0.75, -9.5], "rotation": 0,       "floorId": "floor-1" },
+    { "id": "1-anchor-s", "type": "shop",      "position": [ 0.0, 0.75,  9.5], "rotation": 3.14159, "floorId": "floor-1" },
+    { "id": "1-anchor-w", "type": "shop",      "position": [-7.5, 0.75,  0.0], "rotation": -1.5708, "floorId": "floor-1" },
+    { "id": "1-anchor-e", "type": "shop",      "position": [ 7.5, 0.75,  0.0], "rotation":  1.5708, "floorId": "floor-1" },
+
+    { "id": "2-elv-1",    "type": "elevator",  "position": [-2.5, 1.50, -2.5], "rotation": 0,       "floorId": "floor-2" },
+    { "id": "2-elv-2",    "type": "elevator",  "position": [ 2.5, 1.50, -2.5], "rotation": 0,       "floorId": "floor-2" },
+    { "id": "2-elv-3",    "type": "elevator",  "position": [-2.5, 1.50,  2.5], "rotation": 0,       "floorId": "floor-2" },
+    { "id": "2-elv-4",    "type": "elevator",  "position": [ 2.5, 1.50,  2.5], "rotation": 0,       "floorId": "floor-2" },
+
+    { "id": "2-stair-n",  "type": "staircase", "position": [ 0.0, 1.50, -8.0], "rotation": 0,       "floorId": "floor-2" },
+    { "id": "2-stair-s",  "type": "staircase", "position": [ 0.0, 1.50,  8.0], "rotation": 3.14159, "floorId": "floor-2" },
+    { "id": "2-stair-w",  "type": "staircase", "position": [-6.0, 1.50,  0.0], "rotation": -1.5708, "floorId": "floor-2" },
+    { "id": "2-stair-e",  "type": "staircase", "position": [ 6.0, 1.50,  0.0], "rotation":  1.5708, "floorId": "floor-2" },
+
+    { "id": "2-sh-n1",    "type": "shop",      "position": [-2.5, 1.50, -5.5], "rotation": 0,       "floorId": "floor-2" },
+    { "id": "2-sh-n2",    "type": "shop",      "position": [ 2.5, 1.50, -5.5], "rotation": 0,       "floorId": "floor-2" },
+    { "id": "2-sh-s1",    "type": "shop",      "position": [-2.5, 1.50,  5.5], "rotation": 3.14159, "floorId": "floor-2" },
+    { "id": "2-sh-s2",    "type": "shop",      "position": [ 2.5, 1.50,  5.5], "rotation": 3.14159, "floorId": "floor-2" },
+    { "id": "2-sh-w1",    "type": "shop",      "position": [-4.5, 1.50,  0.0], "rotation": -1.5708, "floorId": "floor-2" },
+    { "id": "2-sh-e1",    "type": "shop",      "position": [ 4.5, 1.50,  0.0], "rotation":  1.5708, "floorId": "floor-2" },
+
+    { "id": "2-anchor-n", "type": "shop",      "position": [ 0.0, 1.50, -9.5], "rotation": 0,       "floorId": "floor-2" },
+    { "id": "2-anchor-s", "type": "shop",      "position": [ 0.0, 1.50,  9.5], "rotation": 3.14159, "floorId": "floor-2" },
+    { "id": "2-anchor-w", "type": "shop",      "position": [-7.5, 1.50,  0.0], "rotation": -1.5708, "floorId": "floor-2" },
+    { "id": "2-anchor-e", "type": "shop",      "position": [ 7.5, 1.50,  0.0], "rotation":  1.5708, "floorId": "floor-2" }
+  ]
+}

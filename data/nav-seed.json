@@ -1,0 +1,48 @@
+{
+  "navNodes": [
+    { "id": "n-g-center",   "position": [0, 0, 0],       "floorId": "floor-g", "name": "Central Junction",     "nodeType": "landmark", "description": "Main crossroads" },
+    { "id": "n-g-north",    "position": [0, 0, -6],      "floorId": "floor-g", "name": "North Corridor",       "nodeType": "landmark", "description": "" },
+    { "id": "n-g-south",    "position": [0, 0, 6],       "floorId": "floor-g", "name": "South Corridor",       "nodeType": "landmark", "description": "" },
+    { "id": "n-g-west",     "position": [-4, 0, 0],      "floorId": "floor-g", "name": "West Wing",            "nodeType": "landmark", "description": "" },
+    { "id": "n-g-east",     "position": [4, 0, 0],       "floorId": "floor-g", "name": "East Wing",            "nodeType": "landmark", "description": "" },
+    { "id": "n-g-elv1",     "position": [-2.5, 0, -2.5], "floorId": "floor-g", "name": "🛗 Elevator NW — Ground", "nodeType": "elevator", "description": "Elevator access on Ground" },
+    { "id": "n-g-stair-n",  "position": [0, 0, -8],      "floorId": "floor-g", "name": "🪜 Staircase North — Ground", "nodeType": "staircase", "description": "Staircase access on Ground" },
+    { "id": "n-g-shop1",    "position": [-2.5, 0, -4.5], "floorId": "floor-g", "name": "Nike Store",           "nodeType": "shop", "description": "Sportswear" },
+    { "id": "n-g-shop2",    "position": [2.5, 0, 4.5],   "floorId": "floor-g", "name": "Starbucks",            "nodeType": "food", "description": "Coffee shop" },
+
+    { "id": "n-1-center",   "position": [0, 0.75, 0],       "floorId": "floor-1", "name": "Central Junction F1",  "nodeType": "landmark", "description": "" },
+    { "id": "n-1-north",    "position": [0, 0.75, -6],      "floorId": "floor-1", "name": "North Corridor F1",    "nodeType": "landmark", "description": "" },
+    { "id": "n-1-elv1",     "position": [-2.5, 0.75, -2.5], "floorId": "floor-1", "name": "🛗 Elevator NW — Floor 1", "nodeType": "elevator", "description": "Elevator access on Floor 1" },
+    { "id": "n-1-stair-n",  "position": [0, 0.75, -8],      "floorId": "floor-1", "name": "🪜 Staircase North — Floor 1", "nodeType": "staircase", "description": "Staircase access on Floor 1" },
+    { "id": "n-1-shop1",    "position": [-2.5, 0.75, -4.5], "floorId": "floor-1", "name": "Zara",                 "nodeType": "shop", "description": "Fashion" },
+
+    { "id": "n-2-center",   "position": [0, 1.5, 0],       "floorId": "floor-2", "name": "Central Junction F2",  "nodeType": "landmark", "description": "" },
+    { "id": "n-2-elv1",     "position": [-2.5, 1.5, -2.5], "floorId": "floor-2", "name": "🛗 Elevator NW — Floor 2", "nodeType": "elevator", "description": "Elevator access on Floor 2" },
+    { "id": "n-2-stair-n",  "position": [0, 1.5, -8],      "floorId": "floor-2", "name": "🪜 Staircase North — Floor 2", "nodeType": "staircase", "description": "Staircase access on Floor 2" },
+    { "id": "n-2-food",     "position": [0, 1.5, -5.5],    "floorId": "floor-2", "name": "Food Court",           "nodeType": "food", "description": "Multiple restaurants" }
+  ],
+  "navEdges": [
+    { "id": "e-g-c-n",   "fromId": "n-g-center", "toId": "n-g-north",    "distance": 24, "travelTime": 17 },
+    { "id": "e-g-c-s",   "fromId": "n-g-center", "toId": "n-g-south",    "distance": 24, "travelTime": 17 },
+    { "id": "e-g-c-w",   "fromId": "n-g-center", "toId": "n-g-west",     "distance": 16, "travelTime": 11 },
+    { "id": "e-g-c-e",   "fromId": "n-g-center", "toId": "n-g-east",     "distance": 16, "travelTime": 11 },
+    { "id": "e-g-c-elv", "fromId": "n-g-center", "toId": "n-g-elv1",     "distance": 4,  "travelTime": 3 },
+    { "id": "e-g-n-st",  "fromId": "n-g-north",  "toId": "n-g-stair-n",  "distance": 8,  "travelTime": 6 },
+    { "id": "e-g-n-sh1", "fromId": "n-g-north",  "toId": "n-g-shop1",    "distance": 6,  "travelTime": 4 },
+    { "id": "e-g-s-sh2", "fromId": "n-g-south",  "toId": "n-g-shop2",    "distance": 6,  "travelTime": 4 },
+
+    { "id": "e-1-c-n",   "fromId": "n-1-center", "toId": "n-1-north",    "distance": 24, "travelTime": 17 },
+    { "id": "e-1-c-elv", "fromId": "n-1-center", "toId": "n-1-elv1",     "distance": 4,  "travelTime": 3 },
+    { "id": "e-1-n-st",  "fromId": "n-1-north",  "toId": "n-1-stair-n",  "distance": 8,  "travelTime": 6 },
+    { "id": "e-1-n-sh1", "fromId": "n-1-north",  "toId": "n-1-shop1",    "distance": 6,  "travelTime": 4 },
+
+    { "id": "e-2-c-elv", "fromId": "n-2-center", "toId": "n-2-elv1",     "distance": 4,  "travelTime": 3 },
+    { "id": "e-2-c-st",  "fromId": "n-2-center", "toId": "n-2-stair-n",  "distance": 32, "travelTime": 23 },
+    { "id": "e-2-c-food","fromId": "n-2-center", "toId": "n-2-food",     "distance": 22, "travelTime": 16 },
+
+    { "id": "e-v-elv-g1", "fromId": "n-g-elv1",     "toId": "n-1-elv1",     "distance": 3,  "travelTime": 6 },
+    { "id": "e-v-elv-12", "fromId": "n-1-elv1",     "toId": "n-2-elv1",     "distance": 3,  "travelTime": 6 },
+    { "id": "e-v-st-g1",  "fromId": "n-g-stair-n",  "toId": "n-1-stair-n",  "distance": 3,  "travelTime": 6 },
+    { "id": "e-v-st-12",  "fromId": "n-1-stair-n",  "toId": "n-2-stair-n",  "distance": 3,  "travelTime": 6 }
+  ]
+}
