@@ -1,628 +1,860 @@
 {
-  "version": "4.1",
+  "version": "4.2",
   "metadata": {
     "last_updated": "2026-04-25",
-    "mall_name": "Grand Mall",
-    "currency": "USD",
-    "timezone": "America/New_York"
+    "mall_name": "Kempegowda International Airport T2",
+    "currency": "INR",
+    "timezone": "Asia/Kolkata"
   },
   "floors": [
     {
       "id": "Ground Floor",
       "label": "Ground Floor",
       "level": 0,
-      "description": "Main entrance, food court, ground level shops"
+      "description": "Main Concourse"
     },
     {
       "id": "First Floor",
       "label": "First Floor",
       "level": 1,
-      "description": "Fashion, electronics, lounges"
+      "description": "Lounges & Airline Offices"
     },
     {
       "id": "Second Floor",
       "label": "Second Floor",
       "level": 2,
-      "description": "Entertainment, business center, sky lounge"
+      "description": "Entertainment & Sky Lounge"
     }
   ],
   "nodes": [
     {
       "id": "N1",
       "position": [
+        22,
         0,
-        0,
-        0
+        31
       ],
       "floorId": "Ground Floor",
-      "role": "entry",
-      "category": "entrance",
-      "description": "Main entrance for all visitors",
-      "aliases": [
-        "entry",
-        "main entrance",
-        "door",
-        "entrance"
-      ]
+      "role": "poi",
+      "category": "food",
+      "name": "Coffee Tea & Spices",
+      "description": "Gourmet coffee and teas"
     },
     {
       "id": "N2",
       "position": [
-        15,
+        50,
         0,
-        10
+        40
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "food_court",
-      "name": "Food Court",
-      "description": "Main food court with multiple vendors",
-      "aliases": [
-        "food court",
-        "dining",
-        "food"
-      ],
-      "tags": [
-        "food",
-        "dining",
-        "restaurants"
-      ],
-      "subcategory": "dining",
-      "operating_hours": {
-        "weekday": "8:00-22:00",
-        "weekend": "8:00-23:00"
-      }
+      "category": "retail",
+      "name": "Sunglass Hut",
+      "description": "Designer sunglasses"
     },
     {
       "id": "N3",
       "position": [
-        30,
+        75,
         0,
-        20
+        35
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "restaurant",
-      "name": "Shake Shack",
-      "description": "Famous burgers, shakes and fries",
-      "aliases": [
-        "shake shack",
-        "burger",
-        "shakes"
-      ]
+      "category": "food",
+      "name": "Krispy Kreme",
+      "description": "Fresh donuts and coffee"
     },
     {
       "id": "N4",
       "position": [
-        50,
+        102,
         0,
-        10
+        60
       ],
       "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse",
-      "description": "Central junction connecting all ground floor zones",
-      "aliases": [
-        "hub",
-        "center",
-        "junction"
-      ]
+      "role": "poi",
+      "category": "security",
+      "name": "International Security",
+      "description": "Security and immigration check"
     },
     {
       "id": "N5",
       "position": [
-        45,
+        129,
         0,
         35
       ],
       "floorId": "Ground Floor",
-      "role": "connector",
-      "category": "staircase",
-      "description": "Staircase connecting Ground and First Floor"
+      "role": "poi",
+      "category": "food",
+      "name": "Mithas",
+      "description": "Traditional Indian sweets"
     },
     {
       "id": "N6",
       "position": [
-        45,
+        132,
         0,
-        35
+        50
       ],
-      "floorId": "First Floor",
-      "role": "connector",
-      "category": "staircase",
-      "description": "Staircase connecting Ground and First Floor"
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "retail",
+      "name": "Forest Essential",
+      "description": "Luxury Ayurvedic beauty products"
     },
     {
       "id": "N7",
       "position": [
-        60,
+        182,
         0,
-        10
+        30
       ],
       "floorId": "Ground Floor",
-      "role": "connector",
-      "category": "elevator",
-      "description": "Main elevator serving all floors"
+      "role": "poi",
+      "category": "bar",
+      "name": "BAR 380",
+      "description": "Premium drinks and cocktails"
     },
     {
       "id": "N8",
       "position": [
-        60,
+        45,
         0,
-        10
+        15
       ],
-      "floorId": "First Floor",
-      "role": "connector",
-      "category": "elevator",
-      "description": "Main elevator serving all floors"
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "gate",
+      "name": "Gate 12",
+      "description": "Boarding gate 12"
     },
     {
       "id": "N9",
       "position": [
-        60,
+        240,
         0,
-        10
+        30
       ],
-      "floorId": "Second Floor",
-      "role": "connector",
-      "category": "elevator",
-      "description": "Main elevator serving all floors"
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "gate",
+      "name": "Gate 40",
+      "description": "Boarding gate 40"
     },
     {
       "id": "N10",
       "position": [
-        20,
+        15,
         0,
-        5
+        50
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "atm",
-      "name": "ATM",
-      "description": "24/7 ATM — no foreign transaction fees",
-      "aliases": [
-        "atm",
-        "cash",
-        "money"
-      ]
+      "category": "info",
+      "name": "Care by BLR",
+      "description": "Information & Assistance"
     },
     {
       "id": "N11",
       "position": [
-        35,
+        70,
         0,
-        5
+        50
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "restroom",
-      "name": "Restroom — Ground Floor",
-      "description": "Restroom with family changing area",
-      "aliases": [
-        "toilet",
-        "washroom",
-        "bathroom",
-        "wc"
-      ],
-      "accessibility": {
-        "wheelchair": true,
-        "family": true
-      }
+      "category": "info",
+      "name": "Care by BLR",
+      "description": "Information & Assistance"
     },
     {
       "id": "N12",
       "position": [
-        20,
+        35,
         0,
-        30
+        50
       ],
-      "floorId": "First Floor",
-      "role": "junction",
-      "category": "shopping",
-      "description": "Main junction on first floor"
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "family",
+      "name": "Seating",
+      "description": "Rest area"
     },
     {
       "id": "N13",
       "position": [
-        35,
+        60,
         0,
-        20
+        55
       ],
-      "floorId": "First Floor",
+      "floorId": "Ground Floor",
       "role": "poi",
-      "category": "electronics",
-      "name": "Apple Store",
-      "description": "Apple products and accessories",
-      "aliases": [
-        "apple",
-        "iphone",
-        "macbook",
-        "ipad"
-      ]
+      "category": "family",
+      "name": "Seating",
+      "description": "Rest area"
     },
     {
       "id": "N14",
       "position": [
-        50,
+        135,
         0,
-        20
+        25
       ],
-      "floorId": "First Floor",
+      "floorId": "Ground Floor",
       "role": "poi",
-      "category": "luxury",
-      "name": "Chanel Boutique",
-      "description": "High-end fashion, handbags and perfumes",
-      "aliases": [
-        "chanel",
-        "luxury",
-        "designer",
-        "handbags"
-      ]
+      "category": "family",
+      "name": "Seating",
+      "description": "Rest area"
     },
     {
       "id": "N15",
       "position": [
-        25,
+        160,
         0,
-        40
+        35
       ],
-      "floorId": "Second Floor",
+      "floorId": "Ground Floor",
       "role": "poi",
-      "category": "lounge",
-      "name": "Sky Club Lounge",
-      "description": "Premium lounge with complimentary food and drinks",
-      "aliases": [
-        "lounge",
-        "sky club",
-        "premium lounge"
-      ]
+      "category": "family",
+      "name": "Seating",
+      "description": "Rest area"
     },
     {
       "id": "N16",
       "position": [
-        40,
+        220,
         0,
-        40
+        25
       ],
-      "floorId": "Second Floor",
+      "floorId": "Ground Floor",
       "role": "poi",
-      "category": "business",
-      "name": "Business Center",
-      "description": "Workstations, printers, meeting rooms",
-      "aliases": [
-        "business center",
-        "work",
-        "meeting",
-        "office"
-      ]
+      "category": "family",
+      "name": "Seating",
+      "description": "Rest area"
     },
     {
       "id": "N17",
       "position": [
-        10,
+        100,
         0,
-        20
+        15
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "smoking",
-      "name": "Smoking Room",
-      "description": "Designated indoor smoking area",
-      "aliases": [
-        "smoking",
-        "smoke",
-        "cigarette"
-      ]
+      "category": "medical",
+      "name": "Emergency Exit",
+      "description": "Emergency stairs"
     },
     {
       "id": "N18",
       "position": [
-        45,
+        155,
         0,
-        35
+        40
+      ],
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "medical",
+      "name": "Emergency Exit",
+      "description": "Emergency stairs"
+    },
+    {
+      "id": "N19",
+      "position": [
+        25,
+        0,
+        15
+      ],
+      "floorId": "Ground Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator",
+      "description": "Vertical Transport"
+    },
+    {
+      "id": "N20",
+      "position": [
+        25,
+        0,
+        15
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator (F1)"
+    },
+    {
+      "id": "N21",
+      "position": [
+        65,
+        0,
+        15
+      ],
+      "floorId": "Ground Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator",
+      "description": "Vertical Transport"
+    },
+    {
+      "id": "N22",
+      "position": [
+        65,
+        0,
+        15
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator (F1)"
+    },
+    {
+      "id": "N23",
+      "position": [
+        85,
+        0,
+        15
+      ],
+      "floorId": "Ground Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator",
+      "description": "Vertical Transport"
+    },
+    {
+      "id": "N24",
+      "position": [
+        85,
+        0,
+        15
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator (F1)"
+    },
+    {
+      "id": "N25",
+      "position": [
+        230,
+        0,
+        22
+      ],
+      "floorId": "Ground Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator",
+      "description": "Vertical Transport"
+    },
+    {
+      "id": "N26",
+      "position": [
+        230,
+        0,
+        22
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator (F1)"
+    },
+    {
+      "id": "N27",
+      "position": [
+        15,
+        0,
+        15
+      ],
+      "floorId": "Ground Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator",
+      "description": "Vertical Transport"
+    },
+    {
+      "id": "N28",
+      "position": [
+        15,
+        0,
+        15
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator (F1)"
+    },
+    {
+      "id": "N29",
+      "position": [
+        15,
+        0,
+        15
       ],
       "floorId": "Second Floor",
       "role": "connector",
-      "category": "staircase",
-      "description": "Staircase connecting First and Second Floor"
+      "category": "elevator",
+      "name": "Elevator (F2)"
     },
     {
-      "id": "O3",
+      "id": "N30",
       "position": [
-        30,
+        190,
         0,
-        20
+        22
       ],
       "floorId": "Ground Floor",
-      "role": "poi",
-      "category": "restaurant",
-      "name": "Shake Shack",
-      "description": "Famous burgers, shakes and fries",
-      "aliases": [
-        "shake shack",
-        "burger",
-        "shakes"
-      ],
-      "tags": [
-        "burgers",
-        "fast casual",
-        "american"
-      ],
-      "operating_hours": {
-        "weekday": "8:00-22:00",
-        "weekend": "8:00-21:00"
-      },
-      "offers": [
-        {
-          "id": "OFFER_O3_001",
-          "title": "ShackBurger Combo",
-          "description": "ShackBurger + fries + drink for $12.99",
-          "discount": "15%",
-          "valid_from": "2026-04-01",
-          "valid_till": "2026-05-15",
-          "priority": "high",
-          "terms": [
-            "No substitutions",
-            "Limited time"
-          ]
-        }
-      ]
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator",
+      "description": "Vertical Transport"
     },
     {
-      "id": "O4",
+      "id": "N31",
       "position": [
-        20,
+        190,
         0,
-        5
-      ],
-      "floorId": "Ground Floor",
-      "role": "poi",
-      "category": "atm",
-      "name": "ATM",
-      "description": "24/7 ATM — no foreign transaction fees",
-      "aliases": [
-        "atm",
-        "cash",
-        "money"
-      ]
-    },
-    {
-      "id": "O5",
-      "position": [
-        10,
-        0,
-        20
-      ],
-      "floorId": "Ground Floor",
-      "role": "poi",
-      "category": "smoking",
-      "name": "Smoking Room",
-      "description": "Designated indoor smoking area",
-      "aliases": [
-        "smoking",
-        "smoke",
-        "cigarette"
-      ]
-    },
-    {
-      "id": "O8",
-      "position": [
-        35,
-        0,
-        5
-      ],
-      "floorId": "Ground Floor",
-      "role": "poi",
-      "category": "restroom",
-      "name": "Restroom",
-      "description": "Restroom with family changing area",
-      "aliases": [
-        "toilet",
-        "washroom",
-        "bathroom"
-      ]
-    },
-    {
-      "id": "O10",
-      "position": [
-        35,
-        0,
-        20
+        22
       ],
       "floorId": "First Floor",
-      "role": "poi",
-      "category": "electronics",
-      "name": "Apple Store",
-      "description": "Apple products and accessories",
-      "aliases": [
-        "apple",
-        "iphone",
-        "macbook"
-      ],
-      "offers": [
-        {
-          "id": "OFFER_O10_001",
-          "title": "Education Pricing",
-          "description": "10% off MacBooks for students",
-          "discount": "10%",
-          "valid_from": "2026-01-01",
-          "valid_till": "2026-09-30",
-          "priority": "high",
-          "terms": [
-            "Student ID required"
-          ]
-        }
-      ]
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator (F1)"
     },
     {
-      "id": "O11",
+      "id": "N32",
       "position": [
-        50,
+        190,
         0,
-        20
+        22
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator (F2)"
+    },
+    {
+      "id": "N33",
+      "position": [
+        205,
+        0,
+        22
+      ],
+      "floorId": "Ground Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator",
+      "description": "Vertical Transport"
+    },
+    {
+      "id": "N34",
+      "position": [
+        205,
+        0,
+        22
       ],
       "floorId": "First Floor",
-      "role": "poi",
-      "category": "luxury",
-      "name": "Chanel Boutique",
-      "description": "High-end fashion, handbags and perfumes",
-      "aliases": [
-        "chanel",
-        "luxury",
-        "designer"
-      ],
-      "offers": [
-        {
-          "id": "OFFER_O11_001",
-          "title": "Complimentary Personal Shopping",
-          "description": "Free personal styling session with purchase",
-          "discount": "service",
-          "valid_from": "2026-04-01",
-          "valid_till": "2026-06-01",
-          "priority": "medium",
-          "terms": [
-            "By appointment only",
-            "Minimum spend $500"
-          ]
-        }
-      ]
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator (F1)"
     },
     {
-      "id": "O15",
+      "id": "N35",
+      "position": [
+        205,
+        0,
+        22
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator (F2)"
+    },
+    {
+      "id": "N36",
       "position": [
         25,
         0,
         40
       ],
-      "floorId": "Second Floor",
+      "floorId": "First Floor",
       "role": "poi",
       "category": "lounge",
-      "name": "Sky Club Lounge",
-      "description": "Premium lounge with complimentary food and drinks",
-      "aliases": [
-        "lounge",
-        "sky club"
-      ],
-      "offers": [
-        {
-          "id": "OFFER_O15_001",
-          "title": "Happy Hour 4-7 PM",
-          "description": "$5 beers, $8 wines, $10 cocktails",
-          "discount": "30-50%",
-          "valid_from": "2026-04-01",
-          "valid_till": "2026-12-31",
-          "priority": "high",
-          "terms": [
-            "Daily 4-7 PM"
-          ]
-        }
-      ]
+      "name": "VIP Lounge",
+      "description": "Exclusive lounge area"
     },
     {
-      "id": "O16",
+      "id": "N37",
       "position": [
-        40,
+        90,
+        0,
+        45
+      ],
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Duty Free",
+      "description": "Tax free shopping"
+    },
+    {
+      "id": "N38",
+      "position": [
+        145,
         0,
         40
       ],
-      "floorId": "Second Floor",
+      "floorId": "First Floor",
       "role": "poi",
       "category": "business",
-      "name": "Business Center",
-      "description": "Workstations, printers, meeting rooms",
-      "aliases": [
-        "business center",
-        "work",
-        "meeting"
-      ]
+      "name": "Airline Office",
+      "description": "Customer support and booking"
+    },
+    {
+      "id": "N39",
+      "position": [
+        90,
+        0,
+        50
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "entertainment",
+      "name": "Terminal Cinema",
+      "description": "Movie theater for layovers"
+    },
+    {
+      "id": "N40",
+      "position": [
+        155,
+        0,
+        45
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "Sky Lounge",
+      "description": "Premium skyline view lounge"
+    },
+    {
+      "id": "N41",
+      "position": [
+        15,
+        0,
+        25
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N42",
+      "position": [
+        30,
+        0,
+        25
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N43",
+      "position": [
+        50,
+        0,
+        25
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N44",
+      "position": [
+        70,
+        0,
+        25
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N45",
+      "position": [
+        90,
+        0,
+        25
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N46",
+      "position": [
+        110,
+        0,
+        25
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N47",
+      "position": [
+        130,
+        0,
+        25
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N48",
+      "position": [
+        150,
+        0,
+        30
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N49",
+      "position": [
+        180,
+        0,
+        35
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N50",
+      "position": [
+        210,
+        0,
+        35
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N51",
+      "position": [
+        230,
+        0,
+        35
+      ],
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N52",
+      "position": [
+        15,
+        0,
+        25
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N53",
+      "position": [
+        65,
+        0,
+        25
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N54",
+      "position": [
+        90,
+        0,
+        25
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N55",
+      "position": [
+        145,
+        0,
+        25
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N56",
+      "position": [
+        190,
+        0,
+        25
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N57",
+      "position": [
+        230,
+        0,
+        25
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N58",
+      "position": [
+        15,
+        0,
+        25
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N59",
+      "position": [
+        90,
+        0,
+        25
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N60",
+      "position": [
+        155,
+        0,
+        25
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N61",
+      "position": [
+        190,
+        0,
+        25
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
     }
   ],
   "edges": [
     {
       "id": "E1",
-      "fromId": "N1",
-      "toId": "N2",
-      "type": "walk",
+      "fromId": "N19",
+      "toId": "N20",
+      "type": "staircase",
       "bidirectional": true,
-      "distance_meters": 18,
-      "travel_time_seconds": 22
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E2",
-      "fromId": "N2",
-      "toId": "N3",
-      "type": "walk",
+      "fromId": "N21",
+      "toId": "N22",
+      "type": "staircase",
       "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 25
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E3",
-      "fromId": "N2",
-      "toId": "N4",
-      "type": "walk",
+      "fromId": "N23",
+      "toId": "N24",
+      "type": "staircase",
       "bidirectional": true,
-      "distance_meters": 25,
-      "travel_time_seconds": 30
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E4",
-      "fromId": "N4",
-      "toId": "N5",
-      "type": "walk",
+      "fromId": "N25",
+      "toId": "N26",
+      "type": "staircase",
       "bidirectional": true,
-      "distance_meters": 10,
-      "travel_time_seconds": 12
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E5",
-      "fromId": "N4",
-      "toId": "N7",
-      "type": "walk",
+      "fromId": "N27",
+      "toId": "N28",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 12,
-      "travel_time_seconds": 14
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E6",
-      "fromId": "N1",
-      "toId": "N10",
-      "type": "walk",
+      "fromId": "N28",
+      "toId": "N29",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 22,
-      "travel_time_seconds": 26
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E7",
-      "fromId": "N2",
-      "toId": "N11",
-      "type": "walk",
+      "fromId": "N30",
+      "toId": "N31",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 18,
-      "travel_time_seconds": 22
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E8",
-      "fromId": "N1",
-      "toId": "N17",
-      "type": "walk",
+      "fromId": "N31",
+      "toId": "N32",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 12,
+      "distance_meters": 4,
       "travel_time_seconds": 15
     },
     {
       "id": "E9",
-      "fromId": "N5",
-      "toId": "N6",
-      "type": "stairs",
+      "fromId": "N33",
+      "toId": "N34",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 6,
-      "travel_time_seconds": 20
+      "distance_meters": 4,
+      "travel_time_seconds": 15
     },
     {
       "id": "E10",
-      "fromId": "N7",
-      "toId": "N8",
+      "fromId": "N34",
+      "toId": "N35",
       "type": "elevator",
       "bidirectional": true,
       "distance_meters": 4,
@@ -630,509 +862,1312 @@
     },
     {
       "id": "E11",
-      "fromId": "N8",
-      "toId": "N9",
-      "type": "elevator",
-      "bidirectional": true,
-      "distance_meters": 4,
-      "travel_time_seconds": 15
-    },
-    {
-      "id": "E12",
-      "fromId": "N6",
-      "toId": "N12",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 24
-    },
-    {
-      "id": "E13",
-      "fromId": "N8",
-      "toId": "N12",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 18,
-      "travel_time_seconds": 22
-    },
-    {
-      "id": "E14",
-      "fromId": "N12",
-      "toId": "N13",
+      "fromId": "N41",
+      "toId": "N42",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 15,
-      "travel_time_seconds": 18
+      "travel_time_seconds": 11
     },
     {
-      "id": "E15",
-      "fromId": "N12",
-      "toId": "N14",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 30,
-      "travel_time_seconds": 36
-    },
-    {
-      "id": "E16",
-      "fromId": "N6",
-      "toId": "N18",
-      "type": "stairs",
-      "bidirectional": true,
-      "distance_meters": 6,
-      "travel_time_seconds": 20
-    },
-    {
-      "id": "E17",
-      "fromId": "N9",
-      "toId": "N15",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 25,
-      "travel_time_seconds": 30
-    },
-    {
-      "id": "E18",
-      "fromId": "N9",
-      "toId": "N16",
+      "id": "E12",
+      "fromId": "N42",
+      "toId": "N43",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E13",
+      "fromId": "N43",
+      "toId": "N44",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E14",
+      "fromId": "N44",
+      "toId": "N45",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E15",
+      "fromId": "N45",
+      "toId": "N46",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E16",
+      "fromId": "N46",
+      "toId": "N47",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E17",
+      "fromId": "N47",
+      "toId": "N48",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.6,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E18",
+      "fromId": "N48",
+      "toId": "N49",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 30.4,
+      "travel_time_seconds": 22
+    },
+    {
+      "id": "E19",
+      "fromId": "N49",
+      "toId": "N50",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 30,
+      "travel_time_seconds": 21
+    },
+    {
+      "id": "E20",
+      "fromId": "N50",
+      "toId": "N51",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E21",
+      "fromId": "N41",
+      "toId": "N1",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 9.2,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E22",
+      "fromId": "N41",
+      "toId": "N27",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E23",
+      "fromId": "N42",
+      "toId": "N19",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E24",
+      "fromId": "N42",
+      "toId": "N12",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 25.5,
+      "travel_time_seconds": 18
+    },
+    {
+      "id": "E25",
+      "fromId": "N43",
+      "toId": "N8",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E26",
+      "fromId": "N43",
+      "toId": "N2",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 15,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E27",
+      "fromId": "N44",
+      "toId": "N21",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E28",
+      "fromId": "N44",
+      "toId": "N3",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E29",
+      "fromId": "N44",
+      "toId": "N13",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 31.6,
+      "travel_time_seconds": 23
+    },
+    {
+      "id": "E30",
+      "fromId": "N45",
+      "toId": "N23",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E31",
+      "fromId": "N45",
+      "toId": "N4",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 37,
+      "travel_time_seconds": 26
+    },
+    {
+      "id": "E32",
+      "fromId": "N45",
+      "toId": "N17",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E33",
+      "fromId": "N46",
+      "toId": "N5",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 21.5,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E34",
+      "fromId": "N47",
+      "toId": "N14",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 5,
+      "travel_time_seconds": 4
+    },
+    {
+      "id": "E35",
+      "fromId": "N47",
+      "toId": "N6",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 25.1,
+      "travel_time_seconds": 18
+    },
+    {
+      "id": "E36",
+      "fromId": "N48",
+      "toId": "N18",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E37",
+      "fromId": "N48",
+      "toId": "N15",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E38",
+      "fromId": "N49",
+      "toId": "N7",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 5.4,
+      "travel_time_seconds": 4
+    },
+    {
+      "id": "E39",
+      "fromId": "N49",
+      "toId": "N30",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16.4,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E40",
+      "fromId": "N50",
+      "toId": "N33",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 13.9,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E41",
+      "fromId": "N51",
+      "toId": "N16",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E42",
+      "fromId": "N51",
+      "toId": "N9",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E43",
+      "fromId": "N51",
+      "toId": "N25",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 13,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E44",
+      "fromId": "N10",
+      "toId": "N12",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E45",
+      "fromId": "N11",
+      "toId": "N13",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E46",
+      "fromId": "N4",
+      "toId": "N11",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 33.5,
       "travel_time_seconds": 24
+    },
+    {
+      "id": "E47",
+      "fromId": "N52",
+      "toId": "N53",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 50,
+      "travel_time_seconds": 36
+    },
+    {
+      "id": "E48",
+      "fromId": "N53",
+      "toId": "N54",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 25,
+      "travel_time_seconds": 18
+    },
+    {
+      "id": "E49",
+      "fromId": "N54",
+      "toId": "N55",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 55,
+      "travel_time_seconds": 39
+    },
+    {
+      "id": "E50",
+      "fromId": "N55",
+      "toId": "N56",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 45,
+      "travel_time_seconds": 32
+    },
+    {
+      "id": "E51",
+      "fromId": "N56",
+      "toId": "N57",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E52",
+      "fromId": "N52",
+      "toId": "N28",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E53",
+      "fromId": "N52",
+      "toId": "N20",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E54",
+      "fromId": "N53",
+      "toId": "N22",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E55",
+      "fromId": "N54",
+      "toId": "N24",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E56",
+      "fromId": "N56",
+      "toId": "N31",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 3,
+      "travel_time_seconds": 2
+    },
+    {
+      "id": "E57",
+      "fromId": "N56",
+      "toId": "N34",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 15.3,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E58",
+      "fromId": "N57",
+      "toId": "N26",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 3,
+      "travel_time_seconds": 2
+    },
+    {
+      "id": "E59",
+      "fromId": "N52",
+      "toId": "N36",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 18,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E60",
+      "fromId": "N54",
+      "toId": "N37",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E61",
+      "fromId": "N55",
+      "toId": "N38",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 15,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E62",
+      "fromId": "N58",
+      "toId": "N59",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 75,
+      "travel_time_seconds": 54
+    },
+    {
+      "id": "E63",
+      "fromId": "N59",
+      "toId": "N60",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 65,
+      "travel_time_seconds": 46
+    },
+    {
+      "id": "E64",
+      "fromId": "N60",
+      "toId": "N61",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E65",
+      "fromId": "N58",
+      "toId": "N29",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E66",
+      "fromId": "N61",
+      "toId": "N32",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 3,
+      "travel_time_seconds": 2
+    },
+    {
+      "id": "E67",
+      "fromId": "N61",
+      "toId": "N35",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 15.3,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E68",
+      "fromId": "N59",
+      "toId": "N39",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 25,
+      "travel_time_seconds": 18
+    },
+    {
+      "id": "E69",
+      "fromId": "N60",
+      "toId": "N40",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
     }
   ],
   "objects": [
     {
       "id": "O1",
-      "type": "polygon",
+      "type": "line",
       "points": [
         [
-          5,
-          15
+          0,
+          10
         ],
         [
-          35,
-          15
+          140,
+          10
         ],
         [
-          35,
-          30
+          140,
+          20
         ],
         [
-          5,
-          30
+          250,
+          20
+        ],
+        [
+          250,
+          45
+        ],
+        [
+          150,
+          45
+        ],
+        [
+          150,
+          40
+        ],
+        [
+          140,
+          40
+        ],
+        [
+          140,
+          75
+        ],
+        [
+          25,
+          75
+        ],
+        [
+          25,
+          40
+        ],
+        [
+          10,
+          40
+        ],
+        [
+          10,
+          55
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          0,
+          10
         ]
       ],
       "floorId": "Ground Floor",
-      "name": "Food Court",
-      "description": "Main food court with multiple vendors"
+      "name": "Terminal Walls"
     },
     {
       "id": "O2",
+      "type": "line",
+      "points": [
+        [
+          0,
+          10
+        ],
+        [
+          140,
+          10
+        ],
+        [
+          140,
+          20
+        ],
+        [
+          250,
+          20
+        ],
+        [
+          250,
+          45
+        ],
+        [
+          150,
+          45
+        ],
+        [
+          150,
+          40
+        ],
+        [
+          140,
+          40
+        ],
+        [
+          140,
+          75
+        ],
+        [
+          25,
+          75
+        ],
+        [
+          25,
+          40
+        ],
+        [
+          10,
+          40
+        ],
+        [
+          10,
+          55
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "floorId": "First Floor",
+      "name": "First Floor Walls"
+    },
+    {
+      "id": "O3",
+      "type": "line",
+      "points": [
+        [
+          0,
+          10
+        ],
+        [
+          140,
+          10
+        ],
+        [
+          140,
+          20
+        ],
+        [
+          250,
+          20
+        ],
+        [
+          250,
+          45
+        ],
+        [
+          150,
+          45
+        ],
+        [
+          150,
+          40
+        ],
+        [
+          140,
+          40
+        ],
+        [
+          140,
+          75
+        ],
+        [
+          25,
+          75
+        ],
+        [
+          25,
+          40
+        ],
+        [
+          10,
+          40
+        ],
+        [
+          10,
+          55
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "floorId": "Second Floor",
+      "name": "Second Floor Walls"
+    },
+    {
+      "id": "O4",
+      "type": "polygon",
+      "points": [
+        [
+          10,
+          25
+        ],
+        [
+          35,
+          25
+        ],
+        [
+          35,
+          38
+        ],
+        [
+          10,
+          38
+        ]
+      ],
+      "floorId": "Ground Floor",
+      "name": "Coffee Tea & Spices",
+      "description": "Gourmet coffee and teas",
+      "poi_node_id": "N1"
+    },
+    {
+      "id": "O5",
       "type": "polygon",
       "points": [
         [
           40,
-          0
+          35
         ],
         [
-          65,
-          0
+          60,
+          35
         ],
         [
-          65,
-          25
+          60,
+          45
         ],
         [
           40,
-          25
+          45
         ]
       ],
       "floorId": "Ground Floor",
-      "name": "Shopping Zone A",
-      "description": "Ground floor retail zone"
+      "name": "Sunglass Hut",
+      "description": "Designer sunglasses",
+      "poi_node_id": "N2"
     },
     {
       "id": "O6",
-      "type": "staircase",
-      "position_absolute": [
-        45,
-        0,
-        35
+      "type": "polygon",
+      "points": [
+        [
+          65,
+          30
+        ],
+        [
+          85,
+          30
+        ],
+        [
+          85,
+          40
+        ],
+        [
+          65,
+          40
+        ]
       ],
       "floorId": "Ground Floor",
-      "name": "Staircase A"
+      "name": "Krispy Kreme",
+      "description": "Fresh donuts and coffee",
+      "poi_node_id": "N3"
     },
     {
       "id": "O7",
-      "type": "elevator",
-      "position_absolute": [
-        60,
-        0,
-        10
+      "type": "polygon",
+      "points": [
+        [
+          90,
+          45
+        ],
+        [
+          115,
+          45
+        ],
+        [
+          115,
+          75
+        ],
+        [
+          90,
+          75
+        ]
       ],
       "floorId": "Ground Floor",
-      "name": "Elevator 1"
+      "name": "International Security",
+      "description": "Security and immigration check",
+      "poi_node_id": "N4"
+    },
+    {
+      "id": "O8",
+      "type": "polygon",
+      "points": [
+        [
+          120,
+          30
+        ],
+        [
+          138,
+          30
+        ],
+        [
+          138,
+          40
+        ],
+        [
+          120,
+          40
+        ]
+      ],
+      "floorId": "Ground Floor",
+      "name": "Mithas",
+      "description": "Traditional Indian sweets",
+      "poi_node_id": "N5"
     },
     {
       "id": "O9",
       "type": "polygon",
       "points": [
         [
-          5,
-          5
+          120,
+          45
         ],
         [
-          60,
-          5
+          145,
+          45
         ],
         [
-          60,
-          40
+          145,
+          55
         ],
         [
-          5,
-          40
+          120,
+          55
         ]
       ],
-      "floorId": "First Floor",
-      "name": "First Floor Retail",
-      "description": "First floor retail and luxury zone"
+      "floorId": "Ground Floor",
+      "name": "Forest Essential",
+      "description": "Luxury Ayurvedic beauty products",
+      "poi_node_id": "N6"
+    },
+    {
+      "id": "O10",
+      "type": "polygon",
+      "points": [
+        [
+          170,
+          25
+        ],
+        [
+          195,
+          25
+        ],
+        [
+          195,
+          35
+        ],
+        [
+          170,
+          35
+        ]
+      ],
+      "floorId": "Ground Floor",
+      "name": "BAR 380",
+      "description": "Premium drinks and cocktails",
+      "poi_node_id": "N7"
+    },
+    {
+      "id": "O11",
+      "type": "staircase",
+      "position_absolute": [
+        25,
+        0,
+        15
+      ],
+      "floorId": "Ground Floor",
+      "name": "Escalator",
+      "poi_node_id": "N19"
     },
     {
       "id": "O12",
       "type": "staircase",
       "position_absolute": [
-        45,
+        65,
         0,
-        35
+        15
       ],
-      "floorId": "First Floor",
-      "name": "Staircase A"
+      "floorId": "Ground Floor",
+      "name": "Escalator",
+      "poi_node_id": "N21"
     },
     {
       "id": "O13",
-      "type": "elevator",
+      "type": "staircase",
       "position_absolute": [
-        60,
+        85,
         0,
-        10
+        15
       ],
-      "floorId": "First Floor",
-      "name": "Elevator 1"
+      "floorId": "Ground Floor",
+      "name": "Escalator",
+      "poi_node_id": "N23"
     },
     {
       "id": "O14",
-      "type": "polygon",
-      "points": [
-        [
-          5,
-          5
-        ],
-        [
-          70,
-          5
-        ],
-        [
-          70,
-          55
-        ],
-        [
-          5,
-          55
-        ]
+      "type": "staircase",
+      "position_absolute": [
+        230,
+        0,
+        22
       ],
-      "floorId": "Second Floor",
-      "name": "Second Floor Zone",
-      "description": "Entertainment and business zone"
+      "floorId": "Ground Floor",
+      "name": "Escalator",
+      "poi_node_id": "N25"
+    },
+    {
+      "id": "O15",
+      "type": "elevator",
+      "position_absolute": [
+        15,
+        0,
+        15
+      ],
+      "floorId": "Ground Floor",
+      "name": "Elevator",
+      "poi_node_id": "N27"
+    },
+    {
+      "id": "O16",
+      "type": "elevator",
+      "position_absolute": [
+        190,
+        0,
+        22
+      ],
+      "floorId": "Ground Floor",
+      "name": "Elevator",
+      "poi_node_id": "N30"
     },
     {
       "id": "O17",
       "type": "elevator",
       "position_absolute": [
-        60,
+        205,
         0,
-        10
+        22
       ],
-      "floorId": "Second Floor",
-      "name": "Elevator 1"
+      "floorId": "Ground Floor",
+      "name": "Elevator",
+      "poi_node_id": "N33"
     },
     {
       "id": "O18",
-      "type": "staircase",
-      "position_absolute": [
-        45,
-        0,
-        35
+      "type": "polygon",
+      "points": [
+        [
+          10,
+          30
+        ],
+        [
+          40,
+          30
+        ],
+        [
+          40,
+          50
+        ],
+        [
+          10,
+          50
+        ]
+      ],
+      "floorId": "First Floor",
+      "name": "VIP Lounge",
+      "description": "Exclusive lounge area",
+      "poi_node_id": "N36"
+    },
+    {
+      "id": "O19",
+      "type": "polygon",
+      "points": [
+        [
+          70,
+          30
+        ],
+        [
+          110,
+          30
+        ],
+        [
+          110,
+          60
+        ],
+        [
+          70,
+          60
+        ]
+      ],
+      "floorId": "First Floor",
+      "name": "Duty Free",
+      "description": "Tax free shopping",
+      "poi_node_id": "N37"
+    },
+    {
+      "id": "O20",
+      "type": "polygon",
+      "points": [
+        [
+          130,
+          30
+        ],
+        [
+          160,
+          30
+        ],
+        [
+          160,
+          50
+        ],
+        [
+          130,
+          50
+        ]
+      ],
+      "floorId": "First Floor",
+      "name": "Airline Office",
+      "description": "Customer support and booking",
+      "poi_node_id": "N38"
+    },
+    {
+      "id": "O21",
+      "type": "polygon",
+      "points": [
+        [
+          70,
+          30
+        ],
+        [
+          110,
+          30
+        ],
+        [
+          110,
+          70
+        ],
+        [
+          70,
+          70
+        ]
       ],
       "floorId": "Second Floor",
-      "name": "Staircase A"
+      "name": "Terminal Cinema",
+      "description": "Movie theater for layovers",
+      "poi_node_id": "N39"
+    },
+    {
+      "id": "O22",
+      "type": "polygon",
+      "points": [
+        [
+          130,
+          30
+        ],
+        [
+          180,
+          30
+        ],
+        [
+          180,
+          60
+        ],
+        [
+          130,
+          60
+        ]
+      ],
+      "floorId": "Second Floor",
+      "name": "Sky Lounge",
+      "description": "Premium skyline view lounge",
+      "poi_node_id": "N40"
     }
   ],
   "objects_by_name": {
-    "food court": {
+    "coffee tea & spices": {
+      "node_id": "N1",
+      "name": "Coffee Tea & Spices",
+      "category": "food",
+      "floorId": "Ground Floor"
+    },
+    "sunglass hut": {
       "node_id": "N2",
-      "name": "Food Court",
-      "category": "food_court",
+      "name": "Sunglass Hut",
+      "category": "retail",
       "floorId": "Ground Floor"
     },
-    "shake shack": {
-      "node_id": "O3",
-      "name": "Shake Shack",
-      "category": "restaurant",
+    "krispy kreme": {
+      "node_id": "N3",
+      "name": "Krispy Kreme",
+      "category": "food",
       "floorId": "Ground Floor"
     },
-    "atm": {
-      "node_id": "O4",
-      "name": "ATM",
-      "category": "atm",
+    "international security": {
+      "node_id": "N4",
+      "name": "International Security",
+      "category": "security",
       "floorId": "Ground Floor"
     },
-    "restroom — ground floor": {
-      "node_id": "N11",
-      "name": "Restroom — Ground Floor",
-      "category": "restroom",
+    "mithas": {
+      "node_id": "N5",
+      "name": "Mithas",
+      "category": "food",
       "floorId": "Ground Floor"
     },
-    "apple store": {
-      "node_id": "O10",
-      "name": "Apple Store",
-      "category": "electronics",
+    "forest essential": {
+      "node_id": "N6",
+      "name": "Forest Essential",
+      "category": "retail",
+      "floorId": "Ground Floor"
+    },
+    "bar 380": {
+      "node_id": "N7",
+      "name": "BAR 380",
+      "category": "bar",
+      "floorId": "Ground Floor"
+    },
+    "escalator": {
+      "node_id": "N25",
+      "name": "Escalator",
+      "category": "staircase",
+      "floorId": "Ground Floor"
+    },
+    "elevator": {
+      "node_id": "N33",
+      "name": "Elevator",
+      "category": "elevator",
+      "floorId": "Ground Floor"
+    },
+    "vip lounge": {
+      "node_id": "N36",
+      "name": "VIP Lounge",
+      "category": "lounge",
       "floorId": "First Floor"
     },
-    "chanel boutique": {
-      "node_id": "O11",
-      "name": "Chanel Boutique",
-      "category": "luxury",
+    "duty free": {
+      "node_id": "N37",
+      "name": "Duty Free",
+      "category": "shopping",
       "floorId": "First Floor"
     },
-    "sky club lounge": {
-      "node_id": "O15",
-      "name": "Sky Club Lounge",
+    "airline office": {
+      "node_id": "N38",
+      "name": "Airline Office",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "terminal cinema": {
+      "node_id": "N39",
+      "name": "Terminal Cinema",
+      "category": "entertainment",
+      "floorId": "Second Floor"
+    },
+    "sky lounge": {
+      "node_id": "N40",
+      "name": "Sky Lounge",
       "category": "lounge",
       "floorId": "Second Floor"
     },
-    "business center": {
-      "node_id": "O16",
-      "name": "Business Center",
-      "category": "business",
-      "floorId": "Second Floor"
-    },
-    "smoking room": {
-      "node_id": "O5",
-      "name": "Smoking Room",
-      "category": "smoking",
+    "gate 12": {
+      "node_id": "N8",
+      "name": "Gate 12",
+      "category": "gate",
       "floorId": "Ground Floor"
     },
-    "restroom": {
-      "node_id": "O8",
-      "name": "Restroom",
-      "category": "restroom",
+    "gate 40": {
+      "node_id": "N9",
+      "name": "Gate 40",
+      "category": "gate",
+      "floorId": "Ground Floor"
+    },
+    "care by blr": {
+      "node_id": "N11",
+      "name": "Care by BLR",
+      "category": "info",
+      "floorId": "Ground Floor"
+    },
+    "seating": {
+      "node_id": "N16",
+      "name": "Seating",
+      "category": "family",
+      "floorId": "Ground Floor"
+    },
+    "emergency exit": {
+      "node_id": "N18",
+      "name": "Emergency Exit",
+      "category": "medical",
       "floorId": "Ground Floor"
     }
   },
   "objects_by_category": {
-    "food_court": [
-      "N2"
-    ],
-    "restaurant": [
+    "food": [
+      "N1",
       "N3",
-      "O3"
+      "N5"
     ],
-    "atm": [
-      "N10",
-      "O4"
+    "retail": [
+      "N2",
+      "N6"
     ],
-    "restroom": [
-      "N11",
-      "O8"
+    "security": [
+      "N4"
     ],
-    "electronics": [
-      "N13",
-      "O10"
+    "bar": [
+      "N7"
     ],
-    "luxury": [
-      "N14",
-      "O11"
+    "staircase": [
+      "N19",
+      "N21",
+      "N23",
+      "N25"
+    ],
+    "elevator": [
+      "N27",
+      "N30",
+      "N33"
     ],
     "lounge": [
-      "N15",
-      "O15"
+      "N36",
+      "N40"
+    ],
+    "shopping": [
+      "N37"
     ],
     "business": [
-      "N16",
-      "O16"
+      "N38"
     ],
-    "smoking": [
+    "entertainment": [
+      "N39"
+    ],
+    "gate": [
+      "N8",
+      "N9"
+    ],
+    "info": [
+      "N10",
+      "N11"
+    ],
+    "family": [
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16"
+    ],
+    "medical": [
       "N17",
-      "O5"
+      "N18"
     ]
-  },
-  "active_offers_by_node": {
-    "N3": [
-      {
-        "object_id": "O3",
-        "name": "Shake Shack",
-        "category": "restaurant",
-        "offer_id": "OFFER_O3_001",
-        "offer_text": "ShackBurger Combo $12.99 (15% off)",
-        "discount_percent": 15,
-        "valid_until": "2026-05-15",
-        "priority": "high"
-      }
-    ],
-    "N13": [
-      {
-        "object_id": "O10",
-        "name": "Apple Store",
-        "category": "electronics",
-        "offer_id": "OFFER_O10_001",
-        "offer_text": "10% off MacBooks for students",
-        "discount_percent": 10,
-        "valid_until": "2026-09-30",
-        "priority": "high"
-      }
-    ],
-    "N14": [
-      {
-        "object_id": "O11",
-        "name": "Chanel Boutique",
-        "category": "luxury",
-        "offer_id": "OFFER_O11_001",
-        "offer_text": "Free personal styling session",
-        "discount_percent": null,
-        "valid_until": "2026-06-01",
-        "priority": "medium"
-      }
-    ],
-    "N15": [
-      {
-        "object_id": "O15",
-        "name": "Sky Club Lounge",
-        "category": "lounge",
-        "offer_id": "OFFER_O15_001",
-        "offer_text": "Happy Hour 4-7 PM: $5 beers",
-        "discount_percent": 40,
-        "valid_until": "2026-12-31",
-        "priority": "high"
-      }
-    ]
-  },
-  "path_offers_index": {
-    "description": "Precomputed path-based offers for common routes",
-    "last_recomputed": "2026-04-25",
-    "pairs": [
-      {
-        "source_node_id": "N1",
-        "source_name": "Main Entrance",
-        "dest_node_id": "N15",
-        "dest_name": "Sky Club Lounge",
-        "paths": [
-          {
-            "path_id": "PATH_N1_N15_V1",
-            "path_nodes": [
-              "N1",
-              "N2",
-              "N4",
-              "N7",
-              "N8",
-              "N9",
-              "N15"
-            ],
-            "path_names": [
-              "Main Entrance",
-              "Food Court Junction",
-              "Ground Floor Hub",
-              "Elevator 1 — Ground",
-              "Elevator 1 — First",
-              "Elevator 1 — Second",
-              "Sky Club Lounge"
-            ],
-            "total_distance_meters": 88,
-            "total_time_seconds": 111,
-            "offers_along_path": [
-              {
-                "object_id": "O3",
-                "node_id": "N3",
-                "name": "Shake Shack",
-                "offer_summary": "15% off ShackBurger Combo",
-                "requires_detour_meters": 5,
-                "priority": "high"
-              },
-              {
-                "object_id": "O10",
-                "node_id": "N13",
-                "name": "Apple Store",
-                "offer_summary": "10% student discount",
-                "requires_detour_meters": 5,
-                "priority": "high"
-              },
-              {
-                "object_id": "O15",
-                "node_id": "N15",
-                "name": "Sky Club Lounge",
-                "offer_summary": "Happy Hour 4-7 PM",
-                "requires_detour_meters": 0,
-                "priority": "high"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "user_preference_index": {
-    "description": "Intent to category mapping for personalization",
-    "preference_mapping": {
-      "hungry": [
-        "food",
-        "restaurant",
-        "cafe",
-        "food_court"
-      ],
-      "thirsty": [
-        "bar",
-        "cafe",
-        "lounge"
-      ],
-      "shopping": [
-        "electronics",
-        "luxury",
-        "retail",
-        "shopping"
-      ],
-      "gift": [
-        "luxury",
-        "electronics"
-      ],
-      "relax": [
-        "lounge",
-        "wellness"
-      ],
-      "smoke": [
-        "smoking"
-      ],
-      "medicine": [
-        "pharmacy",
-        "medical"
-      ],
-      "tech": [
-        "electronics"
-      ],
-      "work": [
-        "business"
-      ],
-      "restroom": [
-        "restroom"
-      ]
-    }
-  },
-  "response_templates": {
-    "direction_with_offers": "From {source} to {dest}, the fastest route is {distance}m taking {time_min} min. 🛍️ Along the way: {offers_list}. Would you like to stop at any of these?",
-    "object_found": "📍 {name} is at {node_name} on {floor}. It's {distance}m from your location. {offer_text}",
-    "no_offers": "No active offers along your route to {dest}. Directing you now.",
-    "multi_offer_high_priority": "🔥 Hot offer: {offer_text} at {name}, just {detour_m}m off your route!",
-    "expired_offer": "Note: {name} had an offer until {expiry_date}, but it's expired. Here are current offers instead.",
-    "category_results": "I found {count} {category} options: {list}. The closest is {closest_name} ({distance}m away)."
   }
 }
