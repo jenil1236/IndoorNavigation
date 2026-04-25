@@ -1,6 +1,6 @@
 import { NavEdge, NavNode } from "@/types/editor";
 
-// ── Dijkstra on undirected weighted graph (weight = travelTime) ───────────────
+// ── Dijkstra on undirected weighted graph (weight = travel_time_seconds) ───────────────
 export interface PathResult {
   nodeIds: string[];   // ordered node IDs from → to
   totalTime: number;   // seconds
@@ -18,14 +18,14 @@ export function dijkstra(
   const nodeSet = new Set(nodes.map((n) => n.id));
   if (!nodeSet.has(fromId) || !nodeSet.has(toId)) return null;
 
-  // adjacency: nodeId → [{neighborId, edgeId, travelTime, distance}]
+  // adjacency: nodeId → [{neighborId, edgeId, travel_time_seconds, distance_meters}]
   const adj = new Map<string, { id: string; edgeId: string; time: number; dist: number }[]>();
   for (const n of nodes) adj.set(n.id, []);
   for (const e of edges) {
-    adj.get(e.fromId)?.push({ id: e.toId, edgeId: e.id, time: e.travelTime, dist: e.distance });
+    adj.get(e.fromId)?.push({ id: e.toId, edgeId: e.id, time: e.travel_time_seconds, dist: e.distance_meters });
     // only traverse reverse if bidirectional (escalators are one-way)
     if (e.bidirectional !== false) {
-      adj.get(e.toId)?.push({ id: e.fromId, edgeId: e.id, time: e.travelTime, dist: e.distance });
+      adj.get(e.toId)?.push({ id: e.fromId, edgeId: e.id, time: e.travel_time_seconds, dist: e.distance_meters });
     }
   }
 
@@ -67,7 +67,7 @@ export function dijkstra(
     cur = prev.get(cur);
   }
 
-  // sum distance along path
+  // sum distance_meters along path
   let totalDistance = 0;
   for (let i = 0; i < path.length - 1; i++) {
     const edge = edges.find(
@@ -75,7 +75,7 @@ export function dijkstra(
         (e.fromId === path[i] && e.toId === path[i + 1]) ||
         (e.toId === path[i] && e.fromId === path[i + 1])
     );
-    if (edge) totalDistance += edge.distance;
+    if (edge) totalDistance += edge.distance_meters;
   }
 
   return { nodeIds: path, totalTime: dist.get(toId)!, totalDistance };
@@ -99,25 +99,25 @@ export type DirectionVerb =
 export interface DirectionStep {
   verb: DirectionVerb;
   text: string;
-  distance?: number;   // metres to next step
+  distance_meters?: number;   // metres to next step
   time?: number;       // seconds to next step
   nodeId: string;
   floorLabel?: string;
 }
 
 const VERB_ICON: Record<DirectionVerb, string> = {
-  "start":              "📍",
-  "straight":           "⬆️",
+  "start":              "→",
+  "straight":           "↑",
   "turn-left":          "↰",
   "turn-right":         "↱",
-  "slight-left":        "↖️",
-  "slight-right":       "↗️",
-  "u-turn":             "↩️",
-  "take-elevator-up":   "🛗⬆",
-  "take-elevator-down": "🛗⬇",
-  "take-stairs-up":     "🪜⬆",
-  "take-stairs-down":   "🪜⬇",
-  "arrive":             "🏁",
+  "slight-left":        "↖",
+  "slight-right":       "↗",
+  "u-turn":             "↩",
+  "take-elevator-up":   "↑E",
+  "take-elevator-down": "↓E",
+  "take-stairs-up":     "↑S",
+  "take-stairs-down":   "↓S",
+  "arrive":             "★",
 };
 
 export { VERB_ICON };
@@ -190,19 +190,18 @@ export function generateDirections(
       const edgeType = edge?.type ?? "walk";
       let verb: DirectionVerb;
       if (edgeType === "elevator")  verb = goingUp ? "take-elevator-up"  : "take-elevator-down";
-      else if (edgeType === "escalator") verb = goingUp ? "take-elevator-up" : "take-elevator-down";
       else                          verb = goingUp ? "take-stairs-up"    : "take-stairs-down";
 
       const actionMap: Record<string, string> = {
-        elevator: "Take the elevator", escalator: "Take the escalator", stairs: "Take the stairs",
+        elevator: "Take the elevator", stairs: "Take the stairs",
       };
       const action = actionMap[edgeType] ?? "Take the stairs";
       const dir    = goingUp ? "up" : "down";
       steps.push({
         verb,
         text: `${action} ${dir} to ${nextFloor ? floorName(nextFloor.level) : "next floor"}`,
-        distance: edge?.distance,
-        time: edge?.travelTime,
+        distance_meters: edge?.distance_meters,
+        time: edge?.travel_time_seconds,
         nodeId: path[i + 1],
         floorLabel: nextFloor?.label,
       });
@@ -219,9 +218,9 @@ export function generateDirections(
       const idx = Math.round(((b % 360) + 360) % 360 / 45) % 8;
       steps.push({
         verb: "straight",
-        text: `Head ${cardinals[idx]} towards ${next.name || "next point"}${edge ? ` (${edge.distance.toFixed(0)} m)` : ""}`,
-        distance: edge?.distance,
-        time: edge?.travelTime,
+        text: `Head ${cardinals[idx]} towards ${next.name || "next point"}${edge ? ` (${edge.distance_meters.toFixed(0)} m)` : ""}`,
+        distance_meters: edge?.distance_meters,
+        time: edge?.travel_time_seconds,
         nodeId: path[i + 1],
         floorLabel: nextFloor?.label,
       });
@@ -244,9 +243,9 @@ export function generateDirections(
       };
       steps.push({
         verb,
-        text: `${verbText[verb]} towards ${next.name || "next point"}${edge ? ` (${edge.distance.toFixed(0)} m)` : ""}`,
-        distance: edge?.distance,
-        time: edge?.travelTime,
+        text: `${verbText[verb]} towards ${next.name || "next point"}${edge ? ` (${edge.distance_meters.toFixed(0)} m)` : ""}`,
+        distance_meters: edge?.distance_meters,
+        time: edge?.travel_time_seconds,
         nodeId: path[i + 1],
         floorLabel: nextFloor?.label,
       });

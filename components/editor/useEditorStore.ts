@@ -1,26 +1,29 @@
 "use client";
 import { create } from "zustand";
-import { EditorObject, EdgeType, Floor, NavEdge, NavNode, NodeCategory, NodeRole, ObjectType } from "@/types/editor";
+import {
+  EditorObject, EdgeType, Floor, NavEdge, NavNode,
+  NodeCategory, NodeRole, ObjectType,
+} from "@/types/editor";
 import seed from "@/data/mall-seed.json";
-import navSeed from "@/data/nav-seed.json";
 
-export const FLOOR_HEIGHT = 0.75; // scene units per floor level (3m × 0.25 scale)
-export const DISPLAY_SCALE = 0.25;
-export const floorY = (level: number) => level * FLOOR_HEIGHT;
+export const MAP_SCALE = 40;
 
-function floorLabel(level: number): string {
-  if (level === 0) return "G";
-  if (level < 0)  return `B${Math.abs(level)}`;
-  return `${level}`;
-}
-
-// Auto-derive edge type from node categories
+// ── Derive edge type from node categories ─────────────────────────────────────
 function inferEdgeType(fromNode: NavNode | undefined, toNode: NavNode | undefined): EdgeType {
   const cats = [fromNode?.category, toNode?.category];
   if (cats.includes("elevator"))  return "elevator";
-  if (cats.includes("escalator")) return "escalator";
   if (cats.includes("staircase")) return "stairs";
   return "walk";
+}
+
+// ── Auto-generate IDs ─────────────────────────────────────────────────────────
+function uid(prefix: string) { return `${prefix}-${crypto.randomUUID()}`; }
+
+// ── Floor label → ID (label IS the ID) ───────────────────────────────────────
+function floorLabelForLevel(level: number): string {
+  if (level === 0) return "Ground Floor";
+  if (level > 0)  return `${ ["First","Second","Third","Fourth","Fifth"][level - 1] ?? `Floor ${level}` } Floor`;
+  return `Basement ${Math.abs(level)}`;
 }
 
 interface EditorStore {
@@ -32,65 +35,82 @@ interface EditorStore {
   navEdges: NavEdge[];
 
   // floor actions
+  addFloor: (label: string, level: number) => void;
   addFloorAbove: () => void;
   addFloorBelow: () => void;
   deleteFloor: (id: string) => void;
-  moveFloorUp: (id: string) => void;
-  moveFloorDown: (id: string) => void;
   setActiveFloor: (id: string) => void;
 
   // object actions
-  addObject: (type: ObjectType, position: [number, number, number]) => void;
+  addPolygon: (points: [number, number][]) => string;
+  addLine: (points: [number, number][]) => string;
+  addMarker: (position: [number, number, number], category?: string) => string;
+  addVertical: (type: "staircase" | "elevator", position: [number, number, number]) => string;
   moveObject: (id: string, position: [number, number, number]) => void;
-  rotateObject: (id: string, delta: number) => void;
+  updateObject: (id: string, patch: Partial<EditorObject>) => void;
   selectObject: (id: string | null) => void;
   deleteSelected: () => void;
-  clearAll: () => void;
+  deleteObject: (id: string) => void;
 
   // nav actions
   addNavNode: (position: [number, number, number]) => string;
   updateNavNode: (id: string, patch: Partial<Pick<NavNode, "name" | "category" | "role" | "description">>) => void;
   addNavEdge: (fromId: string, toId: string) => void;
-  updateNavEdge: (id: string, patch: Partial<Pick<NavEdge, "distance" | "travelTime" | "type">>) => void;
+  updateNavEdge: (id: string, patch: Partial<Pick<NavEdge, "distance_meters" | "travel_time_seconds" | "type" | "bidirectional">>) => void;
   deleteNavNode: (id: string) => void;
   deleteNavEdge: (id: string) => void;
+
+  // vertical connection (cross-floor staircase/elevator)
   addVerticalConnection: (
-    objectType: "elevator" | "staircase" | "escalator",
+    objectType: "elevator" | "staircase",
     xz: [number, number],
     floorAId: string,
     floorBId: string,
-    escalatorDirection?: "up" | "down"
   ) => void;
 
+  // persistence
   loadSeed: () => void;
+  exportJSON: () => string;
 }
 
-export const useEditorStore = create<EditorStore>((set) => ({
-  floors: [{ id: "floor-ground", label: "G", level: 0 }],
-  activeFloorId: "floor-ground",
+export const useEditorStore = create<EditorStore>((set, get) => ({
+  floors: [{ id: "Ground Floor", label: "Ground Floor", level: 0 }],
+  activeFloorId: "Ground Floor",
   objects: [],
   selectedId: null,
   navNodes: [],
   navEdges: [],
 
-  // ── Floor management ────────────────────────────────────────────────────────
+  // ── Floor management ──────────────────────────────────────────────────────
+  addFloor: (label, level) => set((s) => {
+    // prevent duplicate IDs
+    if (s.floors.find((f) => f.id === label)) return s;
+    const newFloor: Floor = { id: label, label, level };
+    return {
+      floors: [...s.floors, newFloor].sort((a, b) => b.level - a.level),
+      activeFloorId: label,
+    };
+  }),
+
   addFloorAbove: () => set((s) => {
     const maxLevel = Math.max(...s.floors.map((f) => f.level));
     const level = maxLevel + 1;
-    const id = `floor-${crypto.randomUUID()}`;
+    const label = floorLabelForLevel(level);
+    if (s.floors.find((f) => f.id === label)) return s;
     return {
-      floors: [...s.floors, { id, label: floorLabel(level), level }].sort((a, b) => b.level - a.level),
-      activeFloorId: id,
+      floors: [...s.floors, { id: label, label, level }].sort((a, b) => b.level - a.level),
+      activeFloorId: label,
     };
   }),
 
   addFloorBelow: () => set((s) => {
     const minLevel = Math.min(...s.floors.map((f) => f.level));
     const level = minLevel - 1;
-    const id = `floor-${crypto.randomUUID()}`;
+    const label = floorLabelForLevel(level);
+    if (s.floors.find((f) => f.id === label)) return s;
     return {
-      floors: [...s.floors, { id, label: floorLabel(level), level }].sort((a, b) => b.level - a.level),
-      activeFloorId: id,
+      floors: [...s.floors, { id: label, label, level }].sort((a, b) => b.level - a.level),
+      activeFloorId: label,
     };
   }),
 
@@ -102,67 +122,76 @@ export const useEditorStore = create<EditorStore>((set) => ({
       floors: remaining,
       activeFloorId: newActive,
       objects: s.objects.filter((o) => o.floorId !== id),
-      selectedId: s.objects.find((o) => o.id === s.selectedId && o.floorId === id) ? null : s.selectedId,
-    };
-  }),
-
-  moveFloorUp: (id) => set((s) => {
-    const sorted = [...s.floors].sort((a, b) => b.level - a.level);
-    const idx = sorted.findIndex((f) => f.id === id);
-    if (idx <= 0) return s;
-    const updated = sorted.map((f, i) => {
-      if (i === idx)     return { ...f, level: sorted[idx - 1].level };
-      if (i === idx - 1) return { ...f, level: sorted[idx].level };
-      return f;
-    });
-    const relabeled = updated.map((f) => ({ ...f, label: floorLabel(f.level) })).sort((a, b) => b.level - a.level);
-    const oldLevel = sorted[idx].level;
-    const swapLevel = sorted[idx - 1].level;
-    return {
-      floors: relabeled,
-      objects: s.objects.map((o) => {
-        if (o.floorId === id) return { ...o, position: [o.position[0], floorY(swapLevel), o.position[2]] };
-        if (o.floorId === sorted[idx - 1].id) return { ...o, position: [o.position[0], floorY(oldLevel), o.position[2]] };
-        return o;
+      navNodes: s.navNodes.filter((n) => n.floorId !== id),
+      navEdges: s.navEdges.filter((e) => {
+        const from = s.navNodes.find((n) => n.id === e.fromId);
+        const to   = s.navNodes.find((n) => n.id === e.toId);
+        return from?.floorId !== id && to?.floorId !== id;
       }),
-    };
-  }),
-
-  moveFloorDown: (id) => set((s) => {
-    const sorted = [...s.floors].sort((a, b) => b.level - a.level);
-    const idx = sorted.findIndex((f) => f.id === id);
-    if (idx < 0 || idx >= sorted.length - 1) return s;
-    const updated = sorted.map((f, i) => {
-      if (i === idx)     return { ...f, level: sorted[idx + 1].level };
-      if (i === idx + 1) return { ...f, level: sorted[idx].level };
-      return f;
-    });
-    const relabeled = updated.map((f) => ({ ...f, label: floorLabel(f.level) })).sort((a, b) => b.level - a.level);
-    const oldLevel = sorted[idx].level;
-    const swapLevel = sorted[idx + 1].level;
-    return {
-      floors: relabeled,
-      objects: s.objects.map((o) => {
-        if (o.floorId === id) return { ...o, position: [o.position[0], floorY(swapLevel), o.position[2]] };
-        if (o.floorId === sorted[idx + 1].id) return { ...o, position: [o.position[0], floorY(oldLevel), o.position[2]] };
-        return o;
-      }),
+      selectedId: null,
     };
   }),
 
   setActiveFloor: (id) => set({ activeFloorId: id, selectedId: null }),
 
-  // ── Object management ───────────────────────────────────────────────────────
-  addObject: (type, position) => set((s) => ({
-    objects: [...s.objects, { id: crypto.randomUUID(), type, position, rotation: 0, floorId: s.activeFloorId }],
-  })),
+  // ── Object management ─────────────────────────────────────────────────────
+  addPolygon: (points) => {
+    const id = uid("obj");
+    set((s) => ({
+      objects: [...s.objects, {
+        id, type: "polygon" as ObjectType,
+        points, floorId: s.activeFloorId,
+        name: "New Area", category: "other",
+      }],
+    }));
+    return id;
+  },
+
+  addLine: (points) => {
+    const id = uid("obj");
+    set((s) => ({
+      objects: [...s.objects, {
+        id, type: "line" as ObjectType,
+        points, floorId: s.activeFloorId,
+        name: "New Line",
+      }],
+    }));
+    return id;
+  },
+
+  addMarker: (position, category = "other") => {
+    const id = uid("obj");
+    set((s) => ({
+      objects: [...s.objects, {
+        id, type: "marker" as ObjectType,
+        position_absolute: position,
+        floorId: s.activeFloorId,
+        category,
+        name: "New Marker",
+      }],
+    }));
+    return id;
+  },
+
+  addVertical: (type, position) => {
+    const id = uid("obj");
+    set((s) => ({
+      objects: [...s.objects, {
+        id, type: type as ObjectType,
+        position_absolute: position,
+        floorId: s.activeFloorId,
+        name: type === "staircase" ? "Staircase" : "Elevator",
+      }],
+    }));
+    return id;
+  },
 
   moveObject: (id, position) => set((s) => ({
-    objects: s.objects.map((o) => o.id === id ? { ...o, position } : o),
+    objects: s.objects.map((o) => o.id === id ? { ...o, position_absolute: position, position } : o),
   })),
 
-  rotateObject: (id, delta) => set((s) => ({
-    objects: s.objects.map((o) => o.id === id ? { ...o, rotation: o.rotation + delta } : o),
+  updateObject: (id, patch) => set((s) => ({
+    objects: s.objects.map((o) => o.id === id ? { ...o, ...patch } : o),
   })),
 
   selectObject: (id) => set({ selectedId: id }),
@@ -172,20 +201,20 @@ export const useEditorStore = create<EditorStore>((set) => ({
     selectedId: null,
   })),
 
-  clearAll: () => set((s) => ({
-    objects: s.objects.filter((o) => o.floorId !== s.activeFloorId),
-    selectedId: null,
+  deleteObject: (id) => set((s) => ({
+    objects: s.objects.filter((o) => o.id !== id),
+    selectedId: s.selectedId === id ? null : s.selectedId,
   })),
 
-  // ── Nav graph ───────────────────────────────────────────────────────────────
+  // ── Nav graph ─────────────────────────────────────────────────────────────
   addNavNode: (position) => {
-    const id = `node-${crypto.randomUUID()}`;
+    const id = uid("node");
     set((s) => ({
       navNodes: [...s.navNodes, {
         id, position, floorId: s.activeFloorId,
         role: "poi" as NodeRole,
         category: "other" as NodeCategory,
-        name: "",
+        name: "New Node",
         description: "",
       }],
     }));
@@ -201,25 +230,27 @@ export const useEditorStore = create<EditorStore>((set) => ({
       (e) => (e.fromId === fromId && e.toId === toId) || (e.fromId === toId && e.toId === fromId)
     );
     if (exists) return s;
+
     const from = s.navNodes.find((n) => n.id === fromId);
     const to   = s.navNodes.find((n) => n.id === toId);
 
-    // Validate: cross-floor edges must be non-walk
     const crossFloor = from && to && from.floorId !== to.floorId;
     const edgeType = inferEdgeType(from, to);
-    if (crossFloor && edgeType === "walk") return s; // reject invalid
+    if (crossFloor && edgeType === "walk") return s; // reject invalid cross-floor walks
 
-    let distance = 0;
+    let distance_meters = 0;
     if (from && to) {
-      const dx = (from.position[0] - to.position[0]) / DISPLAY_SCALE;
-      const dz = (from.position[2] - to.position[2]) / DISPLAY_SCALE;
-      distance = Math.round(Math.sqrt(dx * dx + dz * dz) * 10) / 10;
+      const dx = (from.position[0] - to.position[0]) * 4;
+      const dz = (from.position[2] - to.position[2]) * 4;
+      distance_meters = Math.round(Math.sqrt(dx * dx + dz * dz) * 10) / 10;
     }
-    const travelTime = Math.round(distance / 1.4);
+    const travel_time_seconds = Math.round(distance_meters / 1.4);
+
     return {
       navEdges: [...s.navEdges, {
-        id: `edge-${crypto.randomUUID()}`, fromId, toId,
-        type: edgeType, bidirectional: true, distance, travelTime,
+        id: uid("edge"), fromId, toId,
+        type: edgeType, bidirectional: true,
+        distance_meters, travel_time_seconds,
       }],
     };
   }),
@@ -237,67 +268,91 @@ export const useEditorStore = create<EditorStore>((set) => ({
     navEdges: s.navEdges.filter((e) => e.id !== id),
   })),
 
-  addVerticalConnection: (objectType, xz, floorAId, floorBId, escalatorDirection) => set((s) => {
+  // ── Vertical connection ───────────────────────────────────────────────────
+  addVerticalConnection: (objectType, xz, floorAId, floorBId) => set((s) => {
     const floorA = s.floors.find((f) => f.id === floorAId);
     const floorB = s.floors.find((f) => f.id === floorBId);
     if (!floorA || !floorB) return s;
 
-    const yA = floorY(floorA.level);
-    const yB = floorY(floorB.level);
+    const category: NodeCategory = objectType === "elevator" ? "elevator" : "staircase";
+    const edgeType: EdgeType     = objectType === "elevator" ? "elevator" : "stairs";
 
-    const category: NodeCategory = objectType === "elevator" ? "elevator"
-      : objectType === "escalator" ? "escalator" : "staircase";
-    const edgeType: EdgeType = objectType === "elevator" ? "elevator"
-      : objectType === "escalator" ? "escalator" : "stairs";
+    const idA = uid("node");
+    const idB = uid("node");
 
-    const labelA = floorA.level === 0 ? "Ground" : floorA.level > 0 ? `Floor ${floorA.level}` : `B${Math.abs(floorA.level)}`;
-    const labelB = floorB.level === 0 ? "Ground" : floorB.level > 0 ? `Floor ${floorB.level}` : `B${Math.abs(floorB.level)}`;
-    const typeName = objectType.charAt(0).toUpperCase() + objectType.slice(1);
-
-    const idA = `node-${crypto.randomUUID()}`;
-    const idB = `node-${crypto.randomUUID()}`;
-    const verticalMetres = Math.abs(floorA.level - floorB.level) * (FLOOR_HEIGHT / DISPLAY_SCALE);
-    const speed = objectType === "elevator" ? 0.5 : objectType === "escalator" ? 0.6 : 0.4;
+    const verticalMetres = Math.abs(floorA.level - floorB.level) * 3;
+    const speed = objectType === "elevator" ? 0.5 : 0.4;
     const travelTime = Math.round(verticalMetres / speed);
 
-    const isBidirectional = objectType !== "escalator";
-
-    // For escalators: fromId is the boarding floor, toId is the exit floor
-    // "up" means lower floor → upper floor; "down" means upper → lower
-    const lowerFloorId  = floorA.level < floorB.level ? floorAId : floorBId;
-    const upperFloorId  = floorA.level < floorB.level ? floorBId : floorAId;
-    const fromFloorId   = objectType === "escalator"
-      ? (escalatorDirection === "up" ? lowerFloorId : upperFloorId)
-      : floorAId;
-    const toFloorId     = objectType === "escalator"
-      ? (escalatorDirection === "up" ? upperFloorId : lowerFloorId)
-      : floorBId;
-
-    const dirLabel = objectType === "escalator"
-      ? (escalatorDirection === "up" ? " (Up)" : " (Down)")
-      : "";
+    const typeName = objectType === "elevator" ? "Elevator" : "Staircase";
 
     return {
       navNodes: [...s.navNodes,
-        { id: idA, floorId: floorAId, position: [xz[0], yA, xz[1]], role: "connector" as NodeRole, category, name: `${typeName}${dirLabel} — ${labelA}`, description: `${typeName} access on ${labelA}` },
-        { id: idB, floorId: floorBId, position: [xz[0], yB, xz[1]], role: "connector" as NodeRole, category, name: `${typeName}${dirLabel} — ${labelB}`, description: `${typeName} access on ${labelB}` },
+        { id: idA, floorId: floorAId, position: [xz[0], 0, xz[1]], role: "connector" as NodeRole, category, name: `${typeName} — ${floorAId}`, description: `${typeName} access on ${floorAId}` },
+        { id: idB, floorId: floorBId, position: [xz[0], 0, xz[1]], role: "connector" as NodeRole, category, name: `${typeName} — ${floorBId}`, description: `${typeName} access on ${floorBId}` },
       ],
       navEdges: [...s.navEdges, {
-        id: `edge-${crypto.randomUUID()}`,
-        fromId: fromFloorId === floorAId ? idA : idB,
-        toId:   fromFloorId === floorAId ? idB : idA,
-        type: edgeType, bidirectional: isBidirectional,
-        distance: verticalMetres, travelTime,
+        id: uid("edge"),
+        fromId: idA, toId: idB,
+        type: edgeType, bidirectional: true,
+        distance_meters: verticalMetres, travel_time_seconds: travelTime,
       }],
     };
   }),
 
+  // ── Seed loader ───────────────────────────────────────────────────────────
   loadSeed: () => set({
     floors:        seed.floors as Floor[],
-    activeFloorId: seed.activeFloorId,
-    objects:       seed.objects as EditorObject[],
+    activeFloorId: seed.floors[0]?.id || "Ground Floor",
+    objects:       seed.objects as unknown as EditorObject[],
     selectedId:    null,
-    navNodes:      navSeed.navNodes as NavNode[],
-    navEdges:      navSeed.navEdges as NavEdge[],
+    navNodes:      seed.nodes as unknown as NavNode[],
+    navEdges:      seed.edges as unknown as NavEdge[],
   }),
+
+  // ── Export JSON ───────────────────────────────────────────────────────────
+  exportJSON: () => {
+    const s = get();
+
+    // Rebuild index maps
+    const objects_by_name: Record<string, any>     = {};
+    const objects_by_category: Record<string, string[]> = {};
+    const objects_by_node: Record<string, string[]>      = {};
+
+    s.objects.forEach((o) => {
+      if (o.name) {
+        objects_by_name[o.name.toLowerCase()] = {
+          object_id: o.id, linked_node_id: o.linked_node_id,
+          name: o.name, category: o.category, floorId: o.floorId,
+        };
+      }
+      if (o.category) {
+        if (!objects_by_category[o.category]) objects_by_category[o.category] = [];
+        objects_by_category[o.category].push(o.id);
+      }
+      if (o.linked_node_id) {
+        if (!objects_by_node[o.linked_node_id]) objects_by_node[o.linked_node_id] = [];
+        objects_by_node[o.linked_node_id].push(o.id);
+      }
+    });
+
+    const output = {
+      version: "4.0",
+      metadata: {
+        last_updated: new Date().toISOString().slice(0, 10),
+        mall_name: "Grand Mall",
+        currency: "USD",
+        timezone: "America/New_York",
+      },
+      floors: s.floors,
+      nodes: s.navNodes,
+      edges: s.navEdges,
+      objects: s.objects,
+      objects_by_name,
+      objects_by_category,
+      objects_by_node,
+    };
+
+    return JSON.stringify(output, null, 2);
+  },
 }));

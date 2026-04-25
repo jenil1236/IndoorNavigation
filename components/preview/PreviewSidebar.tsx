@@ -169,7 +169,11 @@ export default function PreviewSidebar({
 
         {error && (
           <div className="mt-2 flex items-center gap-2 px-3 py-2 bg-red-50 border border-red-100 rounded-lg">
-            <span className="text-red-500 text-xs">⚠</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="shrink-0">
+              <path d="M12 2L2 20h20L12 2z" stroke="#ef4444" strokeWidth="2" strokeLinejoin="round"/>
+              <line x1="12" y1="10" x2="12" y2="14" stroke="#ef4444" strokeWidth="2"/>
+              <circle cx="12" cy="17" r="1" fill="#ef4444"/>
+            </svg>
             <p className="text-xs text-red-600">{error}</p>
           </div>
         )}
@@ -228,10 +232,10 @@ export default function PreviewSidebar({
                   {/* Step text */}
                   <div className="flex flex-col min-w-0 flex-1 pt-1">
                     <p className="text-sm text-gray-800 leading-snug font-medium">{step.text}</p>
-                    {(step.distance != null || step.time != null) && (
+                    {(step.distance_meters != null || step.time != null) && (
                       <p className="text-[11px] text-gray-400 mt-0.5">
-                        {step.distance != null && formatDist(step.distance)}
-                        {step.distance != null && step.time != null && " · "}
+                        {step.distance_meters != null && formatDist(step.distance_meters)}
+                        {step.distance_meters != null && step.time != null && " · "}
                         {step.time != null && formatTime(step.time)}
                         {step.floorLabel && ` · Floor ${step.floorLabel}`}
                       </p>
