@@ -4,7 +4,7 @@ import {
   EditorObject, EdgeType, Floor, NavEdge, NavNode,
   NodeCategory, NodeRole, ObjectType,
 } from "@/types/editor";
-import seed from "@/data/mall-seed.json";
+import seed from "@/data/seed.json";
 
 export const MAP_SCALE = 40;
 

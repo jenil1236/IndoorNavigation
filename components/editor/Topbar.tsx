@@ -21,7 +21,7 @@ export default function Topbar({ onDelete }: { onDelete: () => void }) {
       if ('showSaveFilePicker' in window) {
         try {
           const handle = await (window as any).showSaveFilePicker({
-            suggestedName: 'mall-seed.json',
+            suggestedName: 'map.json',
             types: [{
               description: 'JSON File',
               accept: {'application/json': ['.json']},
@@ -46,7 +46,7 @@ export default function Topbar({ onDelete }: { onDelete: () => void }) {
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement("a");
       a.href     = url;
-      a.download = "mall-seed.json";
+      a.download = "map.json";
       a.style.display = "none";
       document.body.appendChild(a);
       a.click();
