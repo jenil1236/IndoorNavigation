@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useCallback, useState } from "react";
-import { Canvas, ThreeEvent, useThree } from "@react-three/fiber";
+import { Canvas, ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, Grid } from "@react-three/drei";
 import * as THREE from "three";
 import { EditorMode, ObjectType } from "@/types/editor";
@@ -9,15 +9,20 @@ import EditorObject from "./EditorObject";
 import NavGraph from "./NavGraph";
 import KeyboardPan from "@/components/shared/KeyboardPan";
 
-// ── Floor colors ──────────────────────────────────────────────────────────────
-const FLOOR_COLORS = [
-  "#e2f0d9", "#dce6f1", "#fce4d6", "#ededed",
-  "#fff2cc", "#f4ccff", "#ccffee", "#ffd9d9",
-];
+// ── Map-style floor colors (Google Maps inspired) ─────────────────────────────
+// Ground level: warm beige like map paper
+// Upper floors: slightly cooler tones
+// Basement: slightly darker
+const FLOOR_COLORS_ACTIVE   = ["#f5f0e8", "#eef2f7", "#f7f2ec", "#f0ede8", "#f5f5f0"];
+const FLOOR_COLORS_INACTIVE = ["#e8e3d8", "#e2e8f0", "#ece8e2", "#e5e2de", "#e8e8e4"];
 
-function floorColor(level: number) {
-  const idx = level >= 0 ? level : FLOOR_COLORS.length + level;
-  return FLOOR_COLORS[Math.abs(idx) % FLOOR_COLORS.length];
+function floorColorActive(level: number) {
+  const idx = Math.abs(level) % FLOOR_COLORS_ACTIVE.length;
+  return FLOOR_COLORS_ACTIVE[idx];
+}
+function floorColorInactive(level: number) {
+  const idx = Math.abs(level) % FLOOR_COLORS_INACTIVE.length;
+  return FLOOR_COLORS_INACTIVE[idx];
 }
 
 function FloorSlab({ level, isActive }: { level: number; isActive: boolean }) {
@@ -26,9 +31,9 @@ function FloorSlab({ level, isActive }: { level: number; isActive: boolean }) {
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y - 0.02, 0]}>
       <planeGeometry args={[2000, 2000]} />
       <meshStandardMaterial
-        color={floorColor(level)}
+        color={isActive ? floorColorActive(level) : floorColorInactive(level)}
         transparent
-        opacity={isActive ? 0.5 : 0.1}
+        opacity={isActive ? 1.0 : 0.25}
         depthWrite={false}
       />
     </mesh>
@@ -97,19 +102,23 @@ function SceneContent({
   const handleObjectDragStart = useCallback((id: string) => setDraggingId(id), []);
 
   const GHOST_COLORS: Record<ObjectType, string> = {
-    shop: "#3b82f6", elevator: "#22c55e", staircase: "#f97316",
+    shop: "#6b7280", elevator: "#059669", staircase: "#d97706",
+    escalator: "#7c3aed", gate: "#dc2626",
   };
 
   return (
     <>
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[10, 15, 10]} intensity={0.8} castShadow={false} />
+      {/* Map-style lighting: bright, even, like daylight */}
+      <ambientLight intensity={1.4} color="#ffffff" />
+      <directionalLight position={[10, 20, 10]} intensity={0.6} color="#fff8f0" castShadow={false} />
+      <directionalLight position={[-5, 10, -5]} intensity={0.3} color="#e8f0ff" castShadow={false} />
 
+      {/* Subtle grid — like map grid lines */}
       <Grid
         position={[0, activeY, 0]}
-        cellSize={1} cellThickness={0.4} cellColor="#cbd5e1"
-        sectionSize={5} sectionThickness={0.8} sectionColor="#94a3b8"
-        fadeDistance={120} fadeStrength={1.5} infiniteGrid
+        cellSize={1} cellThickness={0.3} cellColor="#d1c9b8"
+        sectionSize={5} sectionThickness={0.6} sectionColor="#b8ae9c"
+        fadeDistance={150} fadeStrength={2} infiniteGrid
       />
 
       {floors.map((f) => (
@@ -193,7 +202,8 @@ export default function FloorScene({
   onObjectClick: (obj: import("@/types/editor").EditorObject) => void;
 }) {
   return (
-    <Canvas shadows={false} camera={{ position: [12, 16, 12], fov: 50 }} className="w-full h-full" gl={{ antialias: true }}>
+    <Canvas shadows={false} camera={{ position: [12, 16, 12], fov: 50 }} className="w-full h-full" gl={{ antialias: true }}
+      style={{ background: "#e8e0d0" }}>
       <SceneContent
         draggingType={draggingType} onDropComplete={onDropComplete}
         mode={mode} pendingNodeId={pendingNodeId}

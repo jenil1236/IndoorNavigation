@@ -4,13 +4,14 @@ import * as THREE from "three";
 import { useEditorStore } from "./useEditorStore";
 import { EditorMode } from "@/types/editor";
 
-const NODE_RADIUS         = 0.12;
-const NODE_COLOR_ACTIVE   = "#22d3ee";
-const NODE_COLOR_INACTIVE = "#0e7490";
-const NODE_COLOR_PENDING  = "#f59e0b";
-const EDGE_COLOR          = "#38bdf8";
-const TUBE_RADIUS         = 0.03;
-const Y_OFFSET            = 0.08;
+// Map-style nav graph: thin blue lines, small dots
+const NODE_RADIUS         = 0.07;
+const NODE_COLOR_ACTIVE   = "#4285f4";   // Google Maps blue
+const NODE_COLOR_INACTIVE = "#9ab0d4";
+const NODE_COLOR_PENDING  = "#fbbc04";   // Google Maps yellow
+const EDGE_COLOR          = "#4285f4";
+const TUBE_RADIUS         = 0.025;
+const Y_OFFSET            = 0.06;
 
 interface NavGraphProps {
   mode: EditorMode;
@@ -53,7 +54,7 @@ export default function NavGraph({ mode, pendingNodeId, onNodeClick, onEdgeClick
           <meshBasicMaterial
             color={EDGE_COLOR}
             transparent
-            opacity={dim ? 0.15 : 0.9}
+            opacity={dim ? 0.12 : 0.65}
             depthTest={false}
           />
         </mesh>

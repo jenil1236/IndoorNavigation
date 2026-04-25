@@ -13,64 +13,73 @@ interface Props {
   onObjectClick?: (object: EditorObjectType) => void;
 }
 
-// ── Colour palette ────────────────────────────────────────────────────────────
+// ── Colour palette — Google Maps style buildings ──────────────────────────────
 const COLORS = {
-  shop:      "#2563EB",
-  elevator:  "#16A34A",
-  staircase: "#EA580C",
-  escalator: "#7C3AED",
-  gate:      "#DC2626",
+  shop:      "#d4cfc8",   // warm light gray — standard building
+  elevator:  "#b8d4b8",   // muted green
+  staircase: "#d4c4a8",   // warm tan
+  escalator: "#c4b8d4",   // muted lavender
+  gate:      "#d4b8b8",   // muted rose
 };
+
+const ROOF_COLORS = {
+  shop:      "#c8c3bc",
+  elevator:  "#a8c4a8",
+  staircase: "#c4b49c",
+  escalator: "#b4a8c4",
+  gate:      "#c4a8a8",
+};
+
+const WALL_SHADOW = "#b8b3ac"; // slightly darker for side walls
 
 // ── Mesh components ───────────────────────────────────────────────────────────
 function ShopMesh({ selected, active }: { selected: boolean; active: boolean }) {
   const W = 6, H = 3, D = 4;
-  const op = active ? 0.88 : 0.12;
-  const emI = selected && active ? 0.3 : 0;
+  const op = active ? 1.0 : 0.18;
+  const emI = selected && active ? 0.08 : 0;
   return (
     <group scale={selected ? 1.04 : 1}>
+      {/* Main building body */}
       <mesh position={[0, H / 2, 0]}>
         <boxGeometry args={[W, H, D]} />
-        <meshStandardMaterial color={COLORS.shop} emissive={COLORS.shop} emissiveIntensity={emI} transparent opacity={op} />
+        <meshStandardMaterial color={COLORS.shop} emissive={COLORS.shop} emissiveIntensity={emI} transparent opacity={op} roughness={0.85} metalness={0.0} />
       </mesh>
-      {/* glass front */}
-      <mesh position={[0, H / 2, D / 2 + 0.01]}>
-        <planeGeometry args={[W * 0.7, H * 0.55]} />
-        <meshStandardMaterial color="#bfdbfe" transparent opacity={active ? 0.45 : 0.06} side={THREE.DoubleSide} />
-      </mesh>
-      {/* roof cap */}
+      {/* Roof — slightly darker */}
       <mesh position={[0, H + 0.04, 0]}>
-        <boxGeometry args={[W + 0.1, 0.07, D + 0.1]} />
-        <meshStandardMaterial color="#1d4ed8" transparent opacity={op} />
+        <boxGeometry args={[W + 0.05, 0.12, D + 0.05]} />
+        <meshStandardMaterial color={ROOF_COLORS.shop} transparent opacity={op} roughness={0.9} />
       </mesh>
+      {/* Selection highlight outline */}
+      {selected && active && (
+        <mesh position={[0, H / 2, 0]}>
+          <boxGeometry args={[W + 0.08, H + 0.08, D + 0.08]} />
+          <meshBasicMaterial color="#4285f4" transparent opacity={0.15} side={THREE.BackSide} />
+        </mesh>
+      )}
     </group>
   );
 }
 
 function ElevatorMesh({ selected, active }: { selected: boolean; active: boolean }) {
   const S = 1.5, H = 3;
-  const op = active ? 0.88 : 0.12;
-  const emI = selected && active ? 0.3 : 0;
+  const op = active ? 1.0 : 0.18;
+  const emI = selected && active ? 0.08 : 0;
   return (
     <group scale={selected ? 1.04 : 1}>
       <mesh position={[0, H / 2, 0]}>
         <boxGeometry args={[S, H, S]} />
-        <meshStandardMaterial color={COLORS.elevator} emissive={COLORS.elevator} emissiveIntensity={emI} transparent opacity={op} />
-      </mesh>
-      {/* door */}
-      <mesh position={[0, H * 0.4, S / 2 + 0.01]}>
-        <planeGeometry args={[S * 0.55, H * 0.65]} />
-        <meshStandardMaterial color="#052e16" transparent opacity={active ? 0.9 : 0.1} side={THREE.DoubleSide} />
-      </mesh>
-      {/* button panel */}
-      <mesh position={[S * 0.35, H * 0.45, S / 2 + 0.02]}>
-        <boxGeometry args={[0.12, 0.25, 0.04]} />
-        <meshStandardMaterial color="#d1fae5" transparent opacity={op} />
+        <meshStandardMaterial color={COLORS.elevator} emissive={COLORS.elevator} emissiveIntensity={emI} transparent opacity={op} roughness={0.85} />
       </mesh>
       <mesh position={[0, H + 0.04, 0]}>
-        <boxGeometry args={[S + 0.1, 0.08, S + 0.1]} />
-        <meshStandardMaterial color="#15803d" transparent opacity={op} />
+        <boxGeometry args={[S + 0.05, 0.1, S + 0.05]} />
+        <meshStandardMaterial color={ROOF_COLORS.elevator} transparent opacity={op} roughness={0.9} />
       </mesh>
+      {selected && active && (
+        <mesh position={[0, H / 2, 0]}>
+          <boxGeometry args={[S + 0.08, H + 0.08, S + 0.08]} />
+          <meshBasicMaterial color="#4285f4" transparent opacity={0.15} side={THREE.BackSide} />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -83,83 +92,84 @@ const STEP_W     = 1.2;
 function StaircaseMesh({ selected, active }: { selected: boolean; active: boolean }) {
   const totalDepth  = STEP_COUNT * STEP_RUN;
   const totalHeight = STEP_COUNT * STEP_RISE;
-  const op = active ? 1 : 0.12;
-  const emI = selected && active ? 0.25 : 0;
+  const op = active ? 1.0 : 0.18;
+  const emI = selected && active ? 0.08 : 0;
   return (
     <group scale={selected ? 1.04 : 1}>
-      <mesh position={[0, totalHeight / 2, 0]}>
-        <boxGeometry args={[STEP_W - 0.1, totalHeight, totalDepth]} />
-        <meshStandardMaterial color="#c2410c" transparent opacity={active ? 0.3 : 0.07} />
-      </mesh>
       {Array.from({ length: STEP_COUNT }).map((_, i) => (
         <mesh key={i} position={[0, i * STEP_RISE + STEP_RISE / 2, i * STEP_RUN - totalDepth / 2 + STEP_RUN / 2]}>
           <boxGeometry args={[STEP_W, STEP_RISE, STEP_RUN]} />
-          <meshStandardMaterial color={COLORS.staircase} emissive={COLORS.staircase} emissiveIntensity={emI} transparent opacity={op} />
+          <meshStandardMaterial color={COLORS.staircase} emissive={COLORS.staircase} emissiveIntensity={emI} transparent opacity={op} roughness={0.85} />
         </mesh>
       ))}
+      {selected && active && (
+        <mesh position={[0, totalHeight / 2, 0]}>
+          <boxGeometry args={[STEP_W + 0.08, totalHeight + 0.08, totalDepth + 0.08]} />
+          <meshBasicMaterial color="#4285f4" transparent opacity={0.12} side={THREE.BackSide} />
+        </mesh>
+      )}
     </group>
   );
 }
 
 function EscalatorMesh({ selected, active }: { selected: boolean; active: boolean }) {
   const W = 1.2, H = 3, D = 2.8;
-  const op = active ? 0.88 : 0.12;
-  const emI = selected && active ? 0.3 : 0;
-  // slanted ramp
+  const op = active ? 1.0 : 0.18;
+  const emI = selected && active ? 0.08 : 0;
   const angle = Math.atan2(H, D);
   const len   = Math.sqrt(H * H + D * D);
   return (
     <group scale={selected ? 1.04 : 1}>
-      {/* ramp body */}
-      <mesh
-        position={[0, H / 2, 0]}
-        rotation={[angle, 0, 0]}
-      >
+      <mesh position={[0, H / 2, 0]} rotation={[angle, 0, 0]}>
         <boxGeometry args={[W, 0.18, len]} />
-        <meshStandardMaterial color={COLORS.escalator} emissive={COLORS.escalator} emissiveIntensity={emI} transparent opacity={op} />
+        <meshStandardMaterial color={COLORS.escalator} emissive={COLORS.escalator} emissiveIntensity={emI} transparent opacity={op} roughness={0.85} />
       </mesh>
-      {/* side rails */}
-      {[-W / 2 + 0.06, W / 2 - 0.06].map((x, i) => (
-        <mesh key={i} position={[x, H / 2 + 0.25, 0]} rotation={[angle, 0, 0]}>
-          <boxGeometry args={[0.06, 0.06, len]} />
-          <meshStandardMaterial color="#5b21b6" transparent opacity={op} />
-        </mesh>
-      ))}
-      {/* base */}
       <mesh position={[0, 0.04, 0]}>
         <boxGeometry args={[W + 0.1, 0.08, D + 0.1]} />
-        <meshStandardMaterial color="#4c1d95" transparent opacity={op} />
+        <meshStandardMaterial color={ROOF_COLORS.escalator} transparent opacity={op} roughness={0.9} />
       </mesh>
+      {selected && active && (
+        <mesh position={[0, H / 2, 0]}>
+          <boxGeometry args={[W + 0.08, H + 0.08, D + 0.08]} />
+          <meshBasicMaterial color="#4285f4" transparent opacity={0.12} side={THREE.BackSide} />
+        </mesh>
+      )}
     </group>
   );
 }
 
 function GateMesh({ selected, active }: { selected: boolean; active: boolean }) {
   const W = 3, H = 2.8, T = 0.15;
-  const op = active ? 0.88 : 0.12;
-  const emI = selected && active ? 0.3 : 0;
+  const op = active ? 1.0 : 0.18;
+  const emI = selected && active ? 0.08 : 0;
   return (
     <group scale={selected ? 1.04 : 1}>
       {/* frame top */}
       <mesh position={[0, H, 0]}>
         <boxGeometry args={[W + T * 2, T, T]} />
-        <meshStandardMaterial color={COLORS.gate} emissive={COLORS.gate} emissiveIntensity={emI} transparent opacity={op} />
+        <meshStandardMaterial color={COLORS.gate} emissive={COLORS.gate} emissiveIntensity={emI} transparent opacity={op} roughness={0.85} />
       </mesh>
       {/* frame left */}
       <mesh position={[-W / 2 - T / 2, H / 2, 0]}>
         <boxGeometry args={[T, H, T]} />
-        <meshStandardMaterial color={COLORS.gate} emissive={COLORS.gate} emissiveIntensity={emI} transparent opacity={op} />
+        <meshStandardMaterial color={COLORS.gate} emissive={COLORS.gate} emissiveIntensity={emI} transparent opacity={op} roughness={0.85} />
       </mesh>
       {/* frame right */}
       <mesh position={[W / 2 + T / 2, H / 2, 0]}>
         <boxGeometry args={[T, H, T]} />
-        <meshStandardMaterial color={COLORS.gate} emissive={COLORS.gate} emissiveIntensity={emI} transparent opacity={op} />
+        <meshStandardMaterial color={COLORS.gate} emissive={COLORS.gate} emissiveIntensity={emI} transparent opacity={op} roughness={0.85} />
       </mesh>
-      {/* gate panel (semi-transparent) */}
+      {/* gate panel */}
       <mesh position={[0, H / 2, 0]}>
         <planeGeometry args={[W, H]} />
-        <meshStandardMaterial color={COLORS.gate} transparent opacity={active ? 0.15 : 0.04} side={THREE.DoubleSide} />
+        <meshStandardMaterial color={COLORS.gate} transparent opacity={active ? 0.2 : 0.05} side={THREE.DoubleSide} />
       </mesh>
+      {selected && active && (
+        <mesh position={[0, H / 2, 0]}>
+          <boxGeometry args={[W + 0.08, H + 0.08, 0.3]} />
+          <meshBasicMaterial color="#4285f4" transparent opacity={0.12} side={THREE.BackSide} />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -173,7 +183,7 @@ const RING_SIZES: Record<string, [number, number]> = {
   gate:      [2.0 * DISPLAY_SCALE, 2.3 * DISPLAY_SCALE],
 };
 
-// ── Tooltip ───────────────────────────────────────────────────────────────────
+// ── Tooltip — Google Maps style label ─────────────────────────────────────────
 function Tooltip({ object }: { object: EditorObjectType }) {
   const label = object.name || object.type;
   return (
@@ -184,14 +194,14 @@ function Tooltip({ object }: { object: EditorObjectType }) {
       style={{ pointerEvents: "none" }}
     >
       <div style={{
-        background: "rgba(15,17,23,0.88)",
-        border: "1px solid rgba(255,255,255,0.10)",
-        borderRadius: 6,
-        padding: "3px 7px",
-        boxShadow: "0 2px 8px rgba(0,0,0,0.5)",
+        background: "rgba(255,255,255,0.95)",
+        border: "1px solid rgba(0,0,0,0.12)",
+        borderRadius: 4,
+        padding: "2px 6px",
+        boxShadow: "0 1px 4px rgba(0,0,0,0.18)",
         whiteSpace: "nowrap",
       }}>
-        <p style={{ color: "rgba(255,255,255,0.80)", fontSize: 9, fontWeight: 600, margin: 0 }}>{label}</p>
+        <p style={{ color: "#1a1a2e", fontSize: 9, fontWeight: 600, margin: 0, letterSpacing: "0.02em" }}>{label}</p>
       </div>
     </Html>
   );
@@ -242,11 +252,11 @@ export default function EditorObject({ object, onDragStart, active, onObjectClic
       {/* Tooltip — only for shops, not connectors */}
       {active && object.type === "shop" && <Tooltip object={object} />}
 
-      {/* Selection ring */}
+      {/* Selection ring — Google Maps blue */}
       {selected && active && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08 / DISPLAY_SCALE, 0]} scale={1 / DISPLAY_SCALE}>
           <ringGeometry args={[innerR, outerR, 48]} />
-          <meshBasicMaterial color="#fff" transparent opacity={0.5} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#4285f4" transparent opacity={0.7} side={THREE.DoubleSide} />
         </mesh>
       )}
     </group>

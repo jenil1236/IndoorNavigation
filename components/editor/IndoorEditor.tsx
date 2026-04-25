@@ -73,7 +73,7 @@ export default function IndoorEditor() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-[#0f1117] text-white overflow-hidden">
+    <div className="flex flex-col h-screen w-screen bg-[#e8e0d0] text-gray-800 overflow-hidden">
       <Topbar onDelete={deleteSelected} onRotate={() => selectedId && rotateObject(selectedId, Math.PI / 4)} />
 
       <div className="flex flex-1 overflow-hidden">
@@ -97,8 +97,8 @@ export default function IndoorEditor() {
           />
 
           {draggingType && (
-            <div className="pointer-events-none absolute inset-0 border-2 border-dashed border-white/20 flex items-center justify-center">
-              <span className="text-white/30 text-sm font-medium bg-black/30 px-4 py-2 rounded-xl backdrop-blur-sm">
+            <div className="pointer-events-none absolute inset-0 border-2 border-dashed border-gray-400/40 flex items-center justify-center">
+              <span className="text-gray-600 text-sm font-medium bg-white/80 px-4 py-2 rounded-xl backdrop-blur-sm shadow-sm">
                 Drop to place
               </span>
             </div>
@@ -107,15 +107,15 @@ export default function IndoorEditor() {
           {/* Mode hint banner */}
           {mode !== "select" && (
             <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2
-              bg-black/50 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-2
-              text-xs text-white/70 flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full ${mode === "addNode" ? "bg-cyan-400" : "bg-amber-400"}`} />
+              bg-white/90 backdrop-blur-sm border border-gray-200 rounded-xl px-4 py-2 shadow-md
+              text-xs text-gray-700 flex items-center gap-2">
+              <span className={`w-2 h-2 rounded-full ${mode === "addNode" ? "bg-[#4285f4]" : "bg-[#f9ab00]"}`} />
               {modeLabel[mode]}
-              <span className="text-white/30 ml-1">· Esc to cancel</span>
+              <span className="text-gray-400 ml-1">· Esc to cancel</span>
             </div>
           )}
 
-          <div className="absolute bottom-4 right-4 text-[10px] text-white/25 text-right leading-5 pointer-events-none">
+          <div className="absolute bottom-4 right-4 text-[10px] text-gray-400 text-right leading-5 pointer-events-none bg-white/80 rounded-xl px-3 py-2 shadow-sm border border-gray-200">
             <p>🖱 Left drag — rotate view</p>
             <p>🖱 Right drag — pan</p>
             <p>🖱 Scroll — zoom</p>
