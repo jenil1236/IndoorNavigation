@@ -177,8 +177,7 @@ export default function Sidebar({
         <p className="text-[9px] font-semibold uppercase tracking-widest text-gray-400 mb-1 px-1">Floors</p>
 
         <button onClick={addFloorAbove}
-          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[10px] font-medium
-            bg-gray-50 border border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-all active:scale-95">
+          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[10px] font-medium bg-gray-50 border border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-all active:scale-95">
           + Add floor above
         </button>
 
@@ -214,8 +213,7 @@ export default function Sidebar({
         </div>
 
         <button onClick={addFloorBelow}
-          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[10px] font-medium
-            bg-gray-50 border border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-all active:scale-95">
+          className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[10px] font-medium bg-gray-50 border border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-all active:scale-95">
           + Add floor below
         </button>
       </div>

@@ -105,16 +105,17 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
 
     /* ── Objects (active floor only) ── */
     objects.filter((obj) => obj.floorId === activeFloorId).forEach((obj: EditorObject) => {
-      const isOnPath = !!obj.linked_node_id && pathSet.has(obj.linked_node_id);
-
       if (obj.type === "polygon") {
         const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz));
         if (pts.length < 3) return;
         const poly = L.polygon(pts, {
           fillColor: "#dbeafe", color: "#3b82f6", weight: 1.5, fillOpacity: 0.3, opacity: 0.7,
         });
-        if (obj.name) {
-          poly.bindTooltip(`<div style="font-size:11px;font-weight:700;color:#1e40af">${obj.name}</div>`,
+        const poiNode = obj.poi_node_id ? navNodes.find((n) => n.id === obj.poi_node_id) : undefined;
+        const label = poiNode?.name || obj.name;
+        
+        if (label) {
+          poly.bindTooltip(`<div style="font-size:11px;font-weight:700;color:#1e40af">${label}</div>`,
             { permanent: true, direction: "center", className: "bg-transparent border-0 shadow-none p-0" });
         }
         poly.addTo(map); layersRef.current.push(poly);
@@ -129,23 +130,8 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
         return;
       }
 
-      if (obj.type === "marker") {
-        const pos = obj.position_absolute || obj.position || [0, 0, 0];
-        const assetPath = getMarkerAsset(obj.category, obj.asset_path);
-        const marker = L.marker(toLatLng(pos[0], pos[2]), { icon: makePreviewMarkerIcon(assetPath, isOnPath) });
-        // Hover-reveal tooltip
-        const html = `<div style="padding:8px 10px;min-width:130px;max-width:180px;background:#111827;border-radius:10px;border:1px solid #374151;box-shadow:0 4px 16px rgba(0,0,0,0.5)">
-          <p style="font-size:12px;font-weight:700;color:#f9fafb;margin:0 0 2px">${obj.name ?? "POI"}</p>
-          ${obj.category ? `<p style="font-size:10px;color:#9ca3af;margin:0;text-transform:capitalize">${obj.category}</p>` : ""}
-          ${obj.description ? `<p style="font-size:10px;color:#d1d5db;margin:4px 0 0">${obj.description}</p>` : ""}
-        </div>`;
-        marker.bindTooltip(html, { permanent: false, direction: "top", className: "border-0 bg-transparent shadow-none p-0", offset: [0, -8] });
-        marker.addTo(map); layersRef.current.push(marker);
-        return;
-      }
-
       if (obj.type === "staircase" || obj.type === "elevator") {
-        const pos = obj.position_absolute || obj.position || [0, 0, 0];
+        const pos = obj.position_absolute || [0, 0, 0];
         const vm  = L.marker(toLatLng(pos[0], pos[2]), { icon: makeVerticalIcon(obj.type) });
         vm.bindTooltip(`<b>${obj.name ?? obj.type}</b>`, { direction: "top" });
         vm.addTo(map); layersRef.current.push(vm);
@@ -168,20 +154,40 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
 
     /* ── Path line ── */
     if (pathNodeIds.length > 1) {
-      const pathPts = pathNodeIds.map((id) => navNodes.find((n) => n.id === id))
-        .filter(Boolean).map((n) => toLatLng(n!.position[0], n!.position[2]));
-      [
-        L.polyline(pathPts, { color: "#0891b2", weight: 9, opacity: 0.25, lineCap: "round", lineJoin: "round" }),
-        L.polyline(pathPts, { color: "#06B6D4", weight: 5, opacity: 0.92, lineCap: "round", lineJoin: "round" }),
-      ].forEach((l) => { l.addTo(map); layersRef.current.push(l); });
+      const segments: L.LatLng[][] = [];
+      let currentSegment: L.LatLng[] = [];
 
-      const animLine = L.polyline(pathPts, { color: "white", weight: 2, opacity: 0.7, dashArray: "8 16", dashOffset: "0" });
-      animLine.addTo(map);
-      setTimeout(() => {
-        const el = (animLine as any)._path as SVGPathElement | null;
-        if (el) el.style.animation = "dashScroll 0.8s linear infinite";
-      }, 100);
-      layersRef.current.push(animLine);
+      for (let i = 0; i < pathNodeIds.length; i++) {
+        const id = pathNodeIds[i];
+        const node = navNodes.find((n) => n.id === id);
+        if (!node) continue;
+
+        if (node.floorId === activeFloorId) {
+          currentSegment.push(toLatLng(node.position[0], node.position[2]));
+        } else {
+          if (currentSegment.length > 0) {
+            segments.push(currentSegment);
+            currentSegment = [];
+          }
+        }
+      }
+      if (currentSegment.length > 0) segments.push(currentSegment);
+
+      segments.forEach((pathPts) => {
+        if (pathPts.length < 2) return;
+        [
+          L.polyline(pathPts, { color: "#0891b2", weight: 9, opacity: 0.25, lineCap: "round", lineJoin: "round" }),
+          L.polyline(pathPts, { color: "#06B6D4", weight: 5, opacity: 0.92, lineCap: "round", lineJoin: "round" }),
+        ].forEach((l) => { l.addTo(map); layersRef.current.push(l); });
+
+        const animLine = L.polyline(pathPts, { color: "white", weight: 2, opacity: 0.7, dashArray: "8 16", dashOffset: "0" });
+        animLine.addTo(map);
+        setTimeout(() => {
+          const el = (animLine as any)._path as SVGPathElement | null;
+          if (el) el.style.animation = "dashScroll 0.8s linear infinite";
+        }, 100);
+        layersRef.current.push(animLine);
+      });
     }
 
     /* ── Start / end markers ── */
@@ -206,12 +212,29 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
     navNodes.filter((n) => n.floorId === activeFloorId).forEach((node) => {
       if (node.id === startId || node.id === endId) return;
       const onPath = pathSet.has(node.id);
+      
+      if (node.role === "poi") {
+        const assetPath = getMarkerAsset(node.category);
+        const marker = L.marker(toLatLng(node.position[0], node.position[2]), { icon: makePreviewMarkerIcon(assetPath, onPath) });
+        // Hover-reveal tooltip
+        const html = `<div style="padding:8px 10px;min-width:130px;max-width:180px;background:#111827;border-radius:10px;border:1px solid #374151;box-shadow:0 4px 16px rgba(0,0,0,0.5)">
+          <p style="font-size:12px;font-weight:700;color:#f9fafb;margin:0 0 2px">${node.name || "POI"}</p>
+          ${node.category ? `<p style="font-size:10px;color:#9ca3af;margin:0;text-transform:capitalize">${node.category}</p>` : ""}
+          ${node.description ? `<p style="font-size:10px;color:#d1d5db;margin:4px 0 0">${node.description}</p>` : ""}
+        </div>`;
+        marker.bindTooltip(html, { permanent: false, direction: "top", className: "border-0 bg-transparent shadow-none p-0", offset: [0, -8] });
+        marker.addTo(map); layersRef.current.push(marker);
+        return;
+      }
+
+      // Normal node
       const circle = L.circleMarker(toLatLng(node.position[0], node.position[2]), {
         radius: onPath ? 4 : 3,
         fillColor: onPath ? "#06B6D4" : "#94A3B8",
         color: onPath ? "#0891b2" : "#64748B",
         weight: 1, fillOpacity: onPath ? 0.85 : 0.3, opacity: onPath ? 1 : 0.4,
       });
+      circle.bindTooltip(`<div style="font-size:11px"><b>${node.name || node.role}</b><br/><span style="color:#9ca3af">${node.role}</span></div>`, { direction: "top" });
       circle.addTo(map); layersRef.current.push(circle);
     });
 

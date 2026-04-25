@@ -4,8 +4,14 @@ import { useState } from "react";
 import { useEditorStore } from "./useEditorStore";
 
 export default function Topbar({ onDelete }: { onDelete: () => void }) {
-  const { selectedId, objects, navNodes, exportJSON } = useEditorStore();
+  const { selectedId, objects, navNodes, exportJSON, clearMap } = useEditorStore();
   const [saved, setSaved] = useState(false);
+
+  const handleClear = () => {
+    if (confirm("Are you sure you want to clear the entire map? This action cannot be undone.")) {
+      clearMap();
+    }
+  };
 
   const handleSave = async () => {
     try {
@@ -73,11 +79,17 @@ export default function Topbar({ onDelete }: { onDelete: () => void }) {
 
       <div className="flex items-center gap-1.5">
         <button onClick={onDelete} disabled={!selectedId}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border
-            ${selectedId
-              ? "bg-white text-red-500 border-red-200 hover:bg-red-50 hover:border-red-300 shadow-sm"
-              : "bg-gray-50 text-gray-300 border-gray-100 cursor-not-allowed"}`}>
-          Delete
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${selectedId ? "bg-white text-red-500 border-red-200 hover:bg-red-50 hover:border-red-300 shadow-sm" : "bg-gray-50 text-gray-300 border-gray-100 cursor-not-allowed"}`}>
+          Delete Node/Obj
+        </button>
+
+        <button onClick={handleClear}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-all border bg-red-50 text-red-600 border-red-200 hover:bg-red-100 hover:border-red-300 mr-2">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Clear Map
         </button>
 
         {/* Save / Download JSON */}
@@ -104,9 +116,7 @@ export default function Topbar({ onDelete }: { onDelete: () => void }) {
         </button>
 
         <Link href="/preview"
-          className="px-3 py-1.5 rounded-lg text-xs font-semibold
-            bg-[#2563EB] text-white border border-[#1d4ed8]
-            hover:bg-[#1d4ed8] transition-all shadow-sm">
+          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white border border-[#1d4ed8] hover:bg-[#1d4ed8] transition-all shadow-sm">
           Preview →
         </Link>
       </div>

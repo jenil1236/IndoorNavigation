@@ -17,7 +17,17 @@ function inferEdgeType(fromNode: NavNode | undefined, toNode: NavNode | undefine
 }
 
 // ── Auto-generate IDs ─────────────────────────────────────────────────────────
-function uid(prefix: string) { return `${prefix}-${crypto.randomUUID()}`; }
+function generateId(prefix: string, existingIds: string[]): string {
+  let max = 0;
+  for (const id of existingIds) {
+    if (id.startsWith(prefix)) {
+      const numStr = id.replace(prefix, "");
+      const num = parseInt(numStr, 10);
+      if (!isNaN(num) && num > max) max = num;
+    }
+  }
+  return `${prefix}${max + 1}`;
+}
 
 // ── Floor label → ID (label IS the ID) ───────────────────────────────────────
 function floorLabelForLevel(level: number): string {
@@ -51,10 +61,11 @@ interface EditorStore {
   selectObject: (id: string | null) => void;
   deleteSelected: () => void;
   deleteObject: (id: string) => void;
+  clearMap: () => void;
 
   // nav actions
   addNavNode: (position: [number, number, number]) => string;
-  updateNavNode: (id: string, patch: Partial<Pick<NavNode, "name" | "category" | "role" | "description">>) => void;
+  updateNavNode: (id: string, patch: Partial<Omit<NavNode, "id" | "floorId">>) => void;
   addNavEdge: (fromId: string, toId: string) => void;
   updateNavEdge: (id: string, patch: Partial<Pick<NavEdge, "distance_meters" | "travel_time_seconds" | "type" | "bidirectional">>) => void;
   deleteNavNode: (id: string) => void;
@@ -69,6 +80,7 @@ interface EditorStore {
   ) => void;
 
   // persistence
+  hasLoadedSeed: boolean;
   loadSeed: () => void;
   exportJSON: () => string;
 }
@@ -80,6 +92,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   selectedId: null,
   navNodes: [],
   navEdges: [],
+  hasLoadedSeed: false,
 
   // ── Floor management ──────────────────────────────────────────────────────
   addFloor: (label, level) => set((s) => {
@@ -136,19 +149,31 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
 
   // ── Object management ─────────────────────────────────────────────────────
   addPolygon: (points) => {
-    const id = uid("obj");
+    const id = generateId("O", get().objects.map(o => o.id));
+    const nodeId = generateId("N", get().navNodes.map(n => n.id));
+
+    // Calculate centroid
+    let cx = 0; let cz = 0;
+    points.forEach((p) => { cx += p[0]; cz += p[1]; });
+    cx /= points.length; cz /= points.length;
+
     set((s) => ({
       objects: [...s.objects, {
         id, type: "polygon" as ObjectType,
         points, floorId: s.activeFloorId,
-        name: "New Area", category: "other",
+        poi_node_id: nodeId, // link to the marker node
+      }],
+      navNodes: [...s.navNodes, {
+        id: nodeId, position: [cx, 0, cz], floorId: s.activeFloorId,
+        role: "poi" as NodeRole, category: "other" as NodeCategory,
+        description: "",
       }],
     }));
-    return id;
+    return nodeId; // Return the node ID so the modal opens for the marker
   },
 
   addLine: (points) => {
-    const id = uid("obj");
+    const id = generateId("L", get().objects.map(o => o.id));
     set((s) => ({
       objects: [...s.objects, {
         id, type: "line" as ObjectType,
@@ -160,21 +185,21 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   },
 
   addMarker: (position, category = "other") => {
-    const id = uid("obj");
+    // Markers are now just NavNodes!
+    const id = generateId("N", get().navNodes.map(n => n.id));
     set((s) => ({
-      objects: [...s.objects, {
-        id, type: "marker" as ObjectType,
-        position_absolute: position,
-        floorId: s.activeFloorId,
-        category,
-        name: "New Marker",
+      navNodes: [...s.navNodes, {
+        id, position, floorId: s.activeFloorId,
+        role: "poi" as NodeRole, category: category as NodeCategory,
+        name: "New Marker", description: "",
       }],
     }));
     return id;
   },
 
   addVertical: (type, position) => {
-    const id = uid("obj");
+    const prefix = type === "staircase" ? "V" : "E";
+    const id = generateId(prefix, get().objects.map(o => o.id));
     set((s) => ({
       objects: [...s.objects, {
         id, type: type as ObjectType,
@@ -196,25 +221,60 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
 
   selectObject: (id) => set({ selectedId: id }),
 
-  deleteSelected: () => set((s) => ({
-    objects: s.objects.filter((o) => o.id !== s.selectedId),
-    selectedId: null,
-  })),
+  deleteSelected: () => set((s) => {
+    // Check if selectedId is an object or a node
+    const isNode = s.navNodes.some(n => n.id === s.selectedId);
+    if (isNode) {
+      const id = s.selectedId!;
+      return {
+        navNodes: s.navNodes.filter((n) => n.id !== id),
+        navEdges: s.navEdges.filter((e) => e.fromId !== id && e.toId !== id),
+        objects: s.objects.map(o => o.poi_node_id === id ? { ...o, poi_node_id: undefined } : o),
+        selectedId: null,
+      };
+    }
+    // Deleting an object
+    const obj = s.objects.find(o => o.id === s.selectedId);
+    if (obj?.poi_node_id) {
+      const nodeId = obj.poi_node_id;
+      return {
+        objects: s.objects.filter((o) => o.id !== s.selectedId),
+        navNodes: s.navNodes.filter((n) => n.id !== nodeId),
+        navEdges: s.navEdges.filter((e) => e.fromId !== nodeId && e.toId !== nodeId),
+        selectedId: null,
+      };
+    }
+    return {
+      objects: s.objects.filter((o) => o.id !== s.selectedId),
+      selectedId: null,
+    };
+  }),
 
-  deleteObject: (id) => set((s) => ({
-    objects: s.objects.filter((o) => o.id !== id),
-    selectedId: s.selectedId === id ? null : s.selectedId,
-  })),
+  deleteObject: (id) => set((s) => {
+    const obj = s.objects.find(o => o.id === id);
+    if (obj?.poi_node_id) {
+      const nodeId = obj.poi_node_id;
+      return {
+        objects: s.objects.filter((o) => o.id !== id),
+        navNodes: s.navNodes.filter((n) => n.id !== nodeId),
+        navEdges: s.navEdges.filter((e) => e.fromId !== nodeId && e.toId !== nodeId),
+        selectedId: s.selectedId === id ? null : s.selectedId,
+      };
+    }
+    return {
+      objects: s.objects.filter((o) => o.id !== id),
+      selectedId: s.selectedId === id ? null : s.selectedId,
+    };
+  }),
 
   // ── Nav graph ─────────────────────────────────────────────────────────────
   addNavNode: (position) => {
-    const id = uid("node");
+    const id = generateId("N", get().navNodes.map(n => n.id));
     set((s) => ({
       navNodes: [...s.navNodes, {
         id, position, floorId: s.activeFloorId,
-        role: "poi" as NodeRole,
+        role: "junction" as NodeRole, // default non-marker node is junction
         category: "other" as NodeCategory,
-        name: "New Node",
         description: "",
       }],
     }));
@@ -248,7 +308,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
 
     return {
       navEdges: [...s.navEdges, {
-        id: uid("edge"), fromId, toId,
+        id: generateId("E", s.navEdges.map(e => e.id)), fromId, toId,
         type: edgeType, bidirectional: true,
         distance_meters, travel_time_seconds,
       }],
@@ -262,6 +322,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   deleteNavNode: (id) => set((s) => ({
     navNodes: s.navNodes.filter((n) => n.id !== id),
     navEdges: s.navEdges.filter((e) => e.fromId !== id && e.toId !== id),
+    objects: s.objects.map(o => o.poi_node_id === id ? { ...o, poi_node_id: undefined } : o),
   })),
 
   deleteNavEdge: (id) => set((s) => ({
@@ -277,8 +338,8 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     const category: NodeCategory = objectType === "elevator" ? "elevator" : "staircase";
     const edgeType: EdgeType     = objectType === "elevator" ? "elevator" : "stairs";
 
-    const idA = uid("node");
-    const idB = uid("node");
+    const idA = generateId("N", get().navNodes.map(n => n.id));
+    const idB = generateId("N", [...get().navNodes.map(n => n.id), idA]); // include idA to prevent duplicate if both generated in same tick
 
     const verticalMetres = Math.abs(floorA.level - floorB.level) * 3;
     const speed = objectType === "elevator" ? 0.5 : 0.4;
@@ -292,7 +353,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
         { id: idB, floorId: floorBId, position: [xz[0], 0, xz[1]], role: "connector" as NodeRole, category, name: `${typeName} — ${floorBId}`, description: `${typeName} access on ${floorBId}` },
       ],
       navEdges: [...s.navEdges, {
-        id: uid("edge"),
+        id: generateId("E", s.navEdges.map(e => e.id)),
         fromId: idA, toId: idB,
         type: edgeType, bidirectional: true,
         distance_meters: verticalMetres, travel_time_seconds: travelTime,
@@ -301,14 +362,18 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   }),
 
   // ── Seed loader ───────────────────────────────────────────────────────────
-  loadSeed: () => set({
-    floors:        seed.floors as Floor[],
-    activeFloorId: seed.floors[0]?.id || "Ground Floor",
-    objects:       seed.objects as unknown as EditorObject[],
-    selectedId:    null,
-    navNodes:      seed.nodes as unknown as NavNode[],
-    navEdges:      seed.edges as unknown as NavEdge[],
-  }),
+  loadSeed: () => {
+    if (get().hasLoadedSeed) return;
+    set({
+      floors:        seed.floors as Floor[],
+      activeFloorId: seed.floors[0]?.id || "Ground Floor",
+      objects:       seed.objects as unknown as EditorObject[],
+      selectedId:    null,
+      navNodes:      seed.nodes as unknown as NavNode[],
+      navEdges:      seed.edges as unknown as NavEdge[],
+      hasLoadedSeed: true,
+    });
+  },
 
   // ── Export JSON ───────────────────────────────────────────────────────────
   exportJSON: () => {
@@ -317,27 +382,24 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     // Rebuild index maps
     const objects_by_name: Record<string, any>     = {};
     const objects_by_category: Record<string, string[]> = {};
-    const objects_by_node: Record<string, string[]>      = {};
 
-    s.objects.forEach((o) => {
-      if (o.name) {
-        objects_by_name[o.name.toLowerCase()] = {
-          object_id: o.id, linked_node_id: o.linked_node_id,
-          name: o.name, category: o.category, floorId: o.floorId,
-        };
-      }
-      if (o.category) {
-        if (!objects_by_category[o.category]) objects_by_category[o.category] = [];
-        objects_by_category[o.category].push(o.id);
-      }
-      if (o.linked_node_id) {
-        if (!objects_by_node[o.linked_node_id]) objects_by_node[o.linked_node_id] = [];
-        objects_by_node[o.linked_node_id].push(o.id);
+    s.navNodes.forEach((n) => {
+      if (n.role === "poi") {
+        if (n.name) {
+          objects_by_name[n.name.toLowerCase()] = {
+            node_id: n.id,
+            name: n.name, category: n.category, floorId: n.floorId,
+          };
+        }
+        if (n.category) {
+          if (!objects_by_category[n.category]) objects_by_category[n.category] = [];
+          objects_by_category[n.category].push(n.id);
+        }
       }
     });
 
     const output = {
-      version: "4.0",
+      version: "4.1", // updated for node/marker merge
       metadata: {
         last_updated: new Date().toISOString().slice(0, 10),
         mall_name: "Grand Mall",
@@ -350,9 +412,19 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       objects: s.objects,
       objects_by_name,
       objects_by_category,
-      objects_by_node,
     };
 
     return JSON.stringify(output, null, 2);
   },
+
+  clearMap: () =>
+    set({
+      floors: [{ id: "Ground Floor", label: "Ground Floor", level: 0 }],
+      activeFloorId: "Ground Floor",
+      objects: [],
+      navNodes: [],
+      navEdges: [],
+      selectedId: null,
+      hasLoadedSeed: true,
+    }),
 }));

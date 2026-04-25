@@ -2,8 +2,7 @@
 // polygon  = drawn area zone (room, shop zone, etc.)
 // line     = drawn wall / corridor line
 // staircase / elevator = vertical connector (placed as icon, triggers floor link modal)
-// marker   = POI icon with category asset image
-export type ObjectType = "polygon" | "line" | "staircase" | "elevator" | "marker";
+export type ObjectType = "polygon" | "line" | "staircase" | "elevator";
 
 export type EditorMode =
   | "select"
@@ -20,7 +19,7 @@ export type NodeRole =
   | "junction"    // corridor intersection
   | "entry"       // entrance / exit point
   | "connector"   // stairs / elevator
-  | "poi";        // point of interest (shop, food, etc.)
+  | "poi";        // point of interest (shop, food, etc.) — RENDERS AS MARKER
 
 export type NodeCategory =
   | "shop"
@@ -99,30 +98,19 @@ export interface Floor {
 export interface EditorObject {
   id: string;
   type: ObjectType;
+  floorId: string;
 
-  // For polygon / line — array of [x, z] 2D map coords
+  // For polygon / line
   points?: [number, number][];
 
-  // For marker / staircase / elevator — single position
+  // For staircase / elevator
   position_absolute?: [number, number, number];
-  position?: [number, number, number]; // legacy fallback
 
-  rotation?: number;
-  floorId: string;          // references Floor.id (label)
-  linked_node_id?: string;  // nav node this object is linked to
-
-  // Asset path for marker icons (e.g. "/markers/restaurant.png")
-  asset_path?: string;
-
-  // Display metadata
+  // Minimal display metadata (shapes can have a name to show on the map)
   name?: string;
-  category?: string;
-  subcategory?: string;
   description?: string;
-  aliases?: string[];
-  tags?: string[];
-  operating_hours?: OperatingHours;
-  offers?: Offer[];
+  // For polygon areas: the associated POI node id (name/desc live on the node)
+  poi_node_id?: string;
 }
 
 export interface NavNode {
@@ -130,11 +118,19 @@ export interface NavNode {
   position: [number, number, number];
   floorId: string;
   role: NodeRole;
-  category: NodeCategory;
-  name: string;
+  category: NodeCategory; // For POI nodes, this determines the icon
+  
+  // Standard metadata
+  name?: string;
   description?: string;
   aliases?: string[];
   accessibility?: { wheelchair?: boolean; family?: boolean };
+
+  // Extended POI metadata (only relevant if role === "poi")
+  subcategory?: string;
+  tags?: string[];
+  operating_hours?: OperatingHours;
+  offers?: Offer[];
 }
 
 export interface NavEdge {
@@ -184,8 +180,7 @@ export const CATEGORY_ASSET_MAP: Record<string, string> = {
   transport:   "/markers/transport.png",
 };
 
-export function getMarkerAsset(category?: string, assetPath?: string): string {
-  if (assetPath) return assetPath;
+export function getMarkerAsset(category?: string): string {
   if (category && CATEGORY_ASSET_MAP[category]) return CATEGORY_ASSET_MAP[category];
   return "/markers/fallback.png";
 }

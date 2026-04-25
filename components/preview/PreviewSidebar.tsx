@@ -27,19 +27,21 @@ export default function PreviewSidebar({
   const [toOpen,    setToOpen]    = useState(false);
   const [steps,     setSteps]     = useState<DirectionStep[]>([]);
   const [summary,   setSummary]   = useState<{ time: number; dist: number } | null>(null);
+  const [pathNodeIds, setPathNodeIds] = useState<string[]>([]);
+  const [nearbyMarkerIds, setNearbyMarkerIds] = useState<string[]>([]);
   const [error,     setError]     = useState<string | null>(null);
 
   const namedNodes = useMemo(
-    () => navNodes.filter((n) => n.name.trim() !== ""),
+    () => navNodes.filter((n) => n.name && n.name.trim() !== ""),
     [navNodes]
   );
 
   const filteredFrom = useMemo(
-    () => namedNodes.filter((n) => n.name.toLowerCase().includes(fromQuery.toLowerCase())),
+    () => namedNodes.filter((n) => (n.name || "").toLowerCase().includes(fromQuery.toLowerCase())),
     [namedNodes, fromQuery]
   );
   const filteredTo = useMemo(
-    () => namedNodes.filter((n) => n.name.toLowerCase().includes(toQuery.toLowerCase())),
+    () => namedNodes.filter((n) => (n.name || "").toLowerCase().includes(toQuery.toLowerCase())),
     [namedNodes, toQuery]
   );
 
@@ -47,12 +49,16 @@ export default function PreviewSidebar({
     setError(null);
     setSteps([]);
     setSummary(null);
+    setPathNodeIds([]);
+    setNearbyMarkerIds([]);
     onPathChange([]);
     if (!fromId || !toId) { setError("Select both From and To locations."); return; }
     const result = dijkstra(navNodes, navEdges, fromId, toId);
     if (!result) { setError("No path found between these two points."); return; }
     onPathChange(result.nodeIds);
     setSummary({ time: result.totalTime, dist: result.totalDistance });
+    setPathNodeIds(result.nodeIds);
+    setNearbyMarkerIds(result.nearbyMarkerIds);
     setSteps(generateDirections(result.nodeIds, navNodes, navEdges, floors));
   };
 
@@ -103,7 +109,7 @@ export default function PreviewSidebar({
           {fromOpen && filteredFrom.length > 0 && (
             <div className="absolute z-20 top-full mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-48 overflow-y-auto">
               {filteredFrom.map((n) => (
-                <button key={n.id} onMouseDown={() => selectFrom(n.id, n.name)}
+                <button key={n.id} onMouseDown={() => selectFrom(n.id, n.name || "")}
                   className="w-full text-left px-3 py-2.5 text-sm text-gray-700 hover:bg-blue-50 flex items-center gap-2 border-b border-gray-50 last:border-0">
                   <span className="w-2 h-2 rounded-full bg-[#4285f4] shrink-0" />
                   <span className="truncate font-medium">{n.name}</span>
@@ -142,7 +148,7 @@ export default function PreviewSidebar({
           {toOpen && filteredTo.length > 0 && (
             <div className="absolute z-20 top-full mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-48 overflow-y-auto">
               {filteredTo.map((n) => (
-                <button key={n.id} onMouseDown={() => selectTo(n.id, n.name)}
+                <button key={n.id} onMouseDown={() => selectTo(n.id, n.name || "")}
                   className="w-full text-left px-3 py-2.5 text-sm text-gray-700 hover:bg-red-50 flex items-center gap-2 border-b border-gray-50 last:border-0">
                   <svg width="10" height="13" viewBox="0 0 24 32" fill="none" className="shrink-0">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20S24 21 24 12C24 5.37 18.63 0 12 0z" fill="#ea4335"/>
@@ -244,6 +250,40 @@ export default function PreviewSidebar({
                 </div>
               );
             })}
+
+            <div className="px-4 py-4 mt-2 border-t border-gray-100 bg-gray-50/50">
+              <h4 className="text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest">Path Analysis</h4>
+              
+              <div className="mb-4">
+                <p className="text-[11px] font-medium text-gray-700 mb-1.5 flex justify-between">
+                  <span>Path Nodes</span>
+                  <span className="text-gray-400">{pathNodeIds.length}</span>
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {pathNodeIds.map(id => (
+                    <span key={id} className="px-1.5 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-[10px] font-mono leading-none">
+                      {id}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <div>
+                <p className="text-[11px] font-medium text-gray-700 mb-1.5 flex justify-between">
+                  <span>Nearby POIs</span>
+                  <span className="text-gray-400">{nearbyMarkerIds.length}</span>
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {nearbyMarkerIds.length > 0 ? nearbyMarkerIds.map(id => (
+                    <span key={id} className="px-1.5 py-0.5 bg-orange-50 text-orange-600 border border-orange-100 rounded text-[10px] font-mono leading-none">
+                      {id}
+                    </span>
+                  )) : (
+                    <span className="text-[10px] text-gray-400 italic">No direct connections</span>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </div>

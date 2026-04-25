@@ -24,13 +24,17 @@ export default function IndoorEditor() {
   const [pendingNodeId, setPending]   = useState<string | null>(null);
   const [drawPoints, setDrawPoints]   = useState<[number, number][]>([]);
   const [modalTarget, setModalTarget] = useState<NavModalTarget>(null);
+  const [isMounted, setIsMounted]     = useState(false);
 
   const {
     deleteSelected, selectedId, loadSeed, addNavEdge,
     addPolygon, addLine, addMarker, addVertical, activeFloorId,
   } = useEditorStore();
 
-  useEffect(() => { loadSeed(); }, []); // eslint-disable-line
+  useEffect(() => {
+    setIsMounted(true);
+    loadSeed();
+  }, []); // eslint-disable-line
 
   // Reset pending node when leaving edge mode
   useEffect(() => { if (mode !== "addEdge") setPending(null); }, [mode]);
@@ -55,8 +59,11 @@ export default function IndoorEditor() {
   const handleObjectClick = useCallback((obj: EditorObject) => {
     if (mode !== "select") return;
     if (obj.type === "elevator" || obj.type === "staircase") {
-      const pos = obj.position_absolute || obj.position || [0, 0, 0];
+      const pos = obj.position_absolute || [0, 0, 0];
       setModalTarget({ kind: "vertical", objectType: obj.type, xz: [pos[0], pos[2]], currentFloorId: obj.floorId });
+    } else if (obj.type === "polygon" && obj.poi_node_id) {
+      // Polygon is linked to a POI node — open the node modal
+      setModalTarget({ kind: "node", id: obj.poi_node_id });
     } else {
       setModalTarget({ kind: "object", id: obj.id });
     }
@@ -70,7 +77,7 @@ export default function IndoorEditor() {
     }
     if (mode === "placeMarker") {
       const id = addMarker([x, 0, z]);
-      setModalTarget({ kind: "object", id });
+      setModalTarget({ kind: "node", id });
       setMode("select");
       return;
     }
@@ -95,10 +102,10 @@ export default function IndoorEditor() {
     if (mode === "drawPolygon") {
       const pts: [number, number][] = [...drawPoints, [x, z]];
       if (pts.length >= 3) {
-        const id = addPolygon(pts);
+        const nodeId = addPolygon(pts);
         setDrawPoints([]);
         setMode("select");
-        setModalTarget({ kind: "object", id });
+        setModalTarget({ kind: "node", id: nodeId });
       }
     } else if (mode === "drawLine") {
       const pts: [number, number][] = [...drawPoints, [x, z]];
@@ -131,6 +138,8 @@ export default function IndoorEditor() {
     placeElevator:  "Click on the map to place an elevator",
   };
 
+  if (!isMounted) return null;
+
   return (
     <div className="flex flex-col h-screen w-screen bg-[#f5f1ea] text-gray-800 overflow-hidden">
       <Topbar onDelete={deleteSelected} />
@@ -153,9 +162,7 @@ export default function IndoorEditor() {
 
           {/* Mode hint banner */}
           {mode !== "select" && (
-            <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-[1000]
-              bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl px-4 py-2 shadow-md
-              text-xs text-gray-700 flex items-center gap-2">
+            <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-[1000] bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl px-4 py-2 shadow-md text-xs text-gray-700 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
               {modeHints[mode] ?? mode}
               <span className="text-gray-400 ml-1">· Esc to cancel</span>
@@ -163,8 +170,7 @@ export default function IndoorEditor() {
           )}
 
           {/* Controls hint */}
-          <div className="absolute bottom-4 right-4 z-[1000] text-[10px] text-gray-400 text-right leading-5
-            pointer-events-none bg-white/90 rounded-xl px-3 py-2 shadow-sm border border-gray-200">
+          <div className="absolute bottom-4 right-4 z-[1000] text-[10px] text-gray-400 text-right leading-5 pointer-events-none bg-white/90 rounded-xl px-3 py-2 shadow-sm border border-gray-200">
             <p>Scroll — zoom</p>
             <p>Drag — pan</p>
             <p>Delete — remove selected</p>

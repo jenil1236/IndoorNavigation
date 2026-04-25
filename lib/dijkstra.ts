@@ -5,6 +5,7 @@ export interface PathResult {
   nodeIds: string[];   // ordered node IDs from → to
   totalTime: number;   // seconds
   totalDistance: number; // metres
+  nearbyMarkerIds: string[]; // POI node IDs directly connected to the path
 }
 
 export function dijkstra(
@@ -13,7 +14,7 @@ export function dijkstra(
   fromId: string,
   toId: string
 ): PathResult | null {
-  if (fromId === toId) return { nodeIds: [fromId], totalTime: 0, totalDistance: 0 };
+  if (fromId === toId) return { nodeIds: [fromId], totalTime: 0, totalDistance: 0, nearbyMarkerIds: [] };
 
   const nodeSet = new Set(nodes.map((n) => n.id));
   if (!nodeSet.has(fromId) || !nodeSet.has(toId)) return null;
@@ -78,7 +79,29 @@ export function dijkstra(
     if (edge) totalDistance += edge.distance_meters;
   }
 
-  return { nodeIds: path, totalTime: dist.get(toId)!, totalDistance };
+  // find nearby markers (POI nodes directly connected to any node in the path)
+  const pathSet = new Set(path);
+  const nearbyMarkerIdsSet = new Set<string>();
+  
+  for (const pathNodeId of path) {
+    const neighbors = adj.get(pathNodeId) ?? [];
+    for (const neighbor of neighbors) {
+      if (!pathSet.has(neighbor.id)) {
+        // check if neighbor is a POI node
+        const neighborNode = nodes.find(n => n.id === neighbor.id);
+        if (neighborNode && neighborNode.role === "poi") {
+          nearbyMarkerIdsSet.add(neighbor.id);
+        }
+      }
+    }
+  }
+
+  return { 
+    nodeIds: path, 
+    totalTime: dist.get(toId)!, 
+    totalDistance, 
+    nearbyMarkerIds: Array.from(nearbyMarkerIdsSet) 
+  };
 }
 
 // ── Direction generation ──────────────────────────────────────────────────────
@@ -148,6 +171,37 @@ function floorName(level: number): string {
   return `Basement ${Math.abs(level)}`;
 }
 
+function getLandmark(node: NavNode, nodes: NavNode[], edges: NavEdge[]): string | null {
+  if (node.role === "poi" && node.name) return node.name;
+  
+  // Check connected neighbors for POIs
+  const connectedEdges = edges.filter(e => e.fromId === node.id || e.toId === node.id);
+  for (const e of connectedEdges) {
+    const neighborId = e.fromId === node.id ? e.toId : e.fromId;
+    const neighbor = nodes.find(n => n.id === neighborId);
+    if (neighbor && neighbor.role === "poi" && neighbor.name) {
+      return neighbor.name;
+    }
+  }
+
+  // Check for 4-way junction
+  const nonMarkerNeighbors = connectedEdges.filter(e => {
+    const neighborId = e.fromId === node.id ? e.toId : e.fromId;
+    const neighbor = nodes.find(n => n.id === neighborId);
+    return neighbor && neighbor.role !== "poi";
+  });
+
+  if (nonMarkerNeighbors.length >= 4) {
+    return "junction";
+  }
+
+  if (node.role === "connector" || node.role === "entry") {
+    return node.role;
+  }
+
+  return null;
+}
+
 export function generateDirections(
   path: string[],
   nodes: NavNode[],
@@ -162,12 +216,16 @@ export function generateDirections(
 
   const startNode = nodeMap.get(path[0])!;
   const startFloor = floorMap.get(startNode.floorId);
-  steps.push({
+  
+  let currentStep: DirectionStep = {
     verb: "start",
     text: `Start at ${startNode.name || "your location"}${startFloor ? ` on ${floorName(startFloor.level)}` : ""}`,
     nodeId: path[0],
     floorLabel: startFloor?.label,
-  });
+    distance_meters: 0,
+    time: 0,
+  };
+  steps.push(currentStep);
 
   let prevBearing: number | null = null;
 
@@ -181,6 +239,9 @@ export function generateDirections(
         (e.toId === path[i] && e.fromId === path[i + 1])
     );
 
+    const dist = edge?.distance_meters || 0;
+    const time = edge?.travel_time_seconds || 0;
+
     const curFloor  = floorMap.get(cur.floorId);
     const nextFloor = floorMap.get(next.floorId);
     const floorChange = cur.floorId !== next.floorId;
@@ -192,19 +253,19 @@ export function generateDirections(
       if (edgeType === "elevator")  verb = goingUp ? "take-elevator-up"  : "take-elevator-down";
       else                          verb = goingUp ? "take-stairs-up"    : "take-stairs-down";
 
-      const actionMap: Record<string, string> = {
-        elevator: "Take the elevator", stairs: "Take the stairs",
-      };
+      const actionMap: Record<string, string> = { elevator: "Take the elevator", stairs: "Take the stairs" };
       const action = actionMap[edgeType] ?? "Take the stairs";
       const dir    = goingUp ? "up" : "down";
-      steps.push({
+      
+      currentStep = {
         verb,
         text: `${action} ${dir} to ${nextFloor ? floorName(nextFloor.level) : "next floor"}`,
-        distance_meters: edge?.distance_meters,
-        time: edge?.travel_time_seconds,
+        distance_meters: dist,
+        time: time,
         nodeId: path[i + 1],
         floorLabel: nextFloor?.label,
-      });
+      };
+      steps.push(currentStep);
       prevBearing = null; // reset after floor change
       continue;
     }
@@ -213,45 +274,83 @@ export function generateDirections(
     const b = bearing(cur.position, next.position);
 
     if (prevBearing === null) {
-      // first horizontal segment — just say "head towards"
+      // First horizontal segment after start or floor change
       const cardinals = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
       const idx = Math.round(((b % 360) + 360) % 360 / 45) % 8;
-      steps.push({
+      
+      const landmark = getLandmark(next, nodes, edges);
+      let targetText = "straight";
+      if (landmark === "junction") targetText = "towards the junction";
+      else if (landmark === "connector") targetText = "towards the stairs/elevator";
+      else if (landmark === "entry") targetText = "towards the entrance/exit";
+      else if (landmark) targetText = `towards ${landmark}`;
+
+      currentStep = {
         verb: "straight",
-        text: `Head ${cardinals[idx]} towards ${next.name || "next point"}${edge ? ` (${edge.distance_meters.toFixed(0)} m)` : ""}`,
-        distance_meters: edge?.distance_meters,
-        time: edge?.travel_time_seconds,
+        text: `Head ${cardinals[idx]} ${targetText}`,
+        distance_meters: dist,
+        time: time,
         nodeId: path[i + 1],
         floorLabel: nextFloor?.label,
-      });
+      };
+      steps.push(currentStep);
     } else {
       const diff = angleDiff(prevBearing, b);
       const verb = turnVerb(diff);
-      const verbText: Record<DirectionVerb, string> = {
-        "straight":     "Continue straight",
-        "turn-left":    "Turn left",
-        "turn-right":   "Turn right",
-        "slight-left":  "Bear left",
-        "slight-right": "Bear right",
-        "u-turn":       "Turn around",
-        "start":        "Start",
-        "arrive":       "Arrive",
-        "take-elevator-up":   "Take elevator up",
-        "take-elevator-down": "Take elevator down",
-        "take-stairs-up":     "Take stairs up",
-        "take-stairs-down":   "Take stairs down",
-      };
-      steps.push({
-        verb,
-        text: `${verbText[verb]} towards ${next.name || "next point"}${edge ? ` (${edge.distance_meters.toFixed(0)} m)` : ""}`,
-        distance_meters: edge?.distance_meters,
-        time: edge?.travel_time_seconds,
-        nodeId: path[i + 1],
-        floorLabel: nextFloor?.label,
-      });
+      
+      if (verb === "straight") {
+        // Collapse straight segment into current step
+        currentStep.distance_meters = (currentStep.distance_meters || 0) + dist;
+        currentStep.time = (currentStep.time || 0) + time;
+        // Optionally update the landmark if we pass by a POI while going straight
+        const landmark = getLandmark(next, nodes, edges);
+        if (landmark && landmark !== "junction" && landmark !== "connector" && landmark !== "entry") {
+          currentStep.text = currentStep.text.split(", passing")[0] + `, passing ${landmark}`;
+        }
+      } else {
+        // We have a turn
+        const verbText: Record<DirectionVerb, string> = {
+          "straight":     "Continue straight",
+          "turn-left":    "Turn left",
+          "turn-right":   "Turn right",
+          "slight-left":  "Bear left",
+          "slight-right": "Bear right",
+          "u-turn":       "Turn around",
+          "start":        "Start",
+          "arrive":       "Arrive",
+          "take-elevator-up":   "Take elevator up",
+          "take-elevator-down": "Take elevator down",
+          "take-stairs-up":     "Take stairs up",
+          "take-stairs-down":   "Take stairs down",
+        };
+
+        const landmark = getLandmark(cur, nodes, edges); // landmark at the turn node
+        let contextText = "";
+        if (landmark === "junction") contextText = " at the junction";
+        else if (landmark === "connector") contextText = " at the stairs/elevator";
+        else if (landmark === "entry") contextText = " at the entrance/exit";
+        else if (landmark) contextText = ` at ${landmark}`;
+
+        currentStep = {
+          verb,
+          text: `${verbText[verb]}${contextText}`,
+          distance_meters: dist,
+          time: time,
+          nodeId: path[i + 1],
+          floorLabel: nextFloor?.label,
+        };
+        steps.push(currentStep);
+      }
     }
 
     prevBearing = b;
+  }
+
+  // Update text with final distances for straight steps
+  for (const step of steps) {
+    if (step.distance_meters && step.verb !== "arrive") {
+      step.text += ` (${Math.round(step.distance_meters)} m)`;
+    }
   }
 
   const endNode  = nodeMap.get(path[path.length - 1])!;
