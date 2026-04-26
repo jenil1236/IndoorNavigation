@@ -74,7 +74,7 @@ export default function IndoorPreview() {
                 label="Destination"
               />
               <LegendItem
-                icon={<span className="w-5 h-1.5 rounded-full bg-[#06B6D4]" />}
+                icon={<span className="w-5 h-1.5 rounded-full bg-[#3B82F6]" />}
                 label="Route"
               />
               <LegendItem

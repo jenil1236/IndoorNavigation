@@ -80,6 +80,27 @@ export default function PreviewSidebar({
 
   return (
     <aside className="w-72 shrink-0 flex flex-col bg-white border-r border-gray-200 overflow-hidden shadow-sm">
+      {/* ── Map Settings ── */}
+      <div className="p-4 border-b border-gray-100 bg-gray-50/50">
+        <p className="text-[9px] font-semibold uppercase tracking-widest text-gray-400 mb-2 px-1">Map Settings</p>
+        <div className="px-1">
+          <div className="flex justify-between items-center mb-1">
+            <label className="text-[10px] font-medium text-gray-600">Rotation</label>
+            <span className="text-[10px] font-bold text-blue-600">{useEditorStore((s) => s.mapRotation)}°</span>
+          </div>
+          <input 
+            type="range" min="0" max="360" step="5"
+            value={useEditorStore((s) => s.mapRotation)}
+            onChange={(e) => useEditorStore.getState().setMapRotation(parseInt(e.target.value))}
+            className="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+          />
+          <button 
+            onClick={() => useEditorStore.getState().setMapRotation(0)}
+            className="mt-1.5 text-[9px] text-gray-400 hover:text-blue-600 transition-colors">
+            Reset Rotation
+          </button>
+        </div>
+      </div>
       {/* Header — Google Maps style */}
       <div className="px-4 pt-4 pb-3 border-b border-gray-100">
         <div className="flex items-center gap-2 mb-3">

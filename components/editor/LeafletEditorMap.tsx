@@ -6,23 +6,35 @@ import { EditorMode, ObjectType, EditorObject, NavNode, getMarkerAsset } from "@
 import { useEditorStore } from "./useEditorStore";
 
 /* ── Coord helpers ─────────────────────────────────────────────────────────── */
-const toLatLng = (x: number, z: number): L.LatLng => L.latLng(-z, x);
-const fromLatLng = (ll: L.LatLng): [number, number] => [ll.lng, -ll.lat];
+const MAP_CENTER: [number, number] = [120, 40];
 
-/* ── Grid layer ────────────────────────────────────────────────────────────── */
-class GridLayer extends L.GridLayer {
-  createTile(coords: L.Coords) {
-    const tile = document.createElement("canvas");
-    const size = this.getTileSize();
-    tile.width = size.x; tile.height = size.y;
-    const ctx = tile.getContext("2d")!;
-    ctx.strokeStyle = "#d1c9b8"; ctx.lineWidth = 0.5;
-    const step = 40 / Math.pow(2, coords.z);
-    for (let x = 0; x <= size.x; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size.y); ctx.stroke(); }
-    for (let y = 0; y <= size.y; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size.x, y); ctx.stroke(); }
-    return tile;
-  }
-}
+const rotatePoint = (x: number, z: number, angleDeg: number, cx = MAP_CENTER[0], cz = MAP_CENTER[1]): [number, number] => {
+  if (angleDeg === 0) return [x, z];
+  const angleRad = (angleDeg * Math.PI) / 180;
+  const cos = Math.cos(angleRad);
+  const sin = Math.sin(angleRad);
+  const dx = x - cx;
+  const dz = z - cz;
+  return [
+    dx * cos - dz * sin + cx,
+    dx * sin + dz * cos + cz
+  ];
+};
+
+const unrotatePoint = (x: number, z: number, angleDeg: number, cx = MAP_CENTER[0], cz = MAP_CENTER[1]): [number, number] => {
+  return rotatePoint(x, z, -angleDeg, cx, cz);
+};
+
+const toLatLng = (x: number, z: number, rotation = 0): L.LatLng => {
+  const [rx, rz] = rotatePoint(x, z, rotation);
+  return L.latLng(-rz, rx);
+};
+
+const fromLatLng = (ll: L.LatLng, rotation = 0): [number, number] => {
+  return unrotatePoint(ll.lng, -ll.lat, rotation);
+};
+
+
 
 /* ── Marker icon builder ───────────────────────────────────────────────────── */
 function makeMarkerIcon(assetPath: string, isSelected: boolean): L.DivIcon {
@@ -90,29 +102,23 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
 
   const map = useMap();
   const { floors, activeFloorId, objects, navNodes, navEdges,
-    addNavNode, selectObject, selectedId, moveObject } = useEditorStore();
+    addNavNode, selectObject, selectedId, moveObject, mapRotation } = useEditorStore();
 
   const floorGroups  = useRef<Map<string, L.LayerGroup>>(new Map());
   const objectLayers = useRef<Map<string, L.Layer>>(new Map());
   const nodeLayers   = useRef<Map<string, L.Marker | L.CircleMarker>>(new Map());
   const edgeLayers   = useRef<Map<string, L.Polyline>>(new Map());
-  const gridRef      = useRef<L.GridLayer | null>(null);
   const previewRef   = useRef<L.Polyline | null>(null);
   const cursorRef    = useRef<[number, number] | null>(null);
 
-  const refs = useRef({ mode, onNodeClick, onEdgeClick, onObjectClick, selectObject, onMapClick, onMapDblClick, onNodePlaced, drawPoints });
+  const refs = useRef({ mode, onNodeClick, onEdgeClick, onObjectClick, selectObject, onMapClick, onMapDblClick, onNodePlaced, drawPoints, mapRotation });
   useEffect(() => {
-    refs.current = { mode, onNodeClick, onEdgeClick, onObjectClick, selectObject, onMapClick, onMapDblClick, onNodePlaced, drawPoints };
-  }, [mode, onNodeClick, onEdgeClick, onObjectClick, selectObject, onMapClick, onMapDblClick, onNodePlaced, drawPoints]);
+    refs.current = { mode, onNodeClick, onEdgeClick, onObjectClick, selectObject, onMapClick, onMapDblClick, onNodePlaced, drawPoints, mapRotation };
+  }, [mode, onNodeClick, onEdgeClick, onObjectClick, selectObject, onMapClick, onMapDblClick, onNodePlaced, drawPoints, mapRotation]);
 
   useEffect(() => { onMapReady(map); }, [map, onMapReady]);
 
-  // Grid
-  useEffect(() => {
-    if (gridRef.current) return;
-    const g = new GridLayer({ opacity: 0.8, zIndex: 1 });
-    g.addTo(map); gridRef.current = g;
-  }, [map]);
+
 
   // ── Floor groups — only active floor visible ──────────────────────────────
   useEffect(() => {
@@ -167,7 +173,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
 
       // ── polygon ──
       if (obj.type === "polygon") {
-        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz));
+        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz, mapRotation));
         if (pts.length < 3) return;
 
         // Resolve label from linked POI node
@@ -204,7 +210,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
 
       // ── line ──
       if (obj.type === "line") {
-        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz));
+        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz, mapRotation));
         if (pts.length < 2) return;
         if (existing instanceof L.Polyline && !(existing instanceof L.Polygon)) {
           existing.setLatLngs(pts);
@@ -221,7 +227,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
       // ── staircase / elevator ──
       if (obj.type === "staircase" || obj.type === "elevator") {
         const pos = obj.position_absolute || [0, 0, 0];
-        const ll  = toLatLng(pos[0], pos[2]);
+        const ll  = toLatLng(pos[0], pos[2], mapRotation);
 
         if (existing && existing instanceof L.Marker) {
           (existing as L.Marker).setLatLng(ll);
@@ -240,7 +246,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
         vmarker.bindTooltip(`<b>${obj.name ?? obj.type}</b>`, { permanent: false, direction: "top" });
         vmarker.on("click", (e) => { L.DomEvent.stopPropagation(e); refs.current.selectObject(obj.id); refs.current.onObjectClick(obj); });
         vmarker.on("dragend", (e) => {
-          const [nx, nz] = fromLatLng((e.target as L.Marker).getLatLng());
+          const [nx, nz] = fromLatLng((e.target as L.Marker).getLatLng(), refs.current.mapRotation);
           moveObject(obj.id, [nx, 0, nz]);
         });
         if (group) group.addLayer(vmarker); else vmarker.addTo(map);
@@ -249,7 +255,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
       }
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [objects, navNodes, selectedId, activeFloorId, mode, map]);
+  }, [objects, navNodes, selectedId, activeFloorId, mode, map, mapRotation]);
 
   // ── Render nav nodes ──────────────────────────────────────────────────────
   useEffect(() => {
@@ -267,7 +273,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
         return;
       }
 
-      const ll = toLatLng(node.position[0], node.position[2]);
+      const ll = toLatLng(node.position[0], node.position[2], mapRotation);
       const existing = nodeLayers.current.get(node.id);
 
       if (node.role === "poi") {
@@ -298,7 +304,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
         marker.on("click", (e) => { L.DomEvent.stopPropagation(e); refs.current.selectObject(node.id); refs.current.onNodeClick(node.id); });
         // NOTE: we need to update node position on dragend, so we call store action updateNavNode instead of moveObject
         marker.on("dragend", (e) => {
-          const [nx, nz] = fromLatLng((e.target as L.Marker).getLatLng());
+          const [nx, nz] = fromLatLng((e.target as L.Marker).getLatLng(), refs.current.mapRotation);
           useEditorStore.getState().updateNavNode(node.id, { position: [nx, 0, nz] });
         });
         marker.addTo(map);
@@ -324,7 +330,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
       }
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navNodes, pendingNodeId, selectedId, activeFloorId, map]);
+  }, [navNodes, pendingNodeId, selectedId, activeFloorId, map, mapRotation]);
 
   // ── Render nav edges ──────────────────────────────────────────────────────
   useEffect(() => {
@@ -345,18 +351,24 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
       const color = crossFloor ? "#A78BFA" : "#60A5FA";
       const existing = edgeLayers.current.get(edge.id);
       if (existing) {
-        existing.setLatLngs([toLatLng(from.position[0], from.position[2]), toLatLng(to.position[0], to.position[2])]);
+        existing.setLatLngs([
+          toLatLng(from.position[0], from.position[2], mapRotation),
+          toLatLng(to.position[0], to.position[2], mapRotation)
+        ]);
         existing.setStyle({ color, dashArray: crossFloor ? "6 3" : undefined });
         return;
       }
-      const line = L.polyline([toLatLng(from.position[0], from.position[2]), toLatLng(to.position[0], to.position[2])],
+      const line = L.polyline([
+        toLatLng(from.position[0], from.position[2], mapRotation),
+        toLatLng(to.position[0], to.position[2], mapRotation)
+      ],
         { color, weight: 2, opacity: 0.7, dashArray: crossFloor ? "6 3" : undefined });
       line.on("click", (e) => { L.DomEvent.stopPropagation(e); if (refs.current.mode === "select") refs.current.onEdgeClick(edge.id); });
       line.addTo(map);
       edgeLayers.current.set(edge.id, line);
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navEdges, navNodes, activeFloorId, mode, map]);
+  }, [navEdges, navNodes, activeFloorId, mode, map, mapRotation]);
 
   // ── Draw preview polyline ─────────────────────────────────────────────────
   useEffect(() => {
@@ -365,25 +377,25 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
       if (previewRef.current) { map.removeLayer(previewRef.current); previewRef.current = null; }
       return;
     }
-    const pts = drawPoints.map(([px, pz]) => toLatLng(px, pz));
+    const pts = drawPoints.map(([px, pz]) => toLatLng(px, pz, mapRotation));
     if (!previewRef.current) {
       previewRef.current = L.polyline(pts, { color: "#06B6D4", weight: 2, dashArray: "6 4", opacity: 0.8 }).addTo(map);
     } else {
       previewRef.current.setLatLngs(pts);
     }
-  }, [drawPoints, mode, map]);
+  }, [drawPoints, mode, map, mapRotation]);
 
   // ── Cursor tracking for draw preview ────────────────────────────────────
   useMapEvents({
     mousemove(e) {
-      cursorRef.current = fromLatLng(e.latlng);
+      cursorRef.current = fromLatLng(e.latlng, refs.current.mapRotation);
       if (previewRef.current && refs.current.drawPoints.length > 0) {
-        const pts = [...refs.current.drawPoints.map(([px, pz]) => toLatLng(px, pz)), e.latlng];
+        const pts = [...refs.current.drawPoints.map(([px, pz]) => toLatLng(px, pz, refs.current.mapRotation)), e.latlng];
         previewRef.current.setLatLngs(pts);
       }
     },
     click(e) {
-      const [x, z] = fromLatLng(e.latlng);
+      const [x, z] = fromLatLng(e.latlng, refs.current.mapRotation);
       const r = refs.current;
       if (r.mode === "addNode") {
         const id = addNavNode([x, 0, z]); r.onNodePlaced(id);
@@ -394,7 +406,7 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
       }
     },
     dblclick(e) {
-      const [x, z] = fromLatLng(e.latlng);
+      const [x, z] = fromLatLng(e.latlng, refs.current.mapRotation);
       const r = refs.current;
       if (r.mode === "drawPolygon" || r.mode === "drawLine") { r.onMapDblClick(x, z); }
     },
@@ -416,19 +428,19 @@ function InnerMap({ mode, pendingNodeId, drawPoints, onNodeClick, onEdgeClick,
 
 /* ── Reset view ───────────────────────────────────────────────────────────── */
 function ResetView({ mapRef }: { mapRef: React.MutableRefObject<L.Map | null> }) {
-  const { objects, navNodes, activeFloorId } = useEditorStore();
+  const { objects, navNodes, activeFloorId, mapRotation } = useEditorStore();
   const handleReset = useCallback(() => {
     const m = mapRef.current; if (!m) return;
     const pts: L.LatLng[] = [];
     objects.filter((o) => o.floorId === activeFloorId).forEach((o) => {
-      if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz)));
-      else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2]));
+      if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz, mapRotation)));
+      else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2], mapRotation));
     });
     navNodes.filter((n) => n.floorId === activeFloorId)
-      .forEach((n) => pts.push(toLatLng(n.position[0], n.position[2])));
+      .forEach((n) => pts.push(toLatLng(n.position[0], n.position[2], mapRotation)));
     if (pts.length === 0) m.setView([0, 0], 2);
     else m.fitBounds(L.latLngBounds(pts).pad(0.2));
-  }, [objects, navNodes, activeFloorId, mapRef]);
+  }, [objects, navNodes, activeFloorId, mapRef, mapRotation]);
 
   return (
     <button onClick={handleReset} title="Reset view"
@@ -461,13 +473,13 @@ export default function LeafletEditorMap(props: LeafletEditorMapProps) {
 
   const handleMapReady = useCallback((map: L.Map) => {
     mapRef.current = map; setMapReady(true);
-    const { objects, navNodes, activeFloorId } = useEditorStore.getState();
+    const { objects, navNodes, activeFloorId, mapRotation } = useEditorStore.getState();
     const pts: L.LatLng[] = [];
     objects.filter((o) => o.floorId === activeFloorId).forEach((o) => {
-      if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz)));
-      else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2]));
+      if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz, mapRotation)));
+      else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2], mapRotation));
     });
-    navNodes.filter((n) => n.floorId === activeFloorId).forEach((n) => pts.push(toLatLng(n.position[0], n.position[2])));
+    navNodes.filter((n) => n.floorId === activeFloorId).forEach((n) => pts.push(toLatLng(n.position[0], n.position[2], mapRotation)));
     if (pts.length > 0) map.fitBounds(L.latLngBounds(pts).pad(0.2));
   }, []);
 

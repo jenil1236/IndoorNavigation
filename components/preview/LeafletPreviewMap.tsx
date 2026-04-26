@@ -5,27 +5,33 @@ import L from "leaflet";
 import { useEditorStore } from "@/components/editor/useEditorStore";
 import { EditorObject, getMarkerAsset } from "@/types/editor";
 
-const toLatLng = (x: number, z: number): L.LatLng => L.latLng(-z, x);
+/* ── Coord helpers ─────────────────────────────────────────────────────────── */
+const MAP_CENTER: [number, number] = [120, 40];
 
-/* ── Grid ──────────────────────────────────────────────────────────────────── */
-class GridLayer extends L.GridLayer {
-  createTile(coords: L.Coords) {
-    const tile = document.createElement("canvas");
-    const size = this.getTileSize();
-    tile.width = size.x; tile.height = size.y;
-    const ctx = tile.getContext("2d")!;
-    ctx.strokeStyle = "#d1c9b8"; ctx.lineWidth = 0.4;
-    const step = 40 / Math.pow(2, coords.z);
-    for (let x = 0; x <= size.x; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size.y); ctx.stroke(); }
-    for (let y = 0; y <= size.y; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size.x, y); ctx.stroke(); }
-    return tile;
-  }
-}
+const rotatePoint = (x: number, z: number, angleDeg: number, cx = MAP_CENTER[0], cz = MAP_CENTER[1]): [number, number] => {
+  if (angleDeg === 0) return [x, z];
+  const angleRad = (angleDeg * Math.PI) / 180;
+  const cos = Math.cos(angleRad);
+  const sin = Math.sin(angleRad);
+  const dx = x - cx;
+  const dz = z - cz;
+  return [
+    dx * cos - dz * sin + cx,
+    dx * sin + dz * cos + cz
+  ];
+};
+
+const toLatLng = (x: number, z: number, rotation = 0): L.LatLng => {
+  const [rx, rz] = rotatePoint(x, z, rotation);
+  return L.latLng(-rz, rx);
+};
+
+
 
 /* ── Marker icon for preview ───────────────────────────────────────────────── */
 function makePreviewMarkerIcon(assetPath: string, isOnPath: boolean): L.DivIcon {
-  const ring = isOnPath ? "3px solid #06B6D4" : "2.5px solid white";
-  const glow = isOnPath ? "0 0 0 3px rgba(6,182,212,0.35), 0 4px 12px rgba(0,0,0,0.3)" : "0 3px 10px rgba(0,0,0,0.22)";
+  const ring = isOnPath ? "3px solid #3B82F6" : "2.5px solid white";
+  const glow = isOnPath ? "0 0 0 3px rgba(59,130,246,0.35), 0 4px 12px rgba(0,0,0,0.3)" : "0 3px 10px rgba(0,0,0,0.22)";
   return L.divIcon({
     className: "",
     iconSize: [40, 48],
@@ -38,7 +44,7 @@ function makePreviewMarkerIcon(assetPath: string, isOnPath: boolean): L.DivIcon 
           <img src="${assetPath}" onerror="this.src='/markers/fallback.png'"
             style="width:24px;height:24px;object-fit:contain;transform:rotate(45deg);" />
         </div>
-        <div style="width:2px;height:7px;background:${isOnPath ? '#06B6D4' : '#9ca3af'};margin-top:-1px;border-radius:1px;"></div>
+        <div style="width:2px;height:7px;background:${isOnPath ? '#3B82F6' : '#9ca3af'};margin-top:-1px;border-radius:1px;"></div>
       </div>`,
   });
 }
@@ -83,17 +89,12 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
   onMapReady: (map: L.Map) => void;
 }) {
   const map = useMap();
-  const { objects, navNodes, navEdges } = useEditorStore();
-  const gridRef   = useRef<L.GridLayer | null>(null);
+  const { objects, navNodes, navEdges, mapRotation } = useEditorStore();
   const layersRef = useRef<L.Layer[]>([]);
 
   useEffect(() => { onMapReady(map); }, [map, onMapReady]);
 
-  useEffect(() => {
-    if (gridRef.current) return;
-    const g = new GridLayer({ opacity: 0.8, zIndex: 1 });
-    g.addTo(map); gridRef.current = g;
-  }, [map]);
+
 
   useEffect(() => {
     layersRef.current.forEach((l) => map.removeLayer(l));
@@ -106,10 +107,10 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
     /* ── Objects (active floor only) ── */
     objects.filter((obj) => obj.floorId === activeFloorId).forEach((obj: EditorObject) => {
       if (obj.type === "polygon") {
-        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz));
+        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz, mapRotation));
         if (pts.length < 3) return;
         const poly = L.polygon(pts, {
-          fillColor: "#dbeafe", color: "#3b82f6", weight: 1.5, fillOpacity: 0.3, opacity: 0.7,
+          fillColor: "#ebedf0", color: "#dadce0", weight: 1.5, fillOpacity: 1, opacity: 1,
         });
         const poiNode = obj.poi_node_id ? navNodes.find((n) => n.id === obj.poi_node_id) : undefined;
         const label = poiNode?.name || obj.name;
@@ -123,8 +124,18 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
       }
 
       if (obj.type === "line") {
-        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz));
+        const pts = (obj.points ?? []).map(([px, pz]) => toLatLng(px, pz, mapRotation));
         if (pts.length < 2) return;
+
+        // If it's a boundary wall, render as a white-filled polygon for the floor
+        if (obj.name?.toLowerCase().includes("wall") && pts.length >= 3) {
+          const wallPoly = L.polygon(pts, {
+            fillColor: "#ffffff", color: "#dadce0", weight: 1.5, fillOpacity: 1, opacity: 1,
+          });
+          wallPoly.addTo(map); layersRef.current.push(wallPoly);
+          return;
+        }
+
         const line = L.polyline(pts, { color: "#6b7280", weight: 2, opacity: 0.7 });
         line.addTo(map); layersRef.current.push(line);
         return;
@@ -132,7 +143,7 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
 
       if (obj.type === "staircase" || obj.type === "elevator") {
         const pos = obj.position_absolute || [0, 0, 0];
-        const vm  = L.marker(toLatLng(pos[0], pos[2]), { icon: makeVerticalIcon(obj.type) });
+        const vm  = L.marker(toLatLng(pos[0], pos[2], mapRotation), { icon: makeVerticalIcon(obj.type) });
         vm.bindTooltip(`<b>${obj.name ?? obj.type}</b>`, { direction: "top" });
         vm.addTo(map); layersRef.current.push(vm);
         return;
@@ -146,10 +157,14 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
       if (!from || !to) return;
       if (from.floorId !== activeFloorId && to.floorId !== activeFloorId) return;
       const onPath = pathSet.has(edge.fromId) && pathSet.has(edge.toId);
-      if (onPath) return;
-      const line = L.polyline([toLatLng(from.position[0], from.position[2]), toLatLng(to.position[0], to.position[2])],
-        { color: "#94A3B8", weight: 1.5, opacity: 0.2 });
-      line.addTo(map); layersRef.current.push(line);
+      const pts = [
+        toLatLng(from.position[0], from.position[2], mapRotation),
+        toLatLng(to.position[0], to.position[2], mapRotation)
+      ];
+      const border = L.polyline(pts, { color: "#9aa8b8", weight: 12, opacity: 1, lineCap: "round", lineJoin: "round" });
+      const walkway = L.polyline(pts, { color: "#a8b8c8", weight: 10, opacity: 1, lineCap: "round", lineJoin: "round" });
+      border.addTo(map); layersRef.current.push(border);
+      walkway.addTo(map); layersRef.current.push(walkway);
     });
 
     /* ── Path line ── */
@@ -163,7 +178,7 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
         if (!node) continue;
 
         if (node.floorId === activeFloorId) {
-          currentSegment.push(toLatLng(node.position[0], node.position[2]));
+          currentSegment.push(toLatLng(node.position[0], node.position[2], mapRotation));
         } else {
           if (currentSegment.length > 0) {
             segments.push(currentSegment);
@@ -176,8 +191,7 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
       segments.forEach((pathPts) => {
         if (pathPts.length < 2) return;
         [
-          L.polyline(pathPts, { color: "#0891b2", weight: 9, opacity: 0.25, lineCap: "round", lineJoin: "round" }),
-          L.polyline(pathPts, { color: "#06B6D4", weight: 5, opacity: 0.92, lineCap: "round", lineJoin: "round" }),
+          L.polyline(pathPts, { color: "#51d1f0", weight: 4, opacity: 1, lineCap: "round", lineJoin: "round" }),
         ].forEach((l) => { l.addTo(map); layersRef.current.push(l); });
 
         const animLine = L.polyline(pathPts, { color: "white", weight: 2, opacity: 0.7, dashArray: "8 16", dashOffset: "0" });
@@ -194,7 +208,7 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
     if (startId) {
       const n = navNodes.find((n) => n.id === startId);
       if (n) {
-        const m = L.marker(toLatLng(n.position[0], n.position[2]), { icon: makeStartIcon(), zIndexOffset: 1000 });
+        const m = L.marker(toLatLng(n.position[0], n.position[2], mapRotation), { icon: makeStartIcon(), zIndexOffset: 1000 });
         if (n.name) m.bindTooltip(n.name, { direction: "top" });
         m.addTo(map); layersRef.current.push(m);
       }
@@ -202,7 +216,7 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
     if (endId && endId !== startId) {
       const n = navNodes.find((n) => n.id === endId);
       if (n) {
-        const m = L.marker(toLatLng(n.position[0], n.position[2]), { icon: makePinIcon(), zIndexOffset: 1000 });
+        const m = L.marker(toLatLng(n.position[0], n.position[2], mapRotation), { icon: makePinIcon(), zIndexOffset: 1000 });
         if (n.name) m.bindTooltip(n.name, { direction: "top" });
         m.addTo(map); layersRef.current.push(m);
       }
@@ -215,7 +229,7 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
       
       if (node.role === "poi") {
         const assetPath = getMarkerAsset(node.category);
-        const marker = L.marker(toLatLng(node.position[0], node.position[2]), { icon: makePreviewMarkerIcon(assetPath, onPath) });
+        const marker = L.marker(toLatLng(node.position[0], node.position[2], mapRotation), { icon: makePreviewMarkerIcon(assetPath, onPath) });
         // Hover-reveal tooltip
         const html = `<div style="padding:8px 10px;min-width:130px;max-width:180px;background:#111827;border-radius:10px;border:1px solid #374151;box-shadow:0 4px 16px rgba(0,0,0,0.5)">
           <p style="font-size:12px;font-weight:700;color:#f9fafb;margin:0 0 2px">${node.name || "POI"}</p>
@@ -228,11 +242,11 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
       }
 
       // Normal node
-      const circle = L.circleMarker(toLatLng(node.position[0], node.position[2]), {
-        radius: onPath ? 4 : 3,
-        fillColor: onPath ? "#06B6D4" : "#94A3B8",
-        color: onPath ? "#0891b2" : "#64748B",
-        weight: 1, fillOpacity: onPath ? 0.85 : 0.3, opacity: onPath ? 1 : 0.4,
+      const circle = L.circleMarker(toLatLng(node.position[0], node.position[2], mapRotation), {
+        radius: onPath ? 4.5 : 3,
+        fillColor: onPath ? "#EF4444" : "#94A3B8",
+        color: onPath ? "#FFFFFF" : "#64748B",
+        weight: onPath ? 2 : 1, fillOpacity: onPath ? 1 : 0.3, opacity: onPath ? 1 : 0.4,
       });
       circle.bindTooltip(`<div style="font-size:11px"><b>${node.name || node.role}</b><br/><span style="color:#9ca3af">${node.role}</span></div>`, { direction: "top" });
       circle.addTo(map); layersRef.current.push(circle);
@@ -241,11 +255,11 @@ function PreviewInnerMap({ pathNodeIds, activeFloorId, onMapReady }: {
     /* ── Fit path ── */
     if (pathNodeIds.length > 0) {
       const pts = pathNodeIds.map((id) => navNodes.find((n) => n.id === id))
-        .filter(Boolean).map((n) => toLatLng(n!.position[0], n!.position[2]));
+        .filter(Boolean).map((n) => toLatLng(n!.position[0], n!.position[2], mapRotation));
       if (pts.length > 0) map.fitBounds(L.latLngBounds(pts).pad(0.25), { animate: true });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathNodeIds, activeFloorId, objects, navNodes, navEdges, map]);
+  }, [pathNodeIds, activeFloorId, objects, navNodes, navEdges, map, mapRotation]);
 
   return null;
 }
@@ -258,13 +272,13 @@ export default function LeafletPreviewMap({ pathNodeIds }: { pathNodeIds: string
 
   const handleMapReady = useCallback((map: L.Map) => {
     mapRef.current = map;
-    const { objects, navNodes, activeFloorId: fid } = useEditorStore.getState();
+    const { objects, navNodes, activeFloorId: fid, mapRotation } = useEditorStore.getState();
     const pts: L.LatLng[] = [];
     objects.filter((o) => o.floorId === fid).forEach((o) => {
-      if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz)));
-      else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2]));
+      if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz, mapRotation)));
+      else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2], mapRotation));
     });
-    navNodes.filter((n) => n.floorId === fid).forEach((n) => pts.push(toLatLng(n.position[0], n.position[2])));
+    navNodes.filter((n) => n.floorId === fid).forEach((n) => pts.push(toLatLng(n.position[0], n.position[2], mapRotation)));
     if (pts.length > 0) map.fitBounds(L.latLngBounds(pts).pad(0.15));
   }, []);
 
@@ -276,7 +290,7 @@ export default function LeafletPreviewMap({ pathNodeIds }: { pathNodeIds: string
       <MapContainer center={[0, 0]} zoom={2} minZoom={-2} maxZoom={6}
         zoomSnap={0.5} crs={L.CRS.Simple}
         maxBounds={[[-300, -300], [300, 300]]} maxBoundsViscosity={0.8}
-        style={{ width: "100%", height: "100%", background: "#f5f1ea" }}
+        style={{ width: "100%", height: "100%", background: "#f1f3f4" }}
         zoomControl={true} doubleClickZoom={false}>
         <PreviewInnerMap pathNodeIds={pathNodeIds} activeFloorId={localFloorId} onMapReady={handleMapReady} />
       </MapContainer>
@@ -298,13 +312,13 @@ export default function LeafletPreviewMap({ pathNodeIds }: { pathNodeIds: string
       {/* Reset view */}
       <button onClick={() => {
         const map = mapRef.current; if (!map) return;
-        const { objects, navNodes } = useEditorStore.getState();
+        const { objects, navNodes, mapRotation } = useEditorStore.getState();
         const pts: L.LatLng[] = [];
         objects.filter((o) => o.floorId === localFloorId).forEach((o) => {
-          if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz)));
-          else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2]));
+          if (o.points) o.points.forEach(([px, pz]) => pts.push(toLatLng(px, pz, mapRotation)));
+          else if (o.position_absolute) pts.push(toLatLng(o.position_absolute[0], o.position_absolute[2], mapRotation));
         });
-        navNodes.filter((n) => n.floorId === localFloorId).forEach((n) => pts.push(toLatLng(n.position[0], n.position[2])));
+        navNodes.filter((n) => n.floorId === localFloorId).forEach((n) => pts.push(toLatLng(n.position[0], n.position[2], mapRotation)));
         if (pts.length > 0) map.fitBounds(L.latLngBounds(pts).pad(0.15)); else map.setView([0, 0], 2);
       }}
         className="absolute bottom-4 left-4 z-[1000] flex items-center gap-1.5 px-3 py-2 rounded-lg
