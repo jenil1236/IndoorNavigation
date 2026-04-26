@@ -43,6 +43,7 @@ interface EditorStore {
   selectedId: string | null;
   navNodes: NavNode[];
   navEdges: NavEdge[];
+  mapRotation: number;
 
   // floor actions
   addFloor: (label: string, level: number) => void;
@@ -83,6 +84,7 @@ interface EditorStore {
   hasLoadedSeed: boolean;
   loadSeed: () => void;
   exportJSON: () => string;
+  setMapRotation: (deg: number) => void;
 }
 
 export const useEditorStore = create<EditorStore>((set, get) => ({
@@ -93,6 +95,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   navNodes: [],
   navEdges: [],
   hasLoadedSeed: false,
+  mapRotation: 0,
 
   // ── Floor management ──────────────────────────────────────────────────────
   addFloor: (label, level) => set((s) => {
@@ -427,4 +430,6 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       selectedId: null,
       hasLoadedSeed: true,
     }),
+
+  setMapRotation: (deg) => set({ mapRotation: deg }),
 }));
