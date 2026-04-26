@@ -80,27 +80,6 @@ export default function PreviewSidebar({
 
   return (
     <aside className="w-72 shrink-0 flex flex-col bg-white border-r border-gray-200 overflow-hidden shadow-sm">
-      {/* ── Map Settings ── */}
-      <div className="p-4 border-b border-gray-100 bg-gray-50/50">
-        <p className="text-[9px] font-semibold uppercase tracking-widest text-gray-400 mb-2 px-1">Map Settings</p>
-        <div className="px-1">
-          <div className="flex justify-between items-center mb-1">
-            <label className="text-[10px] font-medium text-gray-600">Rotation</label>
-            <span className="text-[10px] font-bold text-blue-600">{useEditorStore((s) => s.mapRotation)}°</span>
-          </div>
-          <input 
-            type="range" min="0" max="360" step="5"
-            value={useEditorStore((s) => s.mapRotation)}
-            onChange={(e) => useEditorStore.getState().setMapRotation(parseInt(e.target.value))}
-            className="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
-          />
-          <button 
-            onClick={() => useEditorStore.getState().setMapRotation(0)}
-            className="mt-1.5 text-[9px] text-gray-400 hover:text-blue-600 transition-colors">
-            Reset Rotation
-          </button>
-        </div>
-      </div>
       {/* Header — Google Maps style */}
       <div className="px-4 pt-4 pb-3 border-b border-gray-100">
         <div className="flex items-center gap-2 mb-3">
@@ -124,8 +103,7 @@ export default function PreviewSidebar({
             onFocus={() => setFromOpen(true)}
             onBlur={() => setTimeout(() => setFromOpen(false), 150)}
             placeholder="Choose starting point"
-            className="w-full bg-gray-50 border border-gray-200 rounded-lg pl-8 pr-3 py-2.5 text-sm text-gray-800
-              placeholder:text-gray-400 focus:outline-none focus:border-[#4285f4] focus:bg-white transition shadow-sm"
+            className="w-full bg-gray-50 border border-gray-200 rounded-lg pl-8 pr-3 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#4285f4] focus:bg-white transition shadow-sm"
           />
           {fromOpen && filteredFrom.length > 0 && (
             <div className="absolute z-20 top-full mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-48 overflow-y-auto">
@@ -163,8 +141,7 @@ export default function PreviewSidebar({
             onFocus={() => setToOpen(true)}
             onBlur={() => setTimeout(() => setToOpen(false), 150)}
             placeholder="Choose destination"
-            className="w-full bg-gray-50 border border-gray-200 rounded-lg pl-8 pr-3 py-2.5 text-sm text-gray-800
-              placeholder:text-gray-400 focus:outline-none focus:border-[#ea4335] focus:bg-white transition shadow-sm"
+            className="w-full bg-gray-50 border border-gray-200 rounded-lg pl-8 pr-3 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#ea4335] focus:bg-white transition shadow-sm"
           />
           {toOpen && filteredTo.length > 0 && (
             <div className="absolute z-20 top-full mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-48 overflow-y-auto">
@@ -186,10 +163,7 @@ export default function PreviewSidebar({
         <button
           onClick={handleFind}
           disabled={!fromId || !toId}
-          className="w-full py-2.5 rounded-xl text-sm font-semibold
-            bg-[#1a73e8] text-white
-            hover:bg-[#1557b0] disabled:opacity-40 disabled:cursor-not-allowed
-            transition-all shadow-sm active:scale-[0.98]"
+          className="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#1a73e8] text-white hover:bg-[#1557b0] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm active:scale-[0.98]"
         >
           Get Directions
         </button>

@@ -1,548 +1,550 @@
 {
-  "version": "4.2",
+  "version": "4.1",
   "metadata": {
-    "last_updated": "2026-04-25",
+    "last_updated": "2026-04-26",
     "mall_name": "Kempegowda International Airport T2",
     "currency": "INR",
-    "timezone": "Asia/Kolkata"
+    "timezone": "Asia/Kolkata",
+    "total_area_sqm": 255000,
+    "capacity_mppa": 25,
+    "international_operations_start": "2023-09-12",
+    "domestic_operations_start": "2023-01-15"
   },
   "floors": [
     {
       "id": "Ground Floor",
       "label": "Ground Floor",
       "level": 0,
-      "description": "Main Concourse"
+      "description": "Arrivals, Baggage Claim & The Quad Retail"
     },
     {
       "id": "First Floor",
       "label": "First Floor",
       "level": 1,
-      "description": "Lounges & Airline Offices"
+      "description": "Check-in, Departures & Pre-Security Dining"
     },
     {
       "id": "Second Floor",
       "label": "Second Floor",
       "level": 2,
-      "description": "Entertainment & Sky Lounge"
+      "description": "Post-Security, Domestic Gates 1-18 & Retail"
+    },
+    {
+      "id": "Third Floor",
+      "label": "Third Floor",
+      "level": 3,
+      "description": "International Gates 19-43, Duty Free & Lounges"
     }
   ],
   "nodes": [
     {
       "id": "N1",
       "position": [
-        22,
+        60,
         0,
-        31
+        62
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "food",
-      "name": "Coffee Tea & Spices",
-      "description": "Gourmet coffee and teas"
+      "category": "business",
+      "name": "Baggage Carousel Zone 1-3",
+      "description": "Domestic baggage collection belts 1 to 3"
     },
     {
       "id": "N2",
       "position": [
-        50,
+        130,
         0,
-        40
+        62
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "retail",
-      "name": "Sunglass Hut",
-      "description": "Designer sunglasses"
+      "category": "business",
+      "name": "Baggage Carousel Zone 4-6",
+      "description": "Baggage collection belts 4 to 6"
     },
     {
       "id": "N3",
       "position": [
-        75,
+        200,
         0,
-        35
+        62
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "food",
-      "name": "Krispy Kreme",
-      "description": "Fresh donuts and coffee"
+      "category": "business",
+      "name": "Baggage Carousel Zone 7-9",
+      "description": "International baggage collection belts 7 to 9"
     },
     {
       "id": "N4",
       "position": [
-        102,
+        130,
         0,
-        60
+        48
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "security",
-      "name": "International Security",
-      "description": "Security and immigration check"
+      "category": "business",
+      "name": "Customs & Immigration",
+      "description": "Customs clearance and immigration counters"
     },
     {
       "id": "N5",
       "position": [
-        129,
+        55,
         0,
-        35
+        38
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "food",
-      "name": "Mithas",
-      "description": "Traditional Indian sweets"
+      "category": "restaurant",
+      "name": "Chaayos",
+      "description": "Artisanal chai and snacks - Arrivals level"
     },
     {
       "id": "N6",
       "position": [
-        132,
+        85,
         0,
-        50
+        38
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "retail",
-      "name": "Forest Essential",
-      "description": "Luxury Ayurvedic beauty products"
+      "category": "restaurant",
+      "name": "The Mithai Box",
+      "description": "Traditional Indian sweets and mithai"
     },
     {
       "id": "N7",
       "position": [
-        182,
+        160,
         0,
-        30
+        42
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "bar",
-      "name": "BAR 380",
-      "description": "Premium drinks and cocktails"
+      "category": "shopping",
+      "name": "Swarovski - The Quad",
+      "description": "Fine jewellery and crystal accessories"
     },
     {
       "id": "N8",
       "position": [
-        45,
+        182,
         0,
-        15
+        42
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "gate",
-      "name": "Gate 12",
-      "description": "Boarding gate 12"
+      "category": "shopping",
+      "name": "Hidesign - The Quad",
+      "description": "Luxury leather bags and accessories"
     },
     {
       "id": "N9",
       "position": [
-        240,
+        205,
         0,
-        30
+        42
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "gate",
-      "name": "Gate 40",
-      "description": "Boarding gate 40"
+      "category": "shopping",
+      "name": "FabIndia - The Quad",
+      "description": "Indian ethnic clothing and home products"
     },
     {
       "id": "N10",
       "position": [
-        15,
-        0,
-        50
-      ],
-      "floorId": "Ground Floor",
-      "role": "poi",
-      "category": "info",
-      "name": "Care by BLR",
-      "description": "Information & Assistance"
-    },
-    {
-      "id": "N11",
-      "position": [
-        70,
-        0,
-        50
-      ],
-      "floorId": "Ground Floor",
-      "role": "poi",
-      "category": "info",
-      "name": "Care by BLR",
-      "description": "Information & Assistance"
-    },
-    {
-      "id": "N12",
-      "position": [
-        35,
-        0,
-        50
-      ],
-      "floorId": "Ground Floor",
-      "role": "poi",
-      "category": "family",
-      "name": "Seating",
-      "description": "Rest area"
-    },
-    {
-      "id": "N13",
-      "position": [
-        60,
+        165,
         0,
         55
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "family",
-      "name": "Seating",
-      "description": "Rest area"
+      "category": "restaurant",
+      "name": "SMOOR - The Quad",
+      "description": "Premium Belgian chocolates and desserts"
+    },
+    {
+      "id": "N11",
+      "position": [
+        190,
+        0,
+        55
+      ],
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "GKB Opticals - The Quad",
+      "description": "Eyewear and optical accessories"
+    },
+    {
+      "id": "N12",
+      "position": [
+        215,
+        0,
+        50
+      ],
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Bon Voyage by CocoCart",
+      "description": "Artisanal coconut-based desserts and drinks"
+    },
+    {
+      "id": "N13",
+      "position": [
+        218,
+        0,
+        38
+      ],
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Forest Essentials",
+      "description": "Luxury Ayurvedic beauty products"
     },
     {
       "id": "N14",
       "position": [
-        135,
+        95,
         0,
-        25
+        32
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "family",
-      "name": "Seating",
-      "description": "Rest area"
+      "category": "business",
+      "name": "Currency Exchange",
+      "description": "Foreign currency exchange and remittance"
     },
     {
       "id": "N15",
       "position": [
-        160,
+        50,
         0,
-        35
+        28
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "family",
-      "name": "Seating",
-      "description": "Rest area"
+      "category": "business",
+      "name": "SIM Card Kiosk",
+      "description": "Airtel, Jio and Vodafone SIM activation"
     },
     {
       "id": "N16",
       "position": [
-        220,
+        130,
         0,
-        25
+        28
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "family",
-      "name": "Seating",
-      "description": "Rest area"
+      "category": "business",
+      "name": "Care by BLR",
+      "description": "Airport information and passenger assistance desk"
     },
     {
       "id": "N17",
       "position": [
-        100,
+        242,
         0,
-        15
+        32
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "medical",
-      "name": "Emergency Exit",
-      "description": "Emergency stairs"
+      "category": "business",
+      "name": "Medical Centre",
+      "description": "24/7 medical centre and pharmacy"
     },
     {
       "id": "N18",
       "position": [
-        155,
+        112,
         0,
-        40
+        28
       ],
       "floorId": "Ground Floor",
       "role": "poi",
-      "category": "medical",
-      "name": "Emergency Exit",
-      "description": "Emergency stairs"
+      "category": "atm",
+      "name": "ATM",
+      "description": "Multi-bank ATM cluster"
     },
     {
       "id": "N19",
       "position": [
-        25,
+        35,
         0,
-        15
+        45
       ],
       "floorId": "Ground Floor",
-      "role": "connector",
-      "category": "staircase",
-      "name": "Escalator",
-      "description": "Vertical Transport"
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - West",
+      "description": "Accessible restrooms including family and PWD facilities"
     },
     {
       "id": "N20",
       "position": [
-        25,
+        235,
         0,
-        15
+        45
       ],
-      "floorId": "First Floor",
-      "role": "connector",
-      "category": "staircase",
-      "name": "Escalator (F1)"
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - East",
+      "description": "Accessible restrooms including family and PWD facilities"
     },
     {
       "id": "N21",
       "position": [
-        65,
+        130,
         0,
-        15
+        78
       ],
       "floorId": "Ground Floor",
-      "role": "connector",
-      "category": "staircase",
-      "name": "Escalator",
-      "description": "Vertical Transport"
+      "role": "entry",
+      "category": "entrance",
+      "name": "Exit - Taxi & Pickup",
+      "description": "Pre-paid taxi, app cabs and passenger pickup zone"
     },
     {
       "id": "N22",
       "position": [
-        65,
+        50,
         0,
-        15
+        78
       ],
-      "floorId": "First Floor",
-      "role": "connector",
-      "category": "staircase",
-      "name": "Escalator (F1)"
+      "floorId": "Ground Floor",
+      "role": "entry",
+      "category": "entrance",
+      "name": "Exit - West Car Park",
+      "description": "Exit to multilevel car park and bus stand"
     },
     {
       "id": "N23",
       "position": [
-        85,
+        210,
         0,
-        15
+        78
       ],
       "floorId": "Ground Floor",
-      "role": "connector",
-      "category": "staircase",
-      "name": "Escalator",
-      "description": "Vertical Transport"
+      "role": "entry",
+      "category": "entrance",
+      "name": "Exit - East Car Park",
+      "description": "Exit to East car park and metro drop-off"
     },
     {
       "id": "N24",
       "position": [
-        85,
+        242,
         0,
-        15
+        62
       ],
-      "floorId": "First Floor",
-      "role": "connector",
-      "category": "staircase",
-      "name": "Escalator (F1)"
+      "floorId": "Ground Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Car Rental Counter",
+      "description": "Hertz, Avis and local car rental desks"
     },
     {
       "id": "N25",
       "position": [
-        230,
+        15,
         0,
-        22
+        18
       ],
       "floorId": "Ground Floor",
       "role": "connector",
-      "category": "staircase",
-      "name": "Escalator",
-      "description": "Vertical Transport"
+      "category": "elevator",
+      "name": "Elevator A",
+      "description": "Vertical transport - West wing"
     },
     {
       "id": "N26",
       "position": [
-        230,
+        245,
         0,
-        22
+        18
       ],
-      "floorId": "First Floor",
+      "floorId": "Ground Floor",
       "role": "connector",
-      "category": "staircase",
-      "name": "Escalator (F1)"
+      "category": "elevator",
+      "name": "Elevator B",
+      "description": "Vertical transport - East wing"
     },
     {
       "id": "N27",
       "position": [
-        15,
+        40,
         0,
-        15
+        18
       ],
       "floorId": "Ground Floor",
       "role": "connector",
-      "category": "elevator",
-      "name": "Elevator",
-      "description": "Vertical Transport"
+      "category": "staircase",
+      "name": "Escalator GF-1",
+      "description": "Escalator to First Floor - West"
     },
     {
       "id": "N28",
       "position": [
-        15,
+        80,
         0,
-        15
+        18
       ],
-      "floorId": "First Floor",
+      "floorId": "Ground Floor",
       "role": "connector",
-      "category": "elevator",
-      "name": "Elevator (F1)"
+      "category": "staircase",
+      "name": "Escalator GF-2",
+      "description": "Escalator to First Floor - Central West"
     },
     {
       "id": "N29",
       "position": [
-        15,
+        130,
         0,
-        15
+        18
       ],
-      "floorId": "Second Floor",
+      "floorId": "Ground Floor",
       "role": "connector",
-      "category": "elevator",
-      "name": "Elevator (F2)"
+      "category": "staircase",
+      "name": "Escalator GF-3",
+      "description": "Escalator to First Floor - Central"
     },
     {
       "id": "N30",
       "position": [
-        190,
+        180,
         0,
-        22
+        18
       ],
       "floorId": "Ground Floor",
       "role": "connector",
-      "category": "elevator",
-      "name": "Elevator",
-      "description": "Vertical Transport"
+      "category": "staircase",
+      "name": "Escalator GF-4",
+      "description": "Escalator to First Floor - Central East"
     },
     {
       "id": "N31",
       "position": [
-        190,
+        220,
         0,
-        22
+        18
       ],
-      "floorId": "First Floor",
+      "floorId": "Ground Floor",
       "role": "connector",
-      "category": "elevator",
-      "name": "Elevator (F1)"
+      "category": "staircase",
+      "name": "Escalator GF-5",
+      "description": "Escalator to First Floor - East"
     },
     {
       "id": "N32",
       "position": [
-        190,
+        15,
         0,
-        22
+        32
       ],
-      "floorId": "Second Floor",
-      "role": "connector",
-      "category": "elevator",
-      "name": "Elevator (F2)"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N33",
       "position": [
-        205,
+        50,
         0,
-        22
+        32
       ],
       "floorId": "Ground Floor",
-      "role": "connector",
-      "category": "elevator",
-      "name": "Elevator",
-      "description": "Vertical Transport"
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N34",
       "position": [
-        205,
+        95,
         0,
-        22
+        32
       ],
-      "floorId": "First Floor",
-      "role": "connector",
-      "category": "elevator",
-      "name": "Elevator (F1)"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N35",
       "position": [
-        205,
+        130,
         0,
-        22
+        32
       ],
-      "floorId": "Second Floor",
-      "role": "connector",
-      "category": "elevator",
-      "name": "Elevator (F2)"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N36",
       "position": [
-        25,
+        175,
         0,
-        40
+        32
       ],
-      "floorId": "First Floor",
-      "role": "poi",
-      "category": "lounge",
-      "name": "VIP Lounge",
-      "description": "Exclusive lounge area"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N37",
       "position": [
-        90,
+        215,
         0,
-        45
+        32
       ],
-      "floorId": "First Floor",
-      "role": "poi",
-      "category": "shopping",
-      "name": "Duty Free",
-      "description": "Tax free shopping"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N38",
       "position": [
-        145,
+        245,
         0,
-        40
+        32
       ],
-      "floorId": "First Floor",
-      "role": "poi",
-      "category": "business",
-      "name": "Airline Office",
-      "description": "Customer support and booking"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N39",
       "position": [
-        90,
+        130,
         0,
         50
       ],
-      "floorId": "Second Floor",
-      "role": "poi",
-      "category": "entertainment",
-      "name": "Terminal Cinema",
-      "description": "Movie theater for layovers"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N40",
       "position": [
-        155,
+        60,
         0,
-        45
+        50
       ],
-      "floorId": "Second Floor",
-      "role": "poi",
-      "category": "lounge",
-      "name": "Sky Lounge",
-      "description": "Premium skyline view lounge"
+      "floorId": "Ground Floor",
+      "role": "junction",
+      "category": "concourse"
     },
     {
       "id": "N41",
       "position": [
-        15,
+        205,
         0,
-        25
+        50
       ],
       "floorId": "Ground Floor",
       "role": "junction",
@@ -551,220 +553,1865 @@
     {
       "id": "N42",
       "position": [
-        30,
+        50,
         0,
-        25
+        35
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Check-in Zone A",
+      "description": "Self-service kiosks and staffed counters - West wing"
     },
     {
       "id": "N43",
       "position": [
-        50,
+        130,
         0,
-        25
+        35
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Check-in Zone B",
+      "description": "Self-service kiosks and staffed counters - Central"
     },
     {
       "id": "N44",
       "position": [
-        70,
+        205,
         0,
-        25
+        35
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Check-in Zone C",
+      "description": "Self-service kiosks and staffed counters - East wing"
     },
     {
       "id": "N45",
       "position": [
-        90,
+        130,
         0,
-        25
+        22
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Care by BLR",
+      "description": "Airport information and passenger assistance desk"
     },
     {
       "id": "N46",
       "position": [
-        110,
+        55,
         0,
-        25
+        45
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Chaayos",
+      "description": "Artisanal chai and snacks - pre-security"
     },
     {
       "id": "N47",
       "position": [
-        130,
+        100,
         0,
-        25
+        45
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "The Coffee Bean & Tea Leaf",
+      "description": "International coffee and tea cafe"
     },
     {
       "id": "N48",
       "position": [
-        150,
+        165,
         0,
-        30
+        45
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Cothas Coffee",
+      "description": "Authentic South Indian filter coffee"
     },
     {
       "id": "N49",
       "position": [
-        180,
+        212,
         0,
-        35
+        45
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Krispy Kreme",
+      "description": "Fresh doughnuts and beverages"
     },
     {
       "id": "N50",
       "position": [
-        210,
+        50,
         0,
-        35
+        58
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Security Checkpoint - West",
+      "description": "CISF security screening lanes 1-6"
     },
     {
       "id": "N51",
       "position": [
-        230,
+        130,
         0,
-        35
+        58
       ],
-      "floorId": "Ground Floor",
-      "role": "junction",
-      "category": "concourse"
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Security Checkpoint - Central",
+      "description": "CISF security screening lanes 7-12"
     },
     {
       "id": "N52",
       "position": [
-        15,
+        210,
         0,
-        25
+        58
       ],
       "floorId": "First Floor",
-      "role": "junction",
-      "category": "concourse"
+      "role": "poi",
+      "category": "business",
+      "name": "Security Checkpoint - East",
+      "description": "CISF security screening lanes 13-17"
     },
     {
       "id": "N53",
       "position": [
-        65,
+        75,
         0,
         25
       ],
       "floorId": "First Floor",
-      "role": "junction",
-      "category": "concourse"
+      "role": "poi",
+      "category": "business",
+      "name": "SIM Card Kiosk",
+      "description": "Airtel, Jio and Vodafone SIM activation"
     },
     {
       "id": "N54",
       "position": [
-        90,
+        185,
         0,
         25
       ],
       "floorId": "First Floor",
-      "role": "junction",
-      "category": "concourse"
+      "role": "poi",
+      "category": "business",
+      "name": "Currency Exchange",
+      "description": "Thomas Cook foreign currency exchange"
     },
     {
       "id": "N55",
       "position": [
-        145,
+        245,
         0,
-        25
+        35
       ],
       "floorId": "First Floor",
-      "role": "junction",
-      "category": "concourse"
+      "role": "poi",
+      "category": "business",
+      "name": "Pharmacy",
+      "description": "24-hour pharmacy and first aid"
     },
     {
       "id": "N56",
       "position": [
-        190,
+        18,
         0,
-        25
+        45
       ],
       "floorId": "First Floor",
-      "role": "junction",
-      "category": "concourse"
+      "role": "poi",
+      "category": "lounge",
+      "name": "Baby Care Room",
+      "description": "Nursing room and infant care facilities"
     },
     {
       "id": "N57",
       "position": [
-        230,
+        245,
+        0,
+        48
+      ],
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "Multi-Faith Prayer Room",
+      "description": "Quiet prayer and meditation room"
+    },
+    {
+      "id": "N58",
+      "position": [
+        32,
+        0,
+        55
+      ],
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - West",
+      "description": "Accessible restrooms including PWD facilities"
+    },
+    {
+      "id": "N59",
+      "position": [
+        228,
+        0,
+        55
+      ],
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - East",
+      "description": "Accessible restrooms including PWD facilities"
+    },
+    {
+      "id": "N60",
+      "position": [
+        130,
+        0,
+        52
+      ],
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "Art Installation - Central Hall",
+      "description": "Rotating cultural art display - Karnataka heritage"
+    },
+    {
+      "id": "N61",
+      "position": [
+        165,
         0,
         25
+      ],
+      "floorId": "First Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Charging Station",
+      "description": "Free device charging points"
+    },
+    {
+      "id": "N62",
+      "position": [
+        15,
+        0,
+        18
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator A (F1)",
+      "description": "Vertical transport - West wing"
+    },
+    {
+      "id": "N63",
+      "position": [
+        245,
+        0,
+        18
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator B (F1)",
+      "description": "Vertical transport - East wing"
+    },
+    {
+      "id": "N64",
+      "position": [
+        40,
+        0,
+        18
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F1-1",
+      "description": "Escalator to Ground/Second Floor - West"
+    },
+    {
+      "id": "N65",
+      "position": [
+        80,
+        0,
+        18
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F1-2",
+      "description": "Escalator to Ground/Second Floor - Central West"
+    },
+    {
+      "id": "N66",
+      "position": [
+        130,
+        0,
+        18
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F1-3",
+      "description": "Escalator to Ground/Second Floor - Central"
+    },
+    {
+      "id": "N67",
+      "position": [
+        180,
+        0,
+        18
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F1-4",
+      "description": "Escalator to Ground/Second Floor - Central East"
+    },
+    {
+      "id": "N68",
+      "position": [
+        220,
+        0,
+        18
+      ],
+      "floorId": "First Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F1-5",
+      "description": "Escalator to Ground/Second Floor - East"
+    },
+    {
+      "id": "N69",
+      "position": [
+        15,
+        0,
+        32
       ],
       "floorId": "First Floor",
       "role": "junction",
       "category": "concourse"
     },
     {
-      "id": "N58",
+      "id": "N70",
+      "position": [
+        50,
+        0,
+        32
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N71",
+      "position": [
+        95,
+        0,
+        32
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N72",
+      "position": [
+        130,
+        0,
+        32
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N73",
+      "position": [
+        175,
+        0,
+        32
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N74",
+      "position": [
+        215,
+        0,
+        32
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N75",
+      "position": [
+        245,
+        0,
+        32
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N76",
+      "position": [
+        50,
+        0,
+        48
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N77",
+      "position": [
+        130,
+        0,
+        48
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N78",
+      "position": [
+        210,
+        0,
+        48
+      ],
+      "floorId": "First Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N79",
+      "position": [
+        65,
+        0,
+        42
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Starbucks",
+      "description": "Coffee, beverages and light bites"
+    },
+    {
+      "id": "N80",
+      "position": [
+        100,
+        0,
+        42
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "The Irish House",
+      "description": "Craft beers, cocktails and pub food"
+    },
+    {
+      "id": "N81",
+      "position": [
+        162,
+        0,
+        42
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Bombay Brasserie",
+      "description": "Contemporary Indian cuisine and cocktails"
+    },
+    {
+      "id": "N82",
+      "position": [
+        195,
+        0,
+        42
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Jamie Oliver's Pizza",
+      "description": "Wood-fired artisan pizzas and pasta"
+    },
+    {
+      "id": "N83",
+      "position": [
+        55,
+        0,
+        32
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "FabIndia",
+      "description": "Indian ethnic clothing, home and food products"
+    },
+    {
+      "id": "N84",
+      "position": [
+        85,
+        0,
+        32
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Forest Essentials",
+      "description": "Luxury Ayurvedic beauty and skincare"
+    },
+    {
+      "id": "N85",
+      "position": [
+        115,
+        0,
+        32
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Hidesign",
+      "description": "Premium leather bags, wallets and accessories"
+    },
+    {
+      "id": "N86",
+      "position": [
+        150,
+        0,
+        32
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Croma Airport Express",
+      "description": "Consumer electronics and travel tech accessories"
+    },
+    {
+      "id": "N87",
+      "position": [
+        182,
+        0,
+        32
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Relay",
+      "description": "Books, magazines, snacks and travel essentials"
+    },
+    {
+      "id": "N88",
+      "position": [
+        212,
+        0,
+        32
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Rare Planet Luxe",
+      "description": "Artisanal handcrafted gifts and souvenirs"
+    },
+    {
+      "id": "N89",
+      "position": [
+        130,
+        0,
+        22
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "atm",
+      "name": "ATM",
+      "description": "Multi-bank ATM cluster - post security"
+    },
+    {
+      "id": "N90",
+      "position": [
+        32,
+        0,
+        38
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - West",
+      "description": "Accessible restrooms including PWD and family facilities"
+    },
+    {
+      "id": "N91",
+      "position": [
+        243,
+        0,
+        38
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - East",
+      "description": "Accessible restrooms including PWD and family facilities"
+    },
+    {
+      "id": "N92",
+      "position": [
+        248,
+        0,
+        52
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "smoking",
+      "name": "Smoking Zone",
+      "description": "Designated ventilated smoking enclosure"
+    },
+    {
+      "id": "N93",
+      "position": [
+        18,
+        0,
+        38
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "Baby Care Room",
+      "description": "Nursing and infant care facilities - post security"
+    },
+    {
+      "id": "N94",
+      "position": [
+        130,
+        0,
+        52
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Charging Station",
+      "description": "Free multi-device charging points"
+    },
+    {
+      "id": "N95",
+      "position": [
+        130,
+        0,
+        42
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "SMOOR Chocolatier",
+      "description": "Artisanal Belgian chocolates and desserts"
+    },
+    {
+      "id": "N96",
+      "position": [
+        18,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 1",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N97",
+      "position": [
+        38,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 2",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N98",
+      "position": [
+        22,
+        0,
+        68
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 3",
+      "description": "Domestic departure gate - bus gate"
+    },
+    {
+      "id": "N99",
+      "position": [
+        42,
+        0,
+        68
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 4",
+      "description": "Domestic departure gate - bus gate"
+    },
+    {
+      "id": "N100",
+      "position": [
+        62,
+        0,
+        68
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 5",
+      "description": "Domestic departure gate - bus gate"
+    },
+    {
+      "id": "N101",
+      "position": [
+        82,
+        0,
+        68
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 6",
+      "description": "Domestic departure gate - bus gate"
+    },
+    {
+      "id": "N102",
+      "position": [
+        102,
+        0,
+        68
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 7",
+      "description": "Domestic departure gate - bus gate"
+    },
+    {
+      "id": "N103",
+      "position": [
+        122,
+        0,
+        68
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 8",
+      "description": "Domestic departure gate - bus gate"
+    },
+    {
+      "id": "N104",
+      "position": [
+        142,
+        0,
+        68
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 9",
+      "description": "Domestic departure gate - bus gate"
+    },
+    {
+      "id": "N105",
+      "position": [
+        165,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 12",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N106",
+      "position": [
+        180,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 13",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N107",
+      "position": [
+        195,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 14",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N108",
+      "position": [
+        210,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 15",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N109",
+      "position": [
+        225,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 16",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N110",
+      "position": [
+        240,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 17",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N111",
+      "position": [
+        255,
+        0,
+        12
+      ],
+      "floorId": "Second Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 18",
+      "description": "Domestic departure gate - jet bridge"
+    },
+    {
+      "id": "N112",
       "position": [
         15,
         0,
-        25
+        20
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator A (F2)",
+      "description": "Vertical transport - West wing"
+    },
+    {
+      "id": "N113",
+      "position": [
+        245,
+        0,
+        20
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator B (F2)",
+      "description": "Vertical transport - East wing"
+    },
+    {
+      "id": "N114",
+      "position": [
+        40,
+        0,
+        20
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F2-1",
+      "description": "Escalator to First/Third Floor - West"
+    },
+    {
+      "id": "N115",
+      "position": [
+        80,
+        0,
+        20
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F2-2",
+      "description": "Escalator to First/Third Floor - Central West"
+    },
+    {
+      "id": "N116",
+      "position": [
+        130,
+        0,
+        20
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F2-3",
+      "description": "Escalator to First/Third Floor - Central"
+    },
+    {
+      "id": "N117",
+      "position": [
+        180,
+        0,
+        20
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F2-4",
+      "description": "Escalator to First/Third Floor - Central East"
+    },
+    {
+      "id": "N118",
+      "position": [
+        220,
+        0,
+        20
+      ],
+      "floorId": "Second Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F2-5",
+      "description": "Escalator to First/Third Floor - East"
+    },
+    {
+      "id": "N119",
+      "position": [
+        15,
+        0,
+        28
       ],
       "floorId": "Second Floor",
       "role": "junction",
       "category": "concourse"
     },
     {
-      "id": "N59",
+      "id": "N120",
+      "position": [
+        50,
+        0,
+        28
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N121",
       "position": [
         90,
         0,
-        25
+        28
       ],
       "floorId": "Second Floor",
       "role": "junction",
       "category": "concourse"
     },
     {
-      "id": "N60",
+      "id": "N122",
+      "position": [
+        130,
+        0,
+        28
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N123",
+      "position": [
+        170,
+        0,
+        28
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N124",
+      "position": [
+        210,
+        0,
+        28
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N125",
+      "position": [
+        248,
+        0,
+        28
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N126",
+      "position": [
+        15,
+        0,
+        50
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N127",
+      "position": [
+        90,
+        0,
+        50
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N128",
+      "position": [
+        165,
+        0,
+        50
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N129",
+      "position": [
+        248,
+        0,
+        50
+      ],
+      "floorId": "Second Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N130",
+      "position": [
+        20,
+        0,
+        48
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "080 Domestic Lounge",
+      "description": "Premium domestic passenger lounge with dining and spa"
+    },
+    {
+      "id": "N131",
+      "position": [
+        48,
+        0,
+        48
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "080 International Lounge",
+      "description": "International lounge - Priority Pass, Credit Card and paid access"
+    },
+    {
+      "id": "N132",
+      "position": [
+        100,
+        0,
+        48
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "Air India Maharaja Lounge",
+      "description": "Exclusive Air India business and first class lounge"
+    },
+    {
+      "id": "N133",
+      "position": [
+        182,
+        0,
+        48
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "Wolfgang Puck Kitchen & Bar",
+      "description": "Celebrity chef restaurant and cocktail bar"
+    },
+    {
+      "id": "N134",
+      "position": [
+        218,
+        0,
+        48
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "restaurant",
+      "name": "P.F. Chang's",
+      "description": "Asian-inspired cuisine and bar"
+    },
+    {
+      "id": "N135",
+      "position": [
+        130,
+        0,
+        42
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Duty Free - Liquor & Tobacco",
+      "description": "Tax-free spirits, wines and tobacco"
+    },
+    {
+      "id": "N136",
+      "position": [
+        158,
+        0,
+        42
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Duty Free - Beauty & Cosmetics",
+      "description": "Tax-free perfumes, skincare and cosmetics"
+    },
+    {
+      "id": "N137",
       "position": [
         155,
         0,
-        25
+        55
       ],
-      "floorId": "Second Floor",
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Duty Free - Electronics & Gifts",
+      "description": "Tax-free electronics, chocolates and gift items"
+    },
+    {
+      "id": "N138",
+      "position": [
+        248,
+        0,
+        38
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "shopping",
+      "name": "Relay",
+      "description": "Books, magazines, snacks and travel essentials"
+    },
+    {
+      "id": "N139",
+      "position": [
+        80,
+        0,
+        32
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "atm",
+      "name": "ATM",
+      "description": "Multi-bank ATM cluster - international zone"
+    },
+    {
+      "id": "N140",
+      "position": [
+        22,
+        0,
+        35
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - West",
+      "description": "Accessible restrooms including PWD and family facilities"
+    },
+    {
+      "id": "N141",
+      "position": [
+        178,
+        0,
+        35
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - Central",
+      "description": "Accessible restrooms including PWD and family facilities"
+    },
+    {
+      "id": "N142",
+      "position": [
+        318,
+        0,
+        35
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "restroom",
+      "name": "Restroom - East",
+      "description": "Accessible restrooms including PWD and family facilities"
+    },
+    {
+      "id": "N143",
+      "position": [
+        200,
+        0,
+        55
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Charging Station",
+      "description": "Free multi-device charging points - international zone"
+    },
+    {
+      "id": "N144",
+      "position": [
+        340,
+        0,
+        38
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "smoking",
+      "name": "Smoking Zone",
+      "description": "Designated ventilated smoking enclosure - East concourse"
+    },
+    {
+      "id": "N145",
+      "position": [
+        340,
+        0,
+        55
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "lounge",
+      "name": "Prayer Room",
+      "description": "Multi-faith prayer and meditation room - East concourse"
+    },
+    {
+      "id": "N146",
+      "position": [
+        20,
+        0,
+        68
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 19",
+      "description": "International departure gate - bus gate"
+    },
+    {
+      "id": "N147",
+      "position": [
+        45,
+        0,
+        68
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 20",
+      "description": "International departure gate - bus gate"
+    },
+    {
+      "id": "N148",
+      "position": [
+        70,
+        0,
+        68
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 21",
+      "description": "International departure gate - bus gate"
+    },
+    {
+      "id": "N149",
+      "position": [
+        95,
+        0,
+        68
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 22",
+      "description": "International departure gate - bus gate"
+    },
+    {
+      "id": "N150",
+      "position": [
+        120,
+        0,
+        68
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 23",
+      "description": "International departure gate - bus gate"
+    },
+    {
+      "id": "N151",
+      "position": [
+        145,
+        0,
+        68
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 24",
+      "description": "International departure gate - bus gate"
+    },
+    {
+      "id": "N152",
+      "position": [
+        170,
+        0,
+        68
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 25",
+      "description": "International departure gate - bus gate"
+    },
+    {
+      "id": "N153",
+      "position": [
+        100,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 28",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N154",
+      "position": [
+        118,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 29",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N155",
+      "position": [
+        136,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 30",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N156",
+      "position": [
+        154,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 31",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N157",
+      "position": [
+        172,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 32",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N158",
+      "position": [
+        190,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 33",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N159",
+      "position": [
+        208,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 34",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N160",
+      "position": [
+        226,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 35",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N161",
+      "position": [
+        244,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 36",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N162",
+      "position": [
+        262,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 37",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N163",
+      "position": [
+        280,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 38",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N164",
+      "position": [
+        298,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 39",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N165",
+      "position": [
+        316,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 40",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N166",
+      "position": [
+        334,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 41",
+      "description": "International departure gate - jet bridge, A380 capable"
+    },
+    {
+      "id": "N167",
+      "position": [
+        352,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 42",
+      "description": "International departure gate - jet bridge, A380 capable"
+    },
+    {
+      "id": "N168",
+      "position": [
+        360,
+        0,
+        10
+      ],
+      "floorId": "Third Floor",
+      "role": "poi",
+      "category": "business",
+      "name": "Gate 43",
+      "description": "International departure gate - jet bridge"
+    },
+    {
+      "id": "N169",
+      "position": [
+        15,
+        0,
+        20
+      ],
+      "floorId": "Third Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator A (F3)",
+      "description": "Vertical transport - West wing"
+    },
+    {
+      "id": "N170",
+      "position": [
+        245,
+        0,
+        20
+      ],
+      "floorId": "Third Floor",
+      "role": "connector",
+      "category": "elevator",
+      "name": "Elevator B (F3)",
+      "description": "Vertical transport - East wing"
+    },
+    {
+      "id": "N171",
+      "position": [
+        40,
+        0,
+        20
+      ],
+      "floorId": "Third Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F3-1",
+      "description": "Escalator to Second Floor - West"
+    },
+    {
+      "id": "N172",
+      "position": [
+        80,
+        0,
+        20
+      ],
+      "floorId": "Third Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F3-2",
+      "description": "Escalator to Second Floor - Central West"
+    },
+    {
+      "id": "N173",
+      "position": [
+        130,
+        0,
+        20
+      ],
+      "floorId": "Third Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F3-3",
+      "description": "Escalator to Second Floor - Central"
+    },
+    {
+      "id": "N174",
+      "position": [
+        180,
+        0,
+        20
+      ],
+      "floorId": "Third Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F3-4",
+      "description": "Escalator to Second Floor - Central East"
+    },
+    {
+      "id": "N175",
+      "position": [
+        220,
+        0,
+        20
+      ],
+      "floorId": "Third Floor",
+      "role": "connector",
+      "category": "staircase",
+      "name": "Escalator F3-5",
+      "description": "Escalator to Second Floor - East"
+    },
+    {
+      "id": "N176",
+      "position": [
+        15,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
       "role": "junction",
       "category": "concourse"
     },
     {
-      "id": "N61",
+      "id": "N177",
       "position": [
-        190,
+        50,
         0,
-        25
+        30
       ],
-      "floorId": "Second Floor",
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N178",
+      "position": [
+        90,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N179",
+      "position": [
+        130,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N180",
+      "position": [
+        170,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N181",
+      "position": [
+        210,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N182",
+      "position": [
+        248,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N183",
+      "position": [
+        285,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N184",
+      "position": [
+        325,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N185",
+      "position": [
+        360,
+        0,
+        30
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N186",
+      "position": [
+        50,
+        0,
+        50
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N187",
+      "position": [
+        130,
+        0,
+        50
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N188",
+      "position": [
+        200,
+        0,
+        50
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N189",
+      "position": [
+        285,
+        0,
+        50
+      ],
+      "floorId": "Third Floor",
+      "role": "junction",
+      "category": "concourse"
+    },
+    {
+      "id": "N190",
+      "position": [
+        340,
+        0,
+        50
+      ],
+      "floorId": "Third Floor",
       "role": "junction",
       "category": "concourse"
     }
@@ -772,575 +2419,575 @@
   "edges": [
     {
       "id": "E1",
-      "fromId": "N19",
-      "toId": "N20",
-      "type": "staircase",
+      "fromId": "N25",
+      "toId": "N62",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 4,
-      "travel_time_seconds": 15
+      "distance_meters": 5,
+      "travel_time_seconds": 20
     },
     {
       "id": "E2",
-      "fromId": "N21",
-      "toId": "N22",
-      "type": "staircase",
+      "fromId": "N62",
+      "toId": "N112",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 4,
-      "travel_time_seconds": 15
+      "distance_meters": 5,
+      "travel_time_seconds": 20
     },
     {
       "id": "E3",
-      "fromId": "N23",
-      "toId": "N24",
-      "type": "staircase",
+      "fromId": "N112",
+      "toId": "N169",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 4,
-      "travel_time_seconds": 15
+      "distance_meters": 5,
+      "travel_time_seconds": 20
     },
     {
       "id": "E4",
-      "fromId": "N25",
-      "toId": "N26",
-      "type": "staircase",
+      "fromId": "N26",
+      "toId": "N63",
+      "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 4,
-      "travel_time_seconds": 15
+      "distance_meters": 5,
+      "travel_time_seconds": 20
     },
     {
       "id": "E5",
-      "fromId": "N27",
-      "toId": "N28",
+      "fromId": "N63",
+      "toId": "N113",
       "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 4,
-      "travel_time_seconds": 15
+      "distance_meters": 5,
+      "travel_time_seconds": 20
     },
     {
       "id": "E6",
-      "fromId": "N28",
-      "toId": "N29",
+      "fromId": "N113",
+      "toId": "N170",
       "type": "elevator",
       "bidirectional": true,
-      "distance_meters": 4,
-      "travel_time_seconds": 15
+      "distance_meters": 5,
+      "travel_time_seconds": 20
     },
     {
       "id": "E7",
-      "fromId": "N30",
-      "toId": "N31",
-      "type": "elevator",
+      "fromId": "N27",
+      "toId": "N64",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 4,
+      "distance_meters": 5,
       "travel_time_seconds": 15
     },
     {
       "id": "E8",
-      "fromId": "N31",
-      "toId": "N32",
-      "type": "elevator",
+      "fromId": "N64",
+      "toId": "N114",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 4,
+      "distance_meters": 5,
       "travel_time_seconds": 15
     },
     {
       "id": "E9",
-      "fromId": "N33",
-      "toId": "N34",
-      "type": "elevator",
+      "fromId": "N114",
+      "toId": "N171",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 4,
+      "distance_meters": 5,
       "travel_time_seconds": 15
     },
     {
       "id": "E10",
-      "fromId": "N34",
-      "toId": "N35",
-      "type": "elevator",
+      "fromId": "N28",
+      "toId": "N65",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 4,
+      "distance_meters": 5,
       "travel_time_seconds": 15
     },
     {
       "id": "E11",
-      "fromId": "N41",
-      "toId": "N42",
-      "type": "walk",
+      "fromId": "N65",
+      "toId": "N115",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 15,
-      "travel_time_seconds": 11
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
       "id": "E12",
-      "fromId": "N42",
-      "toId": "N43",
-      "type": "walk",
+      "fromId": "N115",
+      "toId": "N172",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
       "id": "E13",
-      "fromId": "N43",
-      "toId": "N44",
-      "type": "walk",
+      "fromId": "N29",
+      "toId": "N66",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
       "id": "E14",
-      "fromId": "N44",
-      "toId": "N45",
-      "type": "walk",
+      "fromId": "N66",
+      "toId": "N116",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
       "id": "E15",
-      "fromId": "N45",
-      "toId": "N46",
-      "type": "walk",
+      "fromId": "N116",
+      "toId": "N173",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
       "id": "E16",
-      "fromId": "N46",
-      "toId": "N47",
-      "type": "walk",
+      "fromId": "N30",
+      "toId": "N67",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
       "id": "E17",
-      "fromId": "N47",
-      "toId": "N48",
-      "type": "walk",
+      "fromId": "N67",
+      "toId": "N117",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 20.6,
+      "distance_meters": 5,
       "travel_time_seconds": 15
     },
     {
       "id": "E18",
-      "fromId": "N48",
-      "toId": "N49",
-      "type": "walk",
+      "fromId": "N117",
+      "toId": "N174",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 30.4,
-      "travel_time_seconds": 22
-    },
-    {
-      "id": "E19",
-      "fromId": "N49",
-      "toId": "N50",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 30,
-      "travel_time_seconds": 21
-    },
-    {
-      "id": "E20",
-      "fromId": "N50",
-      "toId": "N51",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
-    },
-    {
-      "id": "E21",
-      "fromId": "N41",
-      "toId": "N1",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 9.2,
-      "travel_time_seconds": 7
-    },
-    {
-      "id": "E22",
-      "fromId": "N41",
-      "toId": "N27",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 10,
-      "travel_time_seconds": 7
-    },
-    {
-      "id": "E23",
-      "fromId": "N42",
-      "toId": "N19",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E24",
-      "fromId": "N42",
-      "toId": "N12",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 25.5,
-      "travel_time_seconds": 18
-    },
-    {
-      "id": "E25",
-      "fromId": "N43",
-      "toId": "N8",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E26",
-      "fromId": "N43",
-      "toId": "N2",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 15,
-      "travel_time_seconds": 11
-    },
-    {
-      "id": "E27",
-      "fromId": "N44",
-      "toId": "N21",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E28",
-      "fromId": "N44",
-      "toId": "N3",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E29",
-      "fromId": "N44",
-      "toId": "N13",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 31.6,
-      "travel_time_seconds": 23
-    },
-    {
-      "id": "E30",
-      "fromId": "N45",
-      "toId": "N23",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E31",
-      "fromId": "N45",
-      "toId": "N4",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 37,
-      "travel_time_seconds": 26
-    },
-    {
-      "id": "E32",
-      "fromId": "N45",
-      "toId": "N17",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 14.1,
-      "travel_time_seconds": 10
-    },
-    {
-      "id": "E33",
-      "fromId": "N46",
-      "toId": "N5",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 21.5,
+      "distance_meters": 5,
       "travel_time_seconds": 15
     },
     {
-      "id": "E34",
-      "fromId": "N47",
-      "toId": "N14",
-      "type": "walk",
+      "id": "E19",
+      "fromId": "N31",
+      "toId": "N68",
+      "type": "stairs",
       "bidirectional": true,
       "distance_meters": 5,
-      "travel_time_seconds": 4
+      "travel_time_seconds": 15
     },
     {
-      "id": "E35",
-      "fromId": "N47",
-      "toId": "N6",
-      "type": "walk",
+      "id": "E20",
+      "fromId": "N68",
+      "toId": "N118",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 25.1,
-      "travel_time_seconds": 18
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
-      "id": "E36",
-      "fromId": "N48",
-      "toId": "N18",
-      "type": "walk",
+      "id": "E21",
+      "fromId": "N118",
+      "toId": "N175",
+      "type": "stairs",
       "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
+      "distance_meters": 5,
+      "travel_time_seconds": 15
     },
     {
-      "id": "E37",
-      "fromId": "N48",
-      "toId": "N15",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E38",
-      "fromId": "N49",
-      "toId": "N7",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 5.4,
-      "travel_time_seconds": 4
-    },
-    {
-      "id": "E39",
-      "fromId": "N49",
-      "toId": "N30",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 16.4,
-      "travel_time_seconds": 12
-    },
-    {
-      "id": "E40",
-      "fromId": "N50",
+      "id": "E22",
+      "fromId": "N32",
       "toId": "N33",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 13.9,
-      "travel_time_seconds": 10
+      "distance_meters": 35,
+      "travel_time_seconds": 25
     },
     {
-      "id": "E41",
-      "fromId": "N51",
-      "toId": "N16",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 14.1,
-      "travel_time_seconds": 10
-    },
-    {
-      "id": "E42",
-      "fromId": "N51",
-      "toId": "N9",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E43",
-      "fromId": "N51",
-      "toId": "N25",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 13,
-      "travel_time_seconds": 9
-    },
-    {
-      "id": "E44",
-      "fromId": "N10",
-      "toId": "N12",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
-    },
-    {
-      "id": "E45",
-      "fromId": "N11",
-      "toId": "N13",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
-    },
-    {
-      "id": "E46",
-      "fromId": "N4",
-      "toId": "N11",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 33.5,
-      "travel_time_seconds": 24
-    },
-    {
-      "id": "E47",
-      "fromId": "N52",
-      "toId": "N53",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 50,
-      "travel_time_seconds": 36
-    },
-    {
-      "id": "E48",
-      "fromId": "N53",
-      "toId": "N54",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 25,
-      "travel_time_seconds": 18
-    },
-    {
-      "id": "E49",
-      "fromId": "N54",
-      "toId": "N55",
-      "type": "walk",
-      "bidirectional": true,
-      "distance_meters": 55,
-      "travel_time_seconds": 39
-    },
-    {
-      "id": "E50",
-      "fromId": "N55",
-      "toId": "N56",
+      "id": "E23",
+      "fromId": "N33",
+      "toId": "N34",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 45,
       "travel_time_seconds": 32
     },
     {
-      "id": "E51",
-      "fromId": "N56",
-      "toId": "N57",
+      "id": "E24",
+      "fromId": "N34",
+      "toId": "N35",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E25",
+      "fromId": "N35",
+      "toId": "N36",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 45,
+      "travel_time_seconds": 32
+    },
+    {
+      "id": "E26",
+      "fromId": "N36",
+      "toId": "N37",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 40,
       "travel_time_seconds": 29
     },
     {
-      "id": "E52",
-      "fromId": "N52",
-      "toId": "N28",
+      "id": "E27",
+      "fromId": "N37",
+      "toId": "N38",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 10,
-      "travel_time_seconds": 7
+      "distance_meters": 30,
+      "travel_time_seconds": 21
     },
     {
-      "id": "E53",
-      "fromId": "N52",
-      "toId": "N20",
+      "id": "E28",
+      "fromId": "N32",
+      "toId": "N25",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 14.1,
+      "distance_meters": 14,
       "travel_time_seconds": 10
     },
     {
-      "id": "E54",
-      "fromId": "N53",
-      "toId": "N22",
+      "id": "E29",
+      "fromId": "N33",
+      "toId": "N27",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 10,
-      "travel_time_seconds": 7
+      "distance_meters": 17.2,
+      "travel_time_seconds": 12
     },
     {
-      "id": "E55",
-      "fromId": "N54",
-      "toId": "N24",
+      "id": "E30",
+      "fromId": "N34",
+      "toId": "N28",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 11.2,
-      "travel_time_seconds": 8
+      "distance_meters": 20.5,
+      "travel_time_seconds": 15
     },
     {
-      "id": "E56",
-      "fromId": "N56",
-      "toId": "N31",
+      "id": "E31",
+      "fromId": "N35",
+      "toId": "N29",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 3,
-      "travel_time_seconds": 2
+      "distance_meters": 14,
+      "travel_time_seconds": 10
     },
     {
-      "id": "E57",
-      "fromId": "N56",
-      "toId": "N34",
+      "id": "E32",
+      "fromId": "N36",
+      "toId": "N30",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 15.3,
+      "distance_meters": 14.9,
       "travel_time_seconds": 11
     },
     {
-      "id": "E58",
-      "fromId": "N57",
+      "id": "E33",
+      "fromId": "N37",
+      "toId": "N31",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.9,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E34",
+      "fromId": "N38",
       "toId": "N26",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E35",
+      "fromId": "N33",
+      "toId": "N15",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 4,
+      "travel_time_seconds": 3
+    },
+    {
+      "id": "E36",
+      "fromId": "N34",
+      "toId": "N14",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 3,
       "travel_time_seconds": 2
     },
     {
-      "id": "E59",
-      "fromId": "N52",
-      "toId": "N36",
+      "id": "E37",
+      "fromId": "N35",
+      "toId": "N16",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 4,
+      "travel_time_seconds": 3
+    },
+    {
+      "id": "E38",
+      "fromId": "N35",
+      "toId": "N18",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 18.4,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E39",
+      "fromId": "N38",
+      "toId": "N17",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 3,
+      "travel_time_seconds": 2
+    },
+    {
+      "id": "E40",
+      "fromId": "N33",
+      "toId": "N5",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 7.8,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E41",
+      "fromId": "N34",
+      "toId": "N6",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.7,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E42",
+      "fromId": "N36",
+      "toId": "N7",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 18,
       "travel_time_seconds": 13
     },
     {
-      "id": "E60",
-      "fromId": "N54",
-      "toId": "N37",
+      "id": "E43",
+      "fromId": "N36",
+      "toId": "N8",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 20,
-      "travel_time_seconds": 14
+      "distance_meters": 12.2,
+      "travel_time_seconds": 9
     },
     {
-      "id": "E61",
-      "fromId": "N55",
-      "toId": "N38",
+      "id": "E44",
+      "fromId": "N37",
+      "toId": "N9",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 15,
-      "travel_time_seconds": 11
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
     },
     {
-      "id": "E62",
-      "fromId": "N58",
-      "toId": "N59",
+      "id": "E45",
+      "fromId": "N37",
+      "toId": "N13",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 6.7,
+      "travel_time_seconds": 5
+    },
+    {
+      "id": "E46",
+      "fromId": "N38",
+      "toId": "N20",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16.4,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E47",
+      "fromId": "N32",
+      "toId": "N19",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 23.9,
+      "travel_time_seconds": 17
+    },
+    {
+      "id": "E48",
+      "fromId": "N40",
+      "toId": "N39",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 70,
+      "travel_time_seconds": 50
+    },
+    {
+      "id": "E49",
+      "fromId": "N39",
+      "toId": "N41",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 75,
       "travel_time_seconds": 54
     },
     {
-      "id": "E63",
-      "fromId": "N59",
-      "toId": "N60",
+      "id": "E50",
+      "fromId": "N34",
+      "toId": "N40",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 65,
-      "travel_time_seconds": 46
+      "distance_meters": 22,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E51",
+      "fromId": "N35",
+      "toId": "N39",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 18,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E52",
+      "fromId": "N37",
+      "toId": "N41",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.6,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E53",
+      "fromId": "N40",
+      "toId": "N1",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E54",
+      "fromId": "N39",
+      "toId": "N2",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E55",
+      "fromId": "N41",
+      "toId": "N3",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 13,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E56",
+      "fromId": "N39",
+      "toId": "N4",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 2,
+      "travel_time_seconds": 2
+    },
+    {
+      "id": "E57",
+      "fromId": "N41",
+      "toId": "N24",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 38.9,
+      "travel_time_seconds": 28
+    },
+    {
+      "id": "E58",
+      "fromId": "N39",
+      "toId": "N10",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35.4,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E59",
+      "fromId": "N41",
+      "toId": "N11",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 15.8,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E60",
+      "fromId": "N41",
+      "toId": "N12",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E61",
+      "fromId": "N40",
+      "toId": "N22",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 29.7,
+      "travel_time_seconds": 21
+    },
+    {
+      "id": "E62",
+      "fromId": "N39",
+      "toId": "N21",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 28,
+      "travel_time_seconds": 20
+    },
+    {
+      "id": "E63",
+      "fromId": "N41",
+      "toId": "N23",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 28.4,
+      "travel_time_seconds": 20
     },
     {
       "id": "E64",
-      "fromId": "N60",
-      "toId": "N61",
+      "fromId": "N69",
+      "toId": "N70",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 35,
@@ -1348,826 +2995,5377 @@
     },
     {
       "id": "E65",
-      "fromId": "N58",
-      "toId": "N29",
+      "fromId": "N70",
+      "toId": "N71",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 10,
-      "travel_time_seconds": 7
+      "distance_meters": 45,
+      "travel_time_seconds": 32
     },
     {
       "id": "E66",
-      "fromId": "N61",
-      "toId": "N32",
+      "fromId": "N71",
+      "toId": "N72",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E67",
+      "fromId": "N72",
+      "toId": "N73",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 45,
+      "travel_time_seconds": 32
+    },
+    {
+      "id": "E68",
+      "fromId": "N73",
+      "toId": "N74",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E69",
+      "fromId": "N74",
+      "toId": "N75",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 30,
+      "travel_time_seconds": 21
+    },
+    {
+      "id": "E70",
+      "fromId": "N69",
+      "toId": "N62",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E71",
+      "fromId": "N70",
+      "toId": "N64",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 17.2,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E72",
+      "fromId": "N71",
+      "toId": "N65",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.5,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E73",
+      "fromId": "N72",
+      "toId": "N66",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E74",
+      "fromId": "N73",
+      "toId": "N67",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.9,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E75",
+      "fromId": "N74",
+      "toId": "N68",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.9,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E76",
+      "fromId": "N75",
+      "toId": "N63",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E77",
+      "fromId": "N70",
+      "toId": "N42",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 3,
       "travel_time_seconds": 2
     },
     {
-      "id": "E67",
-      "fromId": "N61",
-      "toId": "N35",
+      "id": "E78",
+      "fromId": "N72",
+      "toId": "N43",
       "type": "walk",
       "bidirectional": true,
-      "distance_meters": 15.3,
+      "distance_meters": 3,
+      "travel_time_seconds": 2
+    },
+    {
+      "id": "E79",
+      "fromId": "N74",
+      "toId": "N44",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10.4,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E80",
+      "fromId": "N72",
+      "toId": "N45",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E81",
+      "fromId": "N71",
+      "toId": "N53",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 21.2,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E82",
+      "fromId": "N73",
+      "toId": "N54",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12.2,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E83",
+      "fromId": "N73",
+      "toId": "N61",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12.2,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E84",
+      "fromId": "N75",
+      "toId": "N55",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 3,
+      "travel_time_seconds": 2
+    },
+    {
+      "id": "E85",
+      "fromId": "N70",
+      "toId": "N76",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16,
       "travel_time_seconds": 11
     },
     {
-      "id": "E68",
-      "fromId": "N59",
-      "toId": "N39",
+      "id": "E86",
+      "fromId": "N72",
+      "toId": "N77",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E87",
+      "fromId": "N74",
+      "toId": "N78",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16.8,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E88",
+      "fromId": "N76",
+      "toId": "N77",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 80,
+      "travel_time_seconds": 57
+    },
+    {
+      "id": "E89",
+      "fromId": "N77",
+      "toId": "N78",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 80,
+      "travel_time_seconds": 57
+    },
+    {
+      "id": "E90",
+      "fromId": "N76",
+      "toId": "N46",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 5.8,
+      "travel_time_seconds": 4
+    },
+    {
+      "id": "E91",
+      "fromId": "N77",
+      "toId": "N47",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 30.1,
+      "travel_time_seconds": 22
+    },
+    {
+      "id": "E92",
+      "fromId": "N77",
+      "toId": "N48",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35.1,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E93",
+      "fromId": "N78",
+      "toId": "N49",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 3.6,
+      "travel_time_seconds": 3
+    },
+    {
+      "id": "E94",
+      "fromId": "N69",
+      "toId": "N56",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 13.3,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E95",
+      "fromId": "N75",
+      "toId": "N57",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E96",
+      "fromId": "N76",
+      "toId": "N58",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 19.3,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E97",
+      "fromId": "N78",
+      "toId": "N59",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 19.3,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E98",
+      "fromId": "N77",
+      "toId": "N60",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 4,
+      "travel_time_seconds": 3
+    },
+    {
+      "id": "E99",
+      "fromId": "N76",
+      "toId": "N50",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E100",
+      "fromId": "N77",
+      "toId": "N51",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E101",
+      "fromId": "N78",
+      "toId": "N52",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E102",
+      "fromId": "N119",
+      "toId": "N120",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E103",
+      "fromId": "N120",
+      "toId": "N121",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E104",
+      "fromId": "N121",
+      "toId": "N122",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E105",
+      "fromId": "N122",
+      "toId": "N123",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E106",
+      "fromId": "N123",
+      "toId": "N124",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E107",
+      "fromId": "N124",
+      "toId": "N125",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 38,
+      "travel_time_seconds": 27
+    },
+    {
+      "id": "E108",
+      "fromId": "N119",
+      "toId": "N112",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 8,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E109",
+      "fromId": "N120",
+      "toId": "N114",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12.8,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E110",
+      "fromId": "N121",
+      "toId": "N115",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12.8,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E111",
+      "fromId": "N122",
+      "toId": "N116",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 8,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E112",
+      "fromId": "N123",
+      "toId": "N117",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12.8,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E113",
+      "fromId": "N124",
+      "toId": "N118",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12.8,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E114",
+      "fromId": "N125",
+      "toId": "N113",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 8.5,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E115",
+      "fromId": "N120",
+      "toId": "N83",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 6.4,
+      "travel_time_seconds": 5
+    },
+    {
+      "id": "E116",
+      "fromId": "N121",
+      "toId": "N84",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 6.4,
+      "travel_time_seconds": 5
+    },
+    {
+      "id": "E117",
+      "fromId": "N121",
+      "toId": "N85",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 26.9,
+      "travel_time_seconds": 19
+    },
+    {
+      "id": "E118",
+      "fromId": "N122",
+      "toId": "N86",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.4,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E119",
+      "fromId": "N123",
+      "toId": "N87",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12.6,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E120",
+      "fromId": "N124",
+      "toId": "N88",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 4.5,
+      "travel_time_seconds": 3
+    },
+    {
+      "id": "E121",
+      "fromId": "N122",
+      "toId": "N89",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 6,
+      "travel_time_seconds": 4
+    },
+    {
+      "id": "E122",
+      "fromId": "N120",
+      "toId": "N79",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.5,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E123",
+      "fromId": "N121",
+      "toId": "N80",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 17.2,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E124",
+      "fromId": "N122",
+      "toId": "N95",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E125",
+      "fromId": "N123",
+      "toId": "N81",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16.1,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E126",
+      "fromId": "N124",
+      "toId": "N82",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.5,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E127",
+      "fromId": "N119",
+      "toId": "N90",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 19.7,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E128",
+      "fromId": "N125",
+      "toId": "N91",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 11.2,
+      "travel_time_seconds": 8
+    },
+    {
+      "id": "E129",
+      "fromId": "N119",
+      "toId": "N93",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10.4,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E130",
+      "fromId": "N125",
+      "toId": "N92",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 24,
+      "travel_time_seconds": 17
+    },
+    {
+      "id": "E131",
+      "fromId": "N122",
+      "toId": "N94",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 24,
+      "travel_time_seconds": 17
+    },
+    {
+      "id": "E132",
+      "fromId": "N126",
+      "toId": "N127",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 75,
+      "travel_time_seconds": 54
+    },
+    {
+      "id": "E133",
+      "fromId": "N127",
+      "toId": "N128",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 75,
+      "travel_time_seconds": 54
+    },
+    {
+      "id": "E134",
+      "fromId": "N128",
+      "toId": "N129",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 83,
+      "travel_time_seconds": 59
+    },
+    {
+      "id": "E135",
+      "fromId": "N119",
+      "toId": "N126",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 22,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E136",
+      "fromId": "N121",
+      "toId": "N127",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 22,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E137",
+      "fromId": "N123",
+      "toId": "N128",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 22.6,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E138",
+      "fromId": "N125",
+      "toId": "N129",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 22,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E139",
+      "fromId": "N119",
+      "toId": "N96",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16.3,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E140",
+      "fromId": "N120",
+      "toId": "N97",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E141",
+      "fromId": "N123",
+      "toId": "N105",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16.8,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E142",
+      "fromId": "N123",
+      "toId": "N106",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 34,
+      "travel_time_seconds": 24
+    },
+    {
+      "id": "E143",
+      "fromId": "N124",
+      "toId": "N107",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 21.9,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E144",
+      "fromId": "N124",
+      "toId": "N108",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 16,
+      "travel_time_seconds": 11
+    },
+    {
+      "id": "E145",
+      "fromId": "N125",
+      "toId": "N109",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 28,
+      "travel_time_seconds": 20
+    },
+    {
+      "id": "E146",
+      "fromId": "N125",
+      "toId": "N110",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 17.9,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E147",
+      "fromId": "N125",
+      "toId": "N111",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 17.5,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E148",
+      "fromId": "N126",
+      "toId": "N98",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 19.3,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E149",
+      "fromId": "N126",
+      "toId": "N99",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 32.5,
+      "travel_time_seconds": 23
+    },
+    {
+      "id": "E150",
+      "fromId": "N127",
+      "toId": "N100",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 33.3,
+      "travel_time_seconds": 24
+    },
+    {
+      "id": "E151",
+      "fromId": "N127",
+      "toId": "N101",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 19.7,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E152",
+      "fromId": "N127",
+      "toId": "N102",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 21.6,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E153",
+      "fromId": "N127",
+      "toId": "N103",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 36.7,
+      "travel_time_seconds": 26
+    },
+    {
+      "id": "E154",
+      "fromId": "N128",
+      "toId": "N104",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 29.2,
+      "travel_time_seconds": 21
+    },
+    {
+      "id": "E155",
+      "fromId": "N176",
+      "toId": "N177",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E156",
+      "fromId": "N177",
+      "toId": "N178",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E157",
+      "fromId": "N178",
+      "toId": "N179",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E158",
+      "fromId": "N179",
+      "toId": "N180",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E159",
+      "fromId": "N180",
+      "toId": "N181",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E160",
+      "fromId": "N181",
+      "toId": "N182",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 38,
+      "travel_time_seconds": 27
+    },
+    {
+      "id": "E161",
+      "fromId": "N182",
+      "toId": "N183",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 37,
+      "travel_time_seconds": 26
+    },
+    {
+      "id": "E162",
+      "fromId": "N183",
+      "toId": "N184",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 40,
+      "travel_time_seconds": 29
+    },
+    {
+      "id": "E163",
+      "fromId": "N184",
+      "toId": "N185",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E164",
+      "fromId": "N176",
+      "toId": "N169",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E165",
+      "fromId": "N177",
+      "toId": "N171",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E166",
+      "fromId": "N178",
+      "toId": "N172",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E167",
+      "fromId": "N179",
+      "toId": "N173",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E168",
+      "fromId": "N180",
+      "toId": "N174",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E169",
+      "fromId": "N181",
+      "toId": "N175",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 14.1,
+      "travel_time_seconds": 10
+    },
+    {
+      "id": "E170",
+      "fromId": "N182",
+      "toId": "N170",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10.4,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E171",
+      "fromId": "N176",
+      "toId": "N130",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 18.7,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E172",
+      "fromId": "N177",
+      "toId": "N131",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 18.1,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E173",
+      "fromId": "N178",
+      "toId": "N132",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.6,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E174",
+      "fromId": "N179",
+      "toId": "N135",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E175",
+      "fromId": "N180",
+      "toId": "N136",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 17,
+      "travel_time_seconds": 12
+    },
+    {
+      "id": "E176",
+      "fromId": "N181",
+      "toId": "N133",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 33.3,
+      "travel_time_seconds": 24
+    },
+    {
+      "id": "E177",
+      "fromId": "N181",
+      "toId": "N134",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 19.7,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E178",
+      "fromId": "N182",
+      "toId": "N138",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 8,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E179",
+      "fromId": "N178",
+      "toId": "N139",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 10.2,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E180",
+      "fromId": "N176",
+      "toId": "N140",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 8.6,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E181",
+      "fromId": "N180",
+      "toId": "N141",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 9.4,
+      "travel_time_seconds": 7
+    },
+    {
+      "id": "E182",
+      "fromId": "N184",
+      "toId": "N142",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 8.6,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E183",
+      "fromId": "N186",
+      "toId": "N187",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 80,
+      "travel_time_seconds": 57
+    },
+    {
+      "id": "E184",
+      "fromId": "N187",
+      "toId": "N188",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 70,
+      "travel_time_seconds": 50
+    },
+    {
+      "id": "E185",
+      "fromId": "N188",
+      "toId": "N189",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 85,
+      "travel_time_seconds": 61
+    },
+    {
+      "id": "E186",
+      "fromId": "N189",
+      "toId": "N190",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 55,
+      "travel_time_seconds": 39
+    },
+    {
+      "id": "E187",
+      "fromId": "N177",
+      "toId": "N186",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E188",
+      "fromId": "N179",
+      "toId": "N187",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E189",
+      "fromId": "N181",
+      "toId": "N188",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 22.4,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E190",
+      "fromId": "N183",
+      "toId": "N189",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E191",
+      "fromId": "N184",
+      "toId": "N190",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 25,
       "travel_time_seconds": 18
     },
     {
-      "id": "E69",
-      "fromId": "N60",
-      "toId": "N40",
+      "id": "E192",
+      "fromId": "N187",
+      "toId": "N135",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 8,
+      "travel_time_seconds": 6
+    },
+    {
+      "id": "E193",
+      "fromId": "N187",
+      "toId": "N136",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 29.1,
+      "travel_time_seconds": 21
+    },
+    {
+      "id": "E194",
+      "fromId": "N187",
+      "toId": "N137",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 25.5,
+      "travel_time_seconds": 18
+    },
+    {
+      "id": "E195",
+      "fromId": "N188",
+      "toId": "N143",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 5,
+      "travel_time_seconds": 4
+    },
+    {
+      "id": "E196",
+      "fromId": "N190",
+      "toId": "N144",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 12,
+      "travel_time_seconds": 9
+    },
+    {
+      "id": "E197",
+      "fromId": "N190",
+      "toId": "N145",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 5,
+      "travel_time_seconds": 4
+    },
+    {
+      "id": "E198",
+      "fromId": "N178",
+      "toId": "N153",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 22.4,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E199",
+      "fromId": "N179",
+      "toId": "N154",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 23.3,
+      "travel_time_seconds": 17
+    },
+    {
+      "id": "E200",
+      "fromId": "N179",
+      "toId": "N155",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.9,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E201",
+      "fromId": "N179",
+      "toId": "N156",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 31.2,
+      "travel_time_seconds": 22
+    },
+    {
+      "id": "E202",
+      "fromId": "N180",
+      "toId": "N157",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.1,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E203",
+      "fromId": "N181",
+      "toId": "N158",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 28.3,
+      "travel_time_seconds": 20
+    },
+    {
+      "id": "E204",
+      "fromId": "N181",
+      "toId": "N159",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.1,
+      "travel_time_seconds": 14
+    },
+    {
+      "id": "E205",
+      "fromId": "N182",
+      "toId": "N160",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 29.7,
+      "travel_time_seconds": 21
+    },
+    {
+      "id": "E206",
+      "fromId": "N182",
+      "toId": "N161",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.4,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E207",
+      "fromId": "N183",
+      "toId": "N162",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 30.5,
+      "travel_time_seconds": 22
+    },
+    {
+      "id": "E208",
+      "fromId": "N183",
+      "toId": "N163",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.6,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E209",
+      "fromId": "N184",
+      "toId": "N164",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 33.6,
+      "travel_time_seconds": 24
+    },
+    {
+      "id": "E210",
+      "fromId": "N184",
+      "toId": "N165",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 21.9,
+      "travel_time_seconds": 16
+    },
+    {
+      "id": "E211",
+      "fromId": "N185",
+      "toId": "N166",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 32.8,
+      "travel_time_seconds": 23
+    },
+    {
+      "id": "E212",
+      "fromId": "N185",
+      "toId": "N167",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 21.5,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E213",
+      "fromId": "N185",
+      "toId": "N168",
       "type": "walk",
       "bidirectional": true,
       "distance_meters": 20,
       "travel_time_seconds": 14
+    },
+    {
+      "id": "E214",
+      "fromId": "N186",
+      "toId": "N146",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 35,
+      "travel_time_seconds": 25
+    },
+    {
+      "id": "E215",
+      "fromId": "N186",
+      "toId": "N147",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 18.7,
+      "travel_time_seconds": 13
+    },
+    {
+      "id": "E216",
+      "fromId": "N186",
+      "toId": "N148",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 26.9,
+      "travel_time_seconds": 19
+    },
+    {
+      "id": "E217",
+      "fromId": "N187",
+      "toId": "N149",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 39.4,
+      "travel_time_seconds": 28
+    },
+    {
+      "id": "E218",
+      "fromId": "N187",
+      "toId": "N150",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 20.6,
+      "travel_time_seconds": 15
+    },
+    {
+      "id": "E219",
+      "fromId": "N187",
+      "toId": "N151",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 23.4,
+      "travel_time_seconds": 17
+    },
+    {
+      "id": "E220",
+      "fromId": "N187",
+      "toId": "N152",
+      "type": "walk",
+      "bidirectional": true,
+      "distance_meters": 43.9,
+      "travel_time_seconds": 31
     }
   ],
   "objects": [
     {
       "id": "O1",
       "type": "line",
+      "floorId": "Ground Floor",
+      "name": "Ground Floor Boundary",
       "points": [
         [
           0,
-          10
+          0
         ],
         [
-          140,
-          10
+          260,
+          0
         ],
         [
-          140,
-          20
-        ],
-        [
-          250,
-          20
-        ],
-        [
-          250,
-          45
-        ],
-        [
-          150,
-          45
-        ],
-        [
-          150,
-          40
-        ],
-        [
-          140,
-          40
-        ],
-        [
-          140,
-          75
-        ],
-        [
-          25,
-          75
-        ],
-        [
-          25,
-          40
-        ],
-        [
-          10,
-          40
-        ],
-        [
-          10,
-          55
+          260,
+          80
         ],
         [
           0,
-          55
+          80
         ],
         [
           0,
-          10
+          0
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "Terminal Walls"
+      ]
     },
     {
       "id": "O2",
       "type": "line",
+      "floorId": "First Floor",
+      "name": "First Floor Boundary",
       "points": [
         [
           0,
-          10
+          0
         ],
         [
-          140,
-          10
+          260,
+          0
         ],
         [
-          140,
-          20
-        ],
-        [
-          250,
-          20
-        ],
-        [
-          250,
-          45
-        ],
-        [
-          150,
-          45
-        ],
-        [
-          150,
-          40
-        ],
-        [
-          140,
-          40
-        ],
-        [
-          140,
-          75
-        ],
-        [
-          25,
-          75
-        ],
-        [
-          25,
-          40
-        ],
-        [
-          10,
-          40
-        ],
-        [
-          10,
-          55
+          260,
+          80
         ],
         [
           0,
-          55
+          80
         ],
         [
           0,
-          10
+          0
         ]
-      ],
-      "floorId": "First Floor",
-      "name": "First Floor Walls"
+      ]
     },
     {
       "id": "O3",
       "type": "line",
+      "floorId": "Second Floor",
+      "name": "Second Floor Boundary",
       "points": [
         [
           0,
-          10
+          0
         ],
         [
-          140,
-          10
+          260,
+          0
         ],
         [
-          140,
-          20
-        ],
-        [
-          250,
-          20
-        ],
-        [
-          250,
-          45
-        ],
-        [
-          150,
-          45
-        ],
-        [
-          150,
-          40
-        ],
-        [
-          140,
-          40
-        ],
-        [
-          140,
-          75
-        ],
-        [
-          25,
-          75
-        ],
-        [
-          25,
-          40
-        ],
-        [
-          10,
-          40
-        ],
-        [
-          10,
-          55
+          260,
+          80
         ],
         [
           0,
-          55
+          80
         ],
         [
           0,
-          10
+          0
         ]
-      ],
-      "floorId": "Second Floor",
-      "name": "Second Floor Walls"
+      ]
     },
     {
       "id": "O4",
-      "type": "polygon",
+      "type": "line",
+      "floorId": "Third Floor",
+      "name": "Third Floor Boundary",
       "points": [
         [
-          10,
-          25
+          0,
+          0
         ],
         [
-          35,
-          25
+          370,
+          0
         ],
         [
-          35,
-          38
+          370,
+          80
         ],
         [
-          10,
-          38
+          0,
+          80
+        ],
+        [
+          0,
+          0
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "Coffee Tea & Spices",
-      "description": "Gourmet coffee and teas",
-      "poi_node_id": "N1"
+      ]
     },
     {
       "id": "O5",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Baggage Carousel Zone 1-3",
+      "description": "Domestic baggage belts 1–3",
+      "poi_node_id": "N1",
       "points": [
         [
-          40,
-          35
+          56.0,
+          65.2
         ],
         [
-          60,
-          35
+          64.0,
+          65.2
         ],
         [
-          60,
-          45
+          64.0,
+          69.2
         ],
         [
-          40,
-          45
+          56.0,
+          69.2
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "Sunglass Hut",
-      "description": "Designer sunglasses",
-      "poi_node_id": "N2"
+      ]
     },
     {
       "id": "O6",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Baggage Carousel Zone 4-6",
+      "description": "Baggage belts 4–6",
+      "poi_node_id": "N2",
       "points": [
         [
-          65,
-          30
+          120.8,
+          60.0
         ],
         [
-          85,
-          30
+          128.8,
+          60.0
         ],
         [
-          85,
-          40
+          128.8,
+          64.0
         ],
         [
-          65,
-          40
+          120.8,
+          64.0
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "Krispy Kreme",
-      "description": "Fresh donuts and coffee",
-      "poi_node_id": "N3"
+      ]
     },
     {
       "id": "O7",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Baggage Carousel Zone 7-9",
+      "description": "International baggage belts 7–9",
+      "poi_node_id": "N3",
       "points": [
         [
-          90,
-          45
+          194.0,
+          64.8
         ],
         [
-          115,
-          45
+          202.0,
+          64.8
         ],
         [
-          115,
-          75
+          202.0,
+          68.8
         ],
         [
-          90,
-          75
+          194.0,
+          68.8
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "International Security",
-      "description": "Security and immigration check",
-      "poi_node_id": "N4"
+      ]
     },
     {
       "id": "O8",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Customs & Immigration",
+      "description": "Customs clearance counters",
+      "poi_node_id": "N4",
       "points": [
         [
-          120,
-          30
+          118.93,
+          38.93
         ],
         [
-          138,
-          30
+          126.93,
+          38.93
         ],
         [
-          138,
-          40
+          126.93,
+          42.93
         ],
         [
-          120,
-          40
+          118.93,
+          42.93
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "Mithas",
-      "description": "Traditional Indian sweets",
-      "poi_node_id": "N5"
+      ]
     },
     {
       "id": "O9",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Chaayos",
+      "description": "Artisanal chai and snacks",
+      "poi_node_id": "N5",
       "points": [
         [
-          120,
-          45
+          54.87,
+          39.34
         ],
         [
-          145,
-          45
+          59.87,
+          39.34
         ],
         [
-          145,
-          55
+          59.87,
+          42.34
         ],
         [
-          120,
-          55
+          54.87,
+          42.34
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "Forest Essential",
-      "description": "Luxury Ayurvedic beauty products",
-      "poi_node_id": "N6"
+      ]
     },
     {
       "id": "O10",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "The Mithai Box",
+      "description": "Traditional Indian sweets",
+      "poi_node_id": "N6",
       "points": [
         [
-          170,
-          25
+          82.5,
+          40.2
         ],
         [
-          195,
-          25
+          87.5,
+          40.2
         ],
         [
-          195,
-          35
+          87.5,
+          43.2
         ],
         [
-          170,
-          35
+          82.5,
+          43.2
         ]
-      ],
-      "floorId": "Ground Floor",
-      "name": "BAR 380",
-      "description": "Premium drinks and cocktails",
-      "poi_node_id": "N7"
+      ]
     },
     {
       "id": "O11",
-      "type": "staircase",
-      "position_absolute": [
-        25,
-        0,
-        15
-      ],
+      "type": "polygon",
       "floorId": "Ground Floor",
-      "name": "Escalator",
-      "poi_node_id": "N19"
+      "name": "Swarovski - The Quad",
+      "description": "Fine jewellery and crystals",
+      "poi_node_id": "N7",
+      "points": [
+        [
+          154.42,
+          42.55
+        ],
+        [
+          159.42,
+          42.55
+        ],
+        [
+          159.42,
+          45.55
+        ],
+        [
+          154.42,
+          45.55
+        ]
+      ]
     },
     {
       "id": "O12",
-      "type": "staircase",
-      "position_absolute": [
-        65,
-        0,
-        15
-      ],
+      "type": "polygon",
       "floorId": "Ground Floor",
-      "name": "Escalator",
-      "poi_node_id": "N21"
+      "name": "Hidesign - The Quad",
+      "description": "Luxury leather bags",
+      "poi_node_id": "N8",
+      "points": [
+        [
+          181.62,
+          43.53
+        ],
+        [
+          186.62,
+          43.53
+        ],
+        [
+          186.62,
+          46.53
+        ],
+        [
+          181.62,
+          46.53
+        ]
+      ]
     },
     {
       "id": "O13",
-      "type": "staircase",
-      "position_absolute": [
-        85,
-        0,
-        15
-      ],
+      "type": "polygon",
       "floorId": "Ground Floor",
-      "name": "Escalator",
-      "poi_node_id": "N23"
+      "name": "FabIndia - The Quad",
+      "description": "Indian ethnic clothing",
+      "poi_node_id": "N9",
+      "points": [
+        [
+          199.88,
+          43.12
+        ],
+        [
+          204.88,
+          43.12
+        ],
+        [
+          204.88,
+          46.12
+        ],
+        [
+          199.88,
+          46.12
+        ]
+      ]
     },
     {
       "id": "O14",
-      "type": "staircase",
-      "position_absolute": [
-        230,
-        0,
-        22
-      ],
+      "type": "polygon",
       "floorId": "Ground Floor",
-      "name": "Escalator",
-      "poi_node_id": "N25"
+      "name": "SMOOR - The Quad",
+      "description": "Premium chocolates",
+      "poi_node_id": "N10",
+      "points": [
+        [
+          166.16,
+          54.02
+        ],
+        [
+          171.16,
+          54.02
+        ],
+        [
+          171.16,
+          57.02
+        ],
+        [
+          166.16,
+          57.02
+        ]
+      ]
     },
     {
       "id": "O15",
-      "type": "elevator",
-      "position_absolute": [
-        15,
-        0,
-        15
-      ],
+      "type": "polygon",
       "floorId": "Ground Floor",
-      "name": "Elevator",
-      "poi_node_id": "N27"
+      "name": "GKB Opticals - The Quad",
+      "description": "Eyewear and optics",
+      "poi_node_id": "N11",
+      "points": [
+        [
+          183.99,
+          54.67
+        ],
+        [
+          188.99,
+          54.67
+        ],
+        [
+          188.99,
+          57.67
+        ],
+        [
+          183.99,
+          57.67
+        ]
+      ]
     },
     {
       "id": "O16",
-      "type": "elevator",
-      "position_absolute": [
-        190,
-        0,
-        22
-      ],
+      "type": "polygon",
       "floorId": "Ground Floor",
-      "name": "Elevator",
-      "poi_node_id": "N30"
+      "name": "Bon Voyage by CocoCart",
+      "description": "Coconut-based desserts and drinks",
+      "poi_node_id": "N12",
+      "points": [
+        [
+          216.2,
+          48.5
+        ],
+        [
+          221.2,
+          48.5
+        ],
+        [
+          221.2,
+          51.5
+        ],
+        [
+          216.2,
+          51.5
+        ]
+      ]
     },
     {
       "id": "O17",
-      "type": "elevator",
-      "position_absolute": [
-        205,
-        0,
-        22
-      ],
+      "type": "polygon",
       "floorId": "Ground Floor",
-      "name": "Elevator",
-      "poi_node_id": "N33"
+      "name": "Forest Essentials",
+      "description": "Luxury Ayurvedic beauty products",
+      "poi_node_id": "N13",
+      "points": [
+        [
+          217.15,
+          39.81
+        ],
+        [
+          222.15,
+          39.81
+        ],
+        [
+          222.15,
+          42.81
+        ],
+        [
+          217.15,
+          42.81
+        ]
+      ]
     },
     {
       "id": "O18",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Currency Exchange",
+      "description": "Foreign currency exchange",
+      "poi_node_id": "N14",
       "points": [
         [
-          10,
-          30
+          92.5,
+          34.2
         ],
         [
-          40,
-          30
+          97.5,
+          34.2
         ],
         [
-          40,
-          50
+          97.5,
+          37.2
         ],
         [
-          10,
-          50
+          92.5,
+          37.2
         ]
-      ],
-      "floorId": "First Floor",
-      "name": "VIP Lounge",
-      "description": "Exclusive lounge area",
-      "poi_node_id": "N36"
+      ]
     },
     {
       "id": "O19",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "SIM Card Kiosk",
+      "description": "SIM activation kiosk",
+      "poi_node_id": "N15",
       "points": [
         [
-          70,
-          30
+          48.0,
+          23.3
         ],
         [
-          110,
-          30
+          52.0,
+          23.3
         ],
         [
-          110,
-          60
+          52.0,
+          26.3
         ],
         [
-          70,
-          60
+          48.0,
+          26.3
         ]
-      ],
-      "floorId": "First Floor",
-      "name": "Duty Free",
-      "description": "Tax free shopping",
-      "poi_node_id": "N37"
+      ]
     },
     {
       "id": "O20",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Care by BLR",
+      "description": "Airport information desk",
+      "poi_node_id": "N16",
       "points": [
         [
-          130,
-          30
+          123.8,
+          26.5
         ],
         [
-          160,
-          30
+          128.8,
+          26.5
         ],
         [
-          160,
-          50
+          128.8,
+          29.5
         ],
         [
-          130,
-          50
+          123.8,
+          29.5
         ]
-      ],
-      "floorId": "First Floor",
-      "name": "Airline Office",
-      "description": "Customer support and booking",
-      "poi_node_id": "N38"
+      ]
     },
     {
       "id": "O21",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Medical Centre",
+      "description": "24/7 medical centre and pharmacy",
+      "poi_node_id": "N17",
       "points": [
         [
-          70,
-          30
+          239.5,
+          26.8
         ],
         [
-          110,
-          30
+          244.5,
+          26.8
         ],
         [
-          110,
-          70
+          244.5,
+          29.8
         ],
         [
-          70,
-          70
+          239.5,
+          29.8
         ]
-      ],
-      "floorId": "Second Floor",
-      "name": "Terminal Cinema",
-      "description": "Movie theater for layovers",
-      "poi_node_id": "N39"
+      ]
     },
     {
       "id": "O22",
       "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "ATM",
+      "description": "Multi-bank ATM cluster",
+      "poi_node_id": "N18",
       "points": [
         [
-          130,
-          30
+          106.88,
+          25.81
         ],
         [
-          180,
-          30
+          110.88,
+          25.81
         ],
         [
-          180,
-          60
+          110.88,
+          28.81
         ],
         [
-          130,
-          60
+          106.88,
+          28.81
         ]
-      ],
+      ]
+    },
+    {
+      "id": "O23",
+      "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Restroom - West",
+      "description": "Accessible restrooms - West",
+      "poi_node_id": "N19",
+      "points": [
+        [
+          35.68,
+          45.24
+        ],
+        [
+          39.68,
+          45.24
+        ],
+        [
+          39.68,
+          48.24
+        ],
+        [
+          35.68,
+          48.24
+        ]
+      ]
+    },
+    {
+      "id": "O24",
+      "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Restroom - East",
+      "description": "Accessible restrooms - East",
+      "poi_node_id": "N20",
+      "points": [
+        [
+          231.05,
+          46.04
+        ],
+        [
+          235.05,
+          46.04
+        ],
+        [
+          235.05,
+          49.04
+        ],
+        [
+          231.05,
+          49.04
+        ]
+      ]
+    },
+    {
+      "id": "O25",
+      "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Exit - Taxi & Pickup",
+      "description": "Pre-paid taxi and pickup zone",
+      "poi_node_id": "N21",
+      "points": [
+        [
+          127.5,
+          80.2
+        ],
+        [
+          132.5,
+          80.2
+        ],
+        [
+          132.5,
+          83.2
+        ],
+        [
+          127.5,
+          83.2
+        ]
+      ]
+    },
+    {
+      "id": "O26",
+      "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Exit - West Car Park",
+      "description": "West car park and bus stand",
+      "poi_node_id": "N22",
+      "points": [
+        [
+          46.26,
+          79.98
+        ],
+        [
+          51.26,
+          79.98
+        ],
+        [
+          51.26,
+          82.98
+        ],
+        [
+          46.26,
+          82.98
+        ]
+      ]
+    },
+    {
+      "id": "O27",
+      "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Exit - East Car Park",
+      "description": "East car park and metro drop-off",
+      "poi_node_id": "N23",
+      "points": [
+        [
+          208.15,
+          80.14
+        ],
+        [
+          213.15,
+          80.14
+        ],
+        [
+          213.15,
+          83.14
+        ],
+        [
+          208.15,
+          83.14
+        ]
+      ]
+    },
+    {
+      "id": "O28",
+      "type": "polygon",
+      "floorId": "Ground Floor",
+      "name": "Car Rental Counter",
+      "description": "Car rental desks",
+      "poi_node_id": "N24",
+      "points": [
+        [
+          243.02,
+          61.64
+        ],
+        [
+          248.02,
+          61.64
+        ],
+        [
+          248.02,
+          64.64
+        ],
+        [
+          243.02,
+          64.64
+        ]
+      ]
+    },
+    {
+      "id": "O29",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Check-in Zone A",
+      "description": "Check-in counters - West wing",
+      "poi_node_id": "N42",
+      "points": [
+        [
+          40.8,
+          33.0
+        ],
+        [
+          48.8,
+          33.0
+        ],
+        [
+          48.8,
+          37.0
+        ],
+        [
+          40.8,
+          37.0
+        ]
+      ]
+    },
+    {
+      "id": "O30",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Check-in Zone B",
+      "description": "Check-in counters - Central",
+      "poi_node_id": "N43",
+      "points": [
+        [
+          120.8,
+          33.0
+        ],
+        [
+          128.8,
+          33.0
+        ],
+        [
+          128.8,
+          37.0
+        ],
+        [
+          120.8,
+          37.0
+        ]
+      ]
+    },
+    {
+      "id": "O31",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Check-in Zone C",
+      "description": "Check-in counters - East wing",
+      "poi_node_id": "N44",
+      "points": [
+        [
+          196.02,
+          34.49
+        ],
+        [
+          204.02,
+          34.49
+        ],
+        [
+          204.02,
+          38.49
+        ],
+        [
+          196.02,
+          38.49
+        ]
+      ]
+    },
+    {
+      "id": "O32",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Care by BLR",
+      "description": "Info desk - First Floor",
+      "poi_node_id": "N45",
+      "points": [
+        [
+          123.8,
+          20.5
+        ],
+        [
+          128.8,
+          20.5
+        ],
+        [
+          128.8,
+          23.5
+        ],
+        [
+          123.8,
+          23.5
+        ]
+      ]
+    },
+    {
+      "id": "O33",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Chaayos",
+      "description": "Chai and snacks - pre-security",
+      "poi_node_id": "N46",
+      "points": [
+        [
+          55.67,
+          41.6
+        ],
+        [
+          60.67,
+          41.6
+        ],
+        [
+          60.67,
+          44.6
+        ],
+        [
+          55.67,
+          44.6
+        ]
+      ]
+    },
+    {
+      "id": "O34",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "The Coffee Bean & Tea Leaf",
+      "description": "International coffee and tea",
+      "poi_node_id": "N47",
+      "points": [
+        [
+          93.82,
+          43.13
+        ],
+        [
+          98.82,
+          43.13
+        ],
+        [
+          98.82,
+          46.13
+        ],
+        [
+          93.82,
+          46.13
+        ]
+      ]
+    },
+    {
+      "id": "O35",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Cothas Coffee",
+      "description": "South Indian filter coffee",
+      "poi_node_id": "N48",
+      "points": [
+        [
+          166.19,
+          43.18
+        ],
+        [
+          171.19,
+          43.18
+        ],
+        [
+          171.19,
+          46.18
+        ],
+        [
+          166.19,
+          46.18
+        ]
+      ]
+    },
+    {
+      "id": "O36",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Krispy Kreme",
+      "description": "Fresh doughnuts and beverages",
+      "poi_node_id": "N49",
+      "points": [
+        [
+          213.2,
+          43.5
+        ],
+        [
+          218.2,
+          43.5
+        ],
+        [
+          218.2,
+          46.5
+        ],
+        [
+          213.2,
+          46.5
+        ]
+      ]
+    },
+    {
+      "id": "O37",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Security Checkpoint - West",
+      "description": "CISF screening lanes 1–6",
+      "poi_node_id": "N50",
+      "points": [
+        [
+          46.0,
+          61.2
+        ],
+        [
+          54.0,
+          61.2
+        ],
+        [
+          54.0,
+          65.2
+        ],
+        [
+          46.0,
+          65.2
+        ]
+      ]
+    },
+    {
+      "id": "O38",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Security Checkpoint - Central",
+      "description": "CISF screening lanes 7–12",
+      "poi_node_id": "N51",
+      "points": [
+        [
+          126.0,
+          61.2
+        ],
+        [
+          134.0,
+          61.2
+        ],
+        [
+          134.0,
+          65.2
+        ],
+        [
+          126.0,
+          65.2
+        ]
+      ]
+    },
+    {
+      "id": "O39",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Security Checkpoint - East",
+      "description": "CISF screening lanes 13–17",
+      "poi_node_id": "N52",
+      "points": [
+        [
+          206.0,
+          61.2
+        ],
+        [
+          214.0,
+          61.2
+        ],
+        [
+          214.0,
+          65.2
+        ],
+        [
+          206.0,
+          65.2
+        ]
+      ]
+    },
+    {
+      "id": "O40",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "SIM Card Kiosk",
+      "description": "SIM activation - First Floor",
+      "poi_node_id": "N53",
+      "points": [
+        [
+          69.98,
+          22.44
+        ],
+        [
+          73.98,
+          22.44
+        ],
+        [
+          73.98,
+          25.44
+        ],
+        [
+          69.98,
+          25.44
+        ]
+      ]
+    },
+    {
+      "id": "O41",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Currency Exchange",
+      "description": "Thomas Cook currency - First Floor",
+      "poi_node_id": "N54",
+      "points": [
+        [
+          185.53,
+          21.38
+        ],
+        [
+          190.53,
+          21.38
+        ],
+        [
+          190.53,
+          24.38
+        ],
+        [
+          185.53,
+          24.38
+        ]
+      ]
+    },
+    {
+      "id": "O42",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Pharmacy",
+      "description": "24-hour pharmacy and first aid",
+      "poi_node_id": "N55",
+      "points": [
+        [
+          238.8,
+          33.5
+        ],
+        [
+          243.8,
+          33.5
+        ],
+        [
+          243.8,
+          36.5
+        ],
+        [
+          238.8,
+          36.5
+        ]
+      ]
+    },
+    {
+      "id": "O43",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Baby Care Room",
+      "description": "Nursing and infant care",
+      "poi_node_id": "N56",
+      "points": [
+        [
+          16.33,
+          47.11
+        ],
+        [
+          21.33,
+          47.11
+        ],
+        [
+          21.33,
+          50.11
+        ],
+        [
+          16.33,
+          50.11
+        ]
+      ]
+    },
+    {
+      "id": "O44",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Multi-Faith Prayer Room",
+      "description": "Quiet prayer and meditation room",
+      "poi_node_id": "N57",
+      "points": [
+        [
+          242.5,
+          50.2
+        ],
+        [
+          247.5,
+          50.2
+        ],
+        [
+          247.5,
+          53.2
+        ],
+        [
+          242.5,
+          53.2
+        ]
+      ]
+    },
+    {
+      "id": "O45",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Restroom - West",
+      "description": "Restrooms - First Floor West",
+      "poi_node_id": "N58",
+      "points": [
+        [
+          27.02,
+          54.66
+        ],
+        [
+          31.02,
+          54.66
+        ],
+        [
+          31.02,
+          57.66
+        ],
+        [
+          27.02,
+          57.66
+        ]
+      ]
+    },
+    {
+      "id": "O46",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Restroom - East",
+      "description": "Restrooms - First Floor East",
+      "poi_node_id": "N59",
+      "points": [
+        [
+          228.98,
+          54.66
+        ],
+        [
+          232.98,
+          54.66
+        ],
+        [
+          232.98,
+          57.66
+        ],
+        [
+          228.98,
+          57.66
+        ]
+      ]
+    },
+    {
+      "id": "O47",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Art Installation - Central Hall",
+      "description": "Karnataka cultural heritage art",
+      "poi_node_id": "N60",
+      "points": [
+        [
+          123.8,
+          50.5
+        ],
+        [
+          128.8,
+          50.5
+        ],
+        [
+          128.8,
+          53.5
+        ],
+        [
+          123.8,
+          53.5
+        ]
+      ]
+    },
+    {
+      "id": "O48",
+      "type": "polygon",
+      "floorId": "First Floor",
+      "name": "Charging Station",
+      "description": "Free device charging - First Floor",
+      "poi_node_id": "N61",
+      "points": [
+        [
+          160.38,
+          21.66
+        ],
+        [
+          164.38,
+          21.66
+        ],
+        [
+          164.38,
+          24.66
+        ],
+        [
+          160.38,
+          24.66
+        ]
+      ]
+    },
+    {
+      "id": "O49",
+      "type": "polygon",
       "floorId": "Second Floor",
-      "name": "Sky Lounge",
-      "description": "Premium skyline view lounge",
-      "poi_node_id": "N40"
+      "name": "Starbucks",
+      "description": "Coffee, beverages and light bites",
+      "poi_node_id": "N79",
+      "points": [
+        [
+          65.2,
+          43.02
+        ],
+        [
+          70.2,
+          43.02
+        ],
+        [
+          70.2,
+          46.02
+        ],
+        [
+          65.2,
+          46.02
+        ]
+      ]
+    },
+    {
+      "id": "O50",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "The Irish House",
+      "description": "Craft beers, cocktails and pub food",
+      "poi_node_id": "N80",
+      "points": [
+        [
+          99.65,
+          43.51
+        ],
+        [
+          104.65,
+          43.51
+        ],
+        [
+          104.65,
+          46.51
+        ],
+        [
+          99.65,
+          46.51
+        ]
+      ]
+    },
+    {
+      "id": "O51",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Bombay Brasserie",
+      "description": "Contemporary Indian cuisine",
+      "poi_node_id": "N81",
+      "points": [
+        [
+          157.66,
+          43.71
+        ],
+        [
+          162.66,
+          43.71
+        ],
+        [
+          162.66,
+          46.71
+        ],
+        [
+          157.66,
+          46.71
+        ]
+      ]
+    },
+    {
+      "id": "O52",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Jamie Oliver's Pizza",
+      "description": "Wood-fired artisan pizzas and pasta",
+      "poi_node_id": "N82",
+      "points": [
+        [
+          189.8,
+          43.02
+        ],
+        [
+          194.8,
+          43.02
+        ],
+        [
+          194.8,
+          46.02
+        ],
+        [
+          189.8,
+          46.02
+        ]
+      ]
+    },
+    {
+      "id": "O53",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "FabIndia",
+      "description": "Indian ethnic clothing and homeware",
+      "poi_node_id": "N83",
+      "points": [
+        [
+          56.2,
+          30.5
+        ],
+        [
+          61.2,
+          30.5
+        ],
+        [
+          61.2,
+          33.5
+        ],
+        [
+          56.2,
+          33.5
+        ]
+      ]
+    },
+    {
+      "id": "O54",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Forest Essentials",
+      "description": "Luxury Ayurvedic beauty",
+      "poi_node_id": "N84",
+      "points": [
+        [
+          79.61,
+          32.81
+        ],
+        [
+          84.61,
+          32.81
+        ],
+        [
+          84.61,
+          35.81
+        ],
+        [
+          79.61,
+          35.81
+        ]
+      ]
+    },
+    {
+      "id": "O55",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Hidesign",
+      "description": "Premium leather bags and wallets",
+      "poi_node_id": "N85",
+      "points": [
+        [
+          116.15,
+          31.08
+        ],
+        [
+          121.15,
+          31.08
+        ],
+        [
+          121.15,
+          34.08
+        ],
+        [
+          116.15,
+          34.08
+        ]
+      ]
+    },
+    {
+      "id": "O56",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Croma Airport Express",
+      "description": "Consumer electronics and accessories",
+      "poi_node_id": "N86",
+      "points": [
+        [
+          151.13,
+          31.23
+        ],
+        [
+          156.13,
+          31.23
+        ],
+        [
+          156.13,
+          34.23
+        ],
+        [
+          151.13,
+          34.23
+        ]
+      ]
+    },
+    {
+      "id": "O57",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Relay",
+      "description": "Books, magazines and travel essentials",
+      "poi_node_id": "N87",
+      "points": [
+        [
+          183.01,
+          31.67
+        ],
+        [
+          188.01,
+          31.67
+        ],
+        [
+          188.01,
+          34.67
+        ],
+        [
+          183.01,
+          34.67
+        ]
+      ]
+    },
+    {
+      "id": "O58",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Rare Planet Luxe",
+      "description": "Artisanal handcrafted gifts",
+      "poi_node_id": "N88",
+      "points": [
+        [
+          211.15,
+          33.81
+        ],
+        [
+          216.15,
+          33.81
+        ],
+        [
+          216.15,
+          36.81
+        ],
+        [
+          211.15,
+          36.81
+        ]
+      ]
+    },
+    {
+      "id": "O59",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "ATM",
+      "description": "ATM cluster - Second Floor",
+      "poi_node_id": "N89",
+      "points": [
+        [
+          124.8,
+          20.5
+        ],
+        [
+          128.8,
+          20.5
+        ],
+        [
+          128.8,
+          23.5
+        ],
+        [
+          124.8,
+          23.5
+        ]
+      ]
+    },
+    {
+      "id": "O60",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Restroom - West",
+      "description": "Restrooms - Second Floor West",
+      "poi_node_id": "N90",
+      "points": [
+        [
+          32.76,
+          38.12
+        ],
+        [
+          36.76,
+          38.12
+        ],
+        [
+          36.76,
+          41.12
+        ],
+        [
+          32.76,
+          41.12
+        ]
+      ]
+    },
+    {
+      "id": "O61",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Restroom - East",
+      "description": "Restrooms - Second Floor East",
+      "poi_node_id": "N91",
+      "points": [
+        [
+          239.57,
+          39.36
+        ],
+        [
+          243.57,
+          39.36
+        ],
+        [
+          243.57,
+          42.36
+        ],
+        [
+          239.57,
+          42.36
+        ]
+      ]
+    },
+    {
+      "id": "O62",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Smoking Zone",
+      "description": "Ventilated smoking enclosure",
+      "poi_node_id": "N92",
+      "points": [
+        [
+          245.5,
+          54.2
+        ],
+        [
+          250.5,
+          54.2
+        ],
+        [
+          250.5,
+          57.2
+        ],
+        [
+          245.5,
+          57.2
+        ]
+      ]
+    },
+    {
+      "id": "O63",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Baby Care Room",
+      "description": "Nursing and infant care",
+      "poi_node_id": "N93",
+      "points": [
+        [
+          16.56,
+          40.04
+        ],
+        [
+          21.56,
+          40.04
+        ],
+        [
+          21.56,
+          43.04
+        ],
+        [
+          16.56,
+          43.04
+        ]
+      ]
+    },
+    {
+      "id": "O64",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Charging Station",
+      "description": "Free charging - Second Floor",
+      "poi_node_id": "N94",
+      "points": [
+        [
+          128.0,
+          53.7
+        ],
+        [
+          132.0,
+          53.7
+        ],
+        [
+          132.0,
+          56.7
+        ],
+        [
+          128.0,
+          56.7
+        ]
+      ]
+    },
+    {
+      "id": "O65",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "SMOOR Chocolatier",
+      "description": "Artisanal Belgian chocolates",
+      "poi_node_id": "N95",
+      "points": [
+        [
+          123.8,
+          40.5
+        ],
+        [
+          128.8,
+          40.5
+        ],
+        [
+          128.8,
+          43.5
+        ],
+        [
+          123.8,
+          43.5
+        ]
+      ]
+    },
+    {
+      "id": "O66",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 1",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N96",
+      "points": [
+        [
+          16.92,
+          7.65
+        ],
+        [
+          20.12,
+          7.65
+        ],
+        [
+          20.12,
+          10.85
+        ],
+        [
+          16.92,
+          10.85
+        ]
+      ]
+    },
+    {
+      "id": "O67",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 2",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N97",
+      "points": [
+        [
+          34.72,
+          8.16
+        ],
+        [
+          37.92,
+          8.16
+        ],
+        [
+          37.92,
+          11.36
+        ],
+        [
+          34.72,
+          11.36
+        ]
+      ]
+    },
+    {
+      "id": "O68",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 3",
+      "description": "Domestic departure - bus gate",
+      "poi_node_id": "N98",
+      "points": [
+        [
+          21.41,
+          69.01
+        ],
+        [
+          24.61,
+          69.01
+        ],
+        [
+          24.61,
+          72.21
+        ],
+        [
+          21.41,
+          72.21
+        ]
+      ]
+    },
+    {
+      "id": "O69",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 4",
+      "description": "Domestic departure - bus gate",
+      "poi_node_id": "N99",
+      "points": [
+        [
+          42.73,
+          67.95
+        ],
+        [
+          45.93,
+          67.95
+        ],
+        [
+          45.93,
+          71.15
+        ],
+        [
+          42.73,
+          71.15
+        ]
+      ]
+    },
+    {
+      "id": "O70",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 5",
+      "description": "Domestic departure - bus gate",
+      "poi_node_id": "N100",
+      "points": [
+        [
+          58.04,
+          67.91
+        ],
+        [
+          61.24,
+          67.91
+        ],
+        [
+          61.24,
+          71.11
+        ],
+        [
+          58.04,
+          71.11
+        ]
+      ]
+    },
+    {
+      "id": "O71",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 6",
+      "description": "Domestic departure - bus gate",
+      "poi_node_id": "N101",
+      "points": [
+        [
+          79.26,
+          68.96
+        ],
+        [
+          82.46,
+          68.96
+        ],
+        [
+          82.46,
+          72.16
+        ],
+        [
+          79.26,
+          72.16
+        ]
+      ]
+    },
+    {
+      "id": "O72",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 7",
+      "description": "Domestic departure - bus gate",
+      "poi_node_id": "N102",
+      "points": [
+        [
+          101.95,
+          68.73
+        ],
+        [
+          105.15,
+          68.73
+        ],
+        [
+          105.15,
+          71.93
+        ],
+        [
+          101.95,
+          71.93
+        ]
+      ]
+    },
+    {
+      "id": "O73",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 8",
+      "description": "Domestic departure - bus gate",
+      "poi_node_id": "N103",
+      "points": [
+        [
+          122.84,
+          67.77
+        ],
+        [
+          126.04,
+          67.77
+        ],
+        [
+          126.04,
+          70.97
+        ],
+        [
+          122.84,
+          70.97
+        ]
+      ]
+    },
+    {
+      "id": "O74",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 9",
+      "description": "Domestic departure - bus gate",
+      "poi_node_id": "N104",
+      "points": [
+        [
+          138.19,
+          68.13
+        ],
+        [
+          141.39,
+          68.13
+        ],
+        [
+          141.39,
+          71.33
+        ],
+        [
+          138.19,
+          71.33
+        ]
+      ]
+    },
+    {
+      "id": "O75",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 12",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N105",
+      "points": [
+        [
+          162.56,
+          7.73
+        ],
+        [
+          165.76,
+          7.73
+        ],
+        [
+          165.76,
+          10.93
+        ],
+        [
+          162.56,
+          10.93
+        ]
+      ]
+    },
+    {
+      "id": "O76",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 13",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N106",
+      "points": [
+        [
+          179.88,
+          8.03
+        ],
+        [
+          183.08,
+          8.03
+        ],
+        [
+          183.08,
+          11.23
+        ],
+        [
+          179.88,
+          11.23
+        ]
+      ]
+    },
+    {
+      "id": "O77",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 14",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N107",
+      "points": [
+        [
+          191.48,
+          8.36
+        ],
+        [
+          194.68,
+          8.36
+        ],
+        [
+          194.68,
+          11.56
+        ],
+        [
+          191.48,
+          11.56
+        ]
+      ]
+    },
+    {
+      "id": "O78",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 15",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N108",
+      "points": [
+        [
+          208.4,
+          7.6
+        ],
+        [
+          211.6,
+          7.6
+        ],
+        [
+          211.6,
+          10.8
+        ],
+        [
+          208.4,
+          10.8
+        ]
+      ]
+    },
+    {
+      "id": "O79",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 16",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N109",
+      "points": [
+        [
+          221.1,
+          8.8
+        ],
+        [
+          224.3,
+          8.8
+        ],
+        [
+          224.3,
+          12.0
+        ],
+        [
+          221.1,
+          12.0
+        ]
+      ]
+    },
+    {
+      "id": "O80",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 17",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N110",
+      "points": [
+        [
+          237.15,
+          7.9
+        ],
+        [
+          240.35,
+          7.9
+        ],
+        [
+          240.35,
+          11.1
+        ],
+        [
+          237.15,
+          11.1
+        ]
+      ]
+    },
+    {
+      "id": "O81",
+      "type": "polygon",
+      "floorId": "Second Floor",
+      "name": "Gate 18",
+      "description": "Domestic departure - jet bridge",
+      "poi_node_id": "N111",
+      "points": [
+        [
+          254.52,
+          7.83
+        ],
+        [
+          257.72,
+          7.83
+        ],
+        [
+          257.72,
+          11.03
+        ],
+        [
+          254.52,
+          11.03
+        ]
+      ]
+    },
+    {
+      "id": "O82",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "080 Domestic Lounge",
+      "description": "Premium domestic passenger lounge",
+      "poi_node_id": "N130",
+      "points": [
+        [
+          17.76,
+          50.53
+        ],
+        [
+          24.76,
+          50.53
+        ],
+        [
+          24.76,
+          54.53
+        ],
+        [
+          17.76,
+          54.53
+        ]
+      ]
+    },
+    {
+      "id": "O83",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "080 International Lounge",
+      "description": "International Priority Pass lounge",
+      "poi_node_id": "N131",
+      "points": [
+        [
+          39.8,
+          46.0
+        ],
+        [
+          46.8,
+          46.0
+        ],
+        [
+          46.8,
+          50.0
+        ],
+        [
+          39.8,
+          50.0
+        ]
+      ]
+    },
+    {
+      "id": "O84",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Air India Maharaja Lounge",
+      "description": "Air India business and first class",
+      "poi_node_id": "N132",
+      "points": [
+        [
+          98.78,
+          50.11
+        ],
+        [
+          105.78,
+          50.11
+        ],
+        [
+          105.78,
+          54.11
+        ],
+        [
+          98.78,
+          54.11
+        ]
+      ]
+    },
+    {
+      "id": "O85",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Wolfgang Puck Kitchen & Bar",
+      "description": "Celebrity chef restaurant and bar",
+      "poi_node_id": "N133",
+      "points": [
+        [
+          175.8,
+          46.5
+        ],
+        [
+          180.8,
+          46.5
+        ],
+        [
+          180.8,
+          49.5
+        ],
+        [
+          175.8,
+          49.5
+        ]
+      ]
+    },
+    {
+      "id": "O86",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "P.F. Chang's",
+      "description": "Asian-inspired cuisine and bar",
+      "poi_node_id": "N134",
+      "points": [
+        [
+          219.2,
+          46.5
+        ],
+        [
+          224.2,
+          46.5
+        ],
+        [
+          224.2,
+          49.5
+        ],
+        [
+          219.2,
+          49.5
+        ]
+      ]
+    },
+    {
+      "id": "O87",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Duty Free - Liquor & Tobacco",
+      "description": "Tax-free spirits, wines and tobacco",
+      "poi_node_id": "N135",
+      "points": [
+        [
+          121.8,
+          40.0
+        ],
+        [
+          128.8,
+          40.0
+        ],
+        [
+          128.8,
+          44.0
+        ],
+        [
+          121.8,
+          44.0
+        ]
+      ]
+    },
+    {
+      "id": "O88",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Duty Free - Beauty & Cosmetics",
+      "description": "Tax-free perfumes and skincare",
+      "poi_node_id": "N136",
+      "points": [
+        [
+          159.06,
+          41.14
+        ],
+        [
+          166.06,
+          41.14
+        ],
+        [
+          166.06,
+          45.14
+        ],
+        [
+          159.06,
+          45.14
+        ]
+      ]
+    },
+    {
+      "id": "O89",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Duty Free - Electronics & Gifts",
+      "description": "Tax-free electronics and chocolates",
+      "poi_node_id": "N137",
+      "points": [
+        [
+          156.11,
+          53.92
+        ],
+        [
+          163.11,
+          53.92
+        ],
+        [
+          163.11,
+          57.92
+        ],
+        [
+          156.11,
+          57.92
+        ]
+      ]
+    },
+    {
+      "id": "O90",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Relay",
+      "description": "Books and travel essentials - F3",
+      "poi_node_id": "N138",
+      "points": [
+        [
+          245.5,
+          40.2
+        ],
+        [
+          250.5,
+          40.2
+        ],
+        [
+          250.5,
+          43.2
+        ],
+        [
+          245.5,
+          43.2
+        ]
+      ]
+    },
+    {
+      "id": "O91",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "ATM",
+      "description": "ATM cluster - Third Floor",
+      "poi_node_id": "N139",
+      "points": [
+        [
+          74.86,
+          31.13
+        ],
+        [
+          78.86,
+          31.13
+        ],
+        [
+          78.86,
+          34.13
+        ],
+        [
+          74.86,
+          34.13
+        ]
+      ]
+    },
+    {
+      "id": "O92",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Restroom - West",
+      "description": "Restrooms - Third Floor West",
+      "poi_node_id": "N140",
+      "points": [
+        [
+          22.6,
+          35.36
+        ],
+        [
+          26.6,
+          35.36
+        ],
+        [
+          26.6,
+          38.36
+        ],
+        [
+          22.6,
+          38.36
+        ]
+      ]
+    },
+    {
+      "id": "O93",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Restroom - Central",
+      "description": "Restrooms - Third Floor Central",
+      "poi_node_id": "N141",
+      "points": [
+        [
+          178.71,
+          35.2
+        ],
+        [
+          182.71,
+          35.2
+        ],
+        [
+          182.71,
+          38.2
+        ],
+        [
+          178.71,
+          38.2
+        ]
+      ]
+    },
+    {
+      "id": "O94",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Restroom - East",
+      "description": "Restrooms - Third Floor East",
+      "poi_node_id": "N142",
+      "points": [
+        [
+          313.4,
+          35.36
+        ],
+        [
+          317.4,
+          35.36
+        ],
+        [
+          317.4,
+          38.36
+        ],
+        [
+          313.4,
+          38.36
+        ]
+      ]
+    },
+    {
+      "id": "O95",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Charging Station",
+      "description": "Free charging - Third Floor",
+      "poi_node_id": "N143",
+      "points": [
+        [
+          198.0,
+          56.7
+        ],
+        [
+          202.0,
+          56.7
+        ],
+        [
+          202.0,
+          59.7
+        ],
+        [
+          198.0,
+          59.7
+        ]
+      ]
+    },
+    {
+      "id": "O96",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Smoking Zone",
+      "description": "Smoking enclosure - East concourse",
+      "poi_node_id": "N144",
+      "points": [
+        [
+          337.5,
+          32.8
+        ],
+        [
+          342.5,
+          32.8
+        ],
+        [
+          342.5,
+          35.8
+        ],
+        [
+          337.5,
+          35.8
+        ]
+      ]
+    },
+    {
+      "id": "O97",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Prayer Room",
+      "description": "Multi-faith prayer room - East",
+      "poi_node_id": "N145",
+      "points": [
+        [
+          337.5,
+          57.2
+        ],
+        [
+          342.5,
+          57.2
+        ],
+        [
+          342.5,
+          60.2
+        ],
+        [
+          337.5,
+          60.2
+        ]
+      ]
+    },
+    {
+      "id": "O98",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 19",
+      "description": "International departure - bus gate",
+      "poi_node_id": "N146",
+      "points": [
+        [
+          16.0,
+          67.84
+        ],
+        [
+          19.2,
+          67.84
+        ],
+        [
+          19.2,
+          71.04
+        ],
+        [
+          16.0,
+          71.04
+        ]
+      ]
+    },
+    {
+      "id": "O99",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 20",
+      "description": "International departure - bus gate",
+      "poi_node_id": "N147",
+      "points": [
+        [
+          42.65,
+          69.1
+        ],
+        [
+          45.85,
+          69.1
+        ],
+        [
+          45.85,
+          72.3
+        ],
+        [
+          42.65,
+          72.3
+        ]
+      ]
+    },
+    {
+      "id": "O100",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 21",
+      "description": "International departure - bus gate",
+      "poi_node_id": "N148",
+      "points": [
+        [
+          70.48,
+          68.27
+        ],
+        [
+          73.68,
+          68.27
+        ],
+        [
+          73.68,
+          71.47
+        ],
+        [
+          70.48,
+          71.47
+        ]
+      ]
+    },
+    {
+      "id": "O101",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 22",
+      "description": "International departure - bus gate",
+      "poi_node_id": "N149",
+      "points": [
+        [
+          90.91,
+          67.68
+        ],
+        [
+          94.11,
+          67.68
+        ],
+        [
+          94.11,
+          70.88
+        ],
+        [
+          90.91,
+          70.88
+        ]
+      ]
+    },
+    {
+      "id": "O102",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 23",
+      "description": "International departure - bus gate",
+      "poi_node_id": "N150",
+      "points": [
+        [
+          117.04,
+          68.85
+        ],
+        [
+          120.24,
+          68.85
+        ],
+        [
+          120.24,
+          72.05
+        ],
+        [
+          117.04,
+          72.05
+        ]
+      ]
+    },
+    {
+      "id": "O103",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 24",
+      "description": "International departure - bus gate",
+      "poi_node_id": "N151",
+      "points": [
+        [
+          145.19,
+          68.55
+        ],
+        [
+          148.39,
+          68.55
+        ],
+        [
+          148.39,
+          71.75
+        ],
+        [
+          145.19,
+          71.75
+        ]
+      ]
+    },
+    {
+      "id": "O104",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 25",
+      "description": "International departure - bus gate",
+      "poi_node_id": "N152",
+      "points": [
+        [
+          170.95,
+          67.55
+        ],
+        [
+          174.15,
+          67.55
+        ],
+        [
+          174.15,
+          70.75
+        ],
+        [
+          170.95,
+          70.75
+        ]
+      ]
+    },
+    {
+      "id": "O105",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 28",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N153",
+      "points": [
+        [
+          99.65,
+          5.9
+        ],
+        [
+          102.85,
+          5.9
+        ],
+        [
+          102.85,
+          9.1
+        ],
+        [
+          99.65,
+          9.1
+        ]
+      ]
+    },
+    {
+      "id": "O106",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 29",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N154",
+      "points": [
+        [
+          114.96,
+          6.0
+        ],
+        [
+          118.16,
+          6.0
+        ],
+        [
+          118.16,
+          9.2
+        ],
+        [
+          114.96,
+          9.2
+        ]
+      ]
+    },
+    {
+      "id": "O107",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 30",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N155",
+      "points": [
+        [
+          135.2,
+          5.72
+        ],
+        [
+          138.4,
+          5.72
+        ],
+        [
+          138.4,
+          8.92
+        ],
+        [
+          135.2,
+          8.92
+        ]
+      ]
+    },
+    {
+      "id": "O108",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 31",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N156",
+      "points": [
+        [
+          154.55,
+          6.61
+        ],
+        [
+          157.75,
+          6.61
+        ],
+        [
+          157.75,
+          9.81
+        ],
+        [
+          154.55,
+          9.81
+        ]
+      ]
+    },
+    {
+      "id": "O109",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 32",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N157",
+      "points": [
+        [
+          170.68,
+          5.61
+        ],
+        [
+          173.88,
+          5.61
+        ],
+        [
+          173.88,
+          8.81
+        ],
+        [
+          170.68,
+          8.81
+        ]
+      ]
+    },
+    {
+      "id": "O110",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 33",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N158",
+      "points": [
+        [
+          186.42,
+          6.42
+        ],
+        [
+          189.62,
+          6.42
+        ],
+        [
+          189.62,
+          9.62
+        ],
+        [
+          186.42,
+          9.62
+        ]
+      ]
+    },
+    {
+      "id": "O111",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 34",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N159",
+      "points": [
+        [
+          206.12,
+          5.61
+        ],
+        [
+          209.32,
+          5.61
+        ],
+        [
+          209.32,
+          8.81
+        ],
+        [
+          206.12,
+          8.81
+        ]
+      ]
+    },
+    {
+      "id": "O112",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 35",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N160",
+      "points": [
+        [
+          222.33,
+          6.52
+        ],
+        [
+          225.53,
+          6.52
+        ],
+        [
+          225.53,
+          9.72
+        ],
+        [
+          222.33,
+          9.72
+        ]
+      ]
+    },
+    {
+      "id": "O113",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 36",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N161",
+      "points": [
+        [
+          241.85,
+          5.65
+        ],
+        [
+          245.05,
+          5.65
+        ],
+        [
+          245.05,
+          8.85
+        ],
+        [
+          241.85,
+          8.85
+        ]
+      ]
+    },
+    {
+      "id": "O114",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 37",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N162",
+      "points": [
+        [
+          258.29,
+          6.56
+        ],
+        [
+          261.49,
+          6.56
+        ],
+        [
+          261.49,
+          9.76
+        ],
+        [
+          258.29,
+          9.76
+        ]
+      ]
+    },
+    {
+      "id": "O115",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 38",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N163",
+      "points": [
+        [
+          277.72,
+          5.68
+        ],
+        [
+          280.92,
+          5.68
+        ],
+        [
+          280.92,
+          8.88
+        ],
+        [
+          277.72,
+          8.88
+        ]
+      ]
+    },
+    {
+      "id": "O116",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 39",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N164",
+      "points": [
+        [
+          294.15,
+          6.73
+        ],
+        [
+          297.35,
+          6.73
+        ],
+        [
+          297.35,
+          9.93
+        ],
+        [
+          294.15,
+          9.93
+        ]
+      ]
+    },
+    {
+      "id": "O117",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 40",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N165",
+      "points": [
+        [
+          313.25,
+          5.85
+        ],
+        [
+          316.45,
+          5.85
+        ],
+        [
+          316.45,
+          9.05
+        ],
+        [
+          313.25,
+          9.05
+        ]
+      ]
+    },
+    {
+      "id": "O118",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 41",
+      "description": "International - jet bridge, A380 capable",
+      "poi_node_id": "N166",
+      "points": [
+        [
+          330.18,
+          6.69
+        ],
+        [
+          333.38,
+          6.69
+        ],
+        [
+          333.38,
+          9.89
+        ],
+        [
+          330.18,
+          9.89
+        ]
+      ]
+    },
+    {
+      "id": "O119",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 42",
+      "description": "International - jet bridge, A380 capable",
+      "poi_node_id": "N167",
+      "points": [
+        [
+          349.36,
+          5.8
+        ],
+        [
+          352.56,
+          5.8
+        ],
+        [
+          352.56,
+          9.0
+        ],
+        [
+          349.36,
+          9.0
+        ]
+      ]
+    },
+    {
+      "id": "O120",
+      "type": "polygon",
+      "floorId": "Third Floor",
+      "name": "Gate 43",
+      "description": "International departure - jet bridge",
+      "poi_node_id": "N168",
+      "points": [
+        [
+          358.4,
+          5.6
+        ],
+        [
+          361.6,
+          5.6
+        ],
+        [
+          361.6,
+          8.8
+        ],
+        [
+          358.4,
+          8.8
+        ]
+      ]
     }
   ],
   "objects_by_name": {
-    "coffee tea & spices": {
+    "080 domestic lounge": {
+      "node_id": "N130",
+      "name": "080 Domestic Lounge",
+      "category": "lounge",
+      "floorId": "Third Floor"
+    },
+    "080 international lounge": {
+      "node_id": "N131",
+      "name": "080 International Lounge",
+      "category": "lounge",
+      "floorId": "Third Floor"
+    },
+    "air india maharaja lounge": {
+      "node_id": "N132",
+      "name": "Air India Maharaja Lounge",
+      "category": "lounge",
+      "floorId": "Third Floor"
+    },
+    "art installation - central hall": {
+      "node_id": "N60",
+      "name": "Art Installation - Central Hall",
+      "category": "lounge",
+      "floorId": "First Floor"
+    },
+    "atm": {
+      "node_id": "N139",
+      "name": "ATM",
+      "category": "atm",
+      "floorId": "Third Floor"
+    },
+    "baby care room": {
+      "node_id": "N93",
+      "name": "Baby Care Room",
+      "category": "lounge",
+      "floorId": "Second Floor"
+    },
+    "baggage carousel zone 1-3": {
       "node_id": "N1",
-      "name": "Coffee Tea & Spices",
-      "category": "food",
-      "floorId": "Ground Floor"
-    },
-    "sunglass hut": {
-      "node_id": "N2",
-      "name": "Sunglass Hut",
-      "category": "retail",
-      "floorId": "Ground Floor"
-    },
-    "krispy kreme": {
-      "node_id": "N3",
-      "name": "Krispy Kreme",
-      "category": "food",
-      "floorId": "Ground Floor"
-    },
-    "international security": {
-      "node_id": "N4",
-      "name": "International Security",
-      "category": "security",
-      "floorId": "Ground Floor"
-    },
-    "mithas": {
-      "node_id": "N5",
-      "name": "Mithas",
-      "category": "food",
-      "floorId": "Ground Floor"
-    },
-    "forest essential": {
-      "node_id": "N6",
-      "name": "Forest Essential",
-      "category": "retail",
-      "floorId": "Ground Floor"
-    },
-    "bar 380": {
-      "node_id": "N7",
-      "name": "BAR 380",
-      "category": "bar",
-      "floorId": "Ground Floor"
-    },
-    "escalator": {
-      "node_id": "N25",
-      "name": "Escalator",
-      "category": "staircase",
-      "floorId": "Ground Floor"
-    },
-    "elevator": {
-      "node_id": "N33",
-      "name": "Elevator",
-      "category": "elevator",
-      "floorId": "Ground Floor"
-    },
-    "vip lounge": {
-      "node_id": "N36",
-      "name": "VIP Lounge",
-      "category": "lounge",
-      "floorId": "First Floor"
-    },
-    "duty free": {
-      "node_id": "N37",
-      "name": "Duty Free",
-      "category": "shopping",
-      "floorId": "First Floor"
-    },
-    "airline office": {
-      "node_id": "N38",
-      "name": "Airline Office",
+      "name": "Baggage Carousel Zone 1-3",
       "category": "business",
-      "floorId": "First Floor"
-    },
-    "terminal cinema": {
-      "node_id": "N39",
-      "name": "Terminal Cinema",
-      "category": "entertainment",
-      "floorId": "Second Floor"
-    },
-    "sky lounge": {
-      "node_id": "N40",
-      "name": "Sky Lounge",
-      "category": "lounge",
-      "floorId": "Second Floor"
-    },
-    "gate 12": {
-      "node_id": "N8",
-      "name": "Gate 12",
-      "category": "gate",
       "floorId": "Ground Floor"
     },
-    "gate 40": {
-      "node_id": "N9",
-      "name": "Gate 40",
-      "category": "gate",
+    "baggage carousel zone 4-6": {
+      "node_id": "N2",
+      "name": "Baggage Carousel Zone 4-6",
+      "category": "business",
+      "floorId": "Ground Floor"
+    },
+    "baggage carousel zone 7-9": {
+      "node_id": "N3",
+      "name": "Baggage Carousel Zone 7-9",
+      "category": "business",
+      "floorId": "Ground Floor"
+    },
+    "bombay brasserie": {
+      "node_id": "N81",
+      "name": "Bombay Brasserie",
+      "category": "restaurant",
+      "floorId": "Second Floor"
+    },
+    "bon voyage by cococart": {
+      "node_id": "N12",
+      "name": "Bon Voyage by CocoCart",
+      "category": "restaurant",
+      "floorId": "Ground Floor"
+    },
+    "car rental counter": {
+      "node_id": "N24",
+      "name": "Car Rental Counter",
+      "category": "business",
       "floorId": "Ground Floor"
     },
     "care by blr": {
-      "node_id": "N11",
+      "node_id": "N45",
       "name": "Care by BLR",
-      "category": "info",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "chaayos": {
+      "node_id": "N46",
+      "name": "Chaayos",
+      "category": "restaurant",
+      "floorId": "First Floor"
+    },
+    "charging station": {
+      "node_id": "N143",
+      "name": "Charging Station",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "check-in zone a": {
+      "node_id": "N42",
+      "name": "Check-in Zone A",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "check-in zone b": {
+      "node_id": "N43",
+      "name": "Check-in Zone B",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "check-in zone c": {
+      "node_id": "N44",
+      "name": "Check-in Zone C",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "cothas coffee": {
+      "node_id": "N48",
+      "name": "Cothas Coffee",
+      "category": "restaurant",
+      "floorId": "First Floor"
+    },
+    "croma airport express": {
+      "node_id": "N86",
+      "name": "Croma Airport Express",
+      "category": "shopping",
+      "floorId": "Second Floor"
+    },
+    "currency exchange": {
+      "node_id": "N54",
+      "name": "Currency Exchange",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "customs & immigration": {
+      "node_id": "N4",
+      "name": "Customs & Immigration",
+      "category": "business",
       "floorId": "Ground Floor"
     },
-    "seating": {
-      "node_id": "N16",
-      "name": "Seating",
-      "category": "family",
+    "duty free - beauty & cosmetics": {
+      "node_id": "N136",
+      "name": "Duty Free - Beauty & Cosmetics",
+      "category": "shopping",
+      "floorId": "Third Floor"
+    },
+    "duty free - electronics & gifts": {
+      "node_id": "N137",
+      "name": "Duty Free - Electronics & Gifts",
+      "category": "shopping",
+      "floorId": "Third Floor"
+    },
+    "duty free - liquor & tobacco": {
+      "node_id": "N135",
+      "name": "Duty Free - Liquor & Tobacco",
+      "category": "shopping",
+      "floorId": "Third Floor"
+    },
+    "exit - east car park": {
+      "node_id": "N23",
+      "name": "Exit - East Car Park",
+      "category": "entrance",
       "floorId": "Ground Floor"
     },
-    "emergency exit": {
-      "node_id": "N18",
-      "name": "Emergency Exit",
-      "category": "medical",
+    "exit - taxi & pickup": {
+      "node_id": "N21",
+      "name": "Exit - Taxi & Pickup",
+      "category": "entrance",
       "floorId": "Ground Floor"
+    },
+    "exit - west car park": {
+      "node_id": "N22",
+      "name": "Exit - West Car Park",
+      "category": "entrance",
+      "floorId": "Ground Floor"
+    },
+    "fabindia": {
+      "node_id": "N83",
+      "name": "FabIndia",
+      "category": "shopping",
+      "floorId": "Second Floor"
+    },
+    "fabindia - the quad": {
+      "node_id": "N9",
+      "name": "FabIndia - The Quad",
+      "category": "shopping",
+      "floorId": "Ground Floor"
+    },
+    "forest essentials": {
+      "node_id": "N84",
+      "name": "Forest Essentials",
+      "category": "shopping",
+      "floorId": "Second Floor"
+    },
+    "gate 1": {
+      "node_id": "N96",
+      "name": "Gate 1",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 12": {
+      "node_id": "N105",
+      "name": "Gate 12",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 13": {
+      "node_id": "N106",
+      "name": "Gate 13",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 14": {
+      "node_id": "N107",
+      "name": "Gate 14",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 15": {
+      "node_id": "N108",
+      "name": "Gate 15",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 16": {
+      "node_id": "N109",
+      "name": "Gate 16",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 17": {
+      "node_id": "N110",
+      "name": "Gate 17",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 18": {
+      "node_id": "N111",
+      "name": "Gate 18",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 19": {
+      "node_id": "N146",
+      "name": "Gate 19",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 2": {
+      "node_id": "N97",
+      "name": "Gate 2",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 20": {
+      "node_id": "N147",
+      "name": "Gate 20",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 21": {
+      "node_id": "N148",
+      "name": "Gate 21",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 22": {
+      "node_id": "N149",
+      "name": "Gate 22",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 23": {
+      "node_id": "N150",
+      "name": "Gate 23",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 24": {
+      "node_id": "N151",
+      "name": "Gate 24",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 25": {
+      "node_id": "N152",
+      "name": "Gate 25",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 28": {
+      "node_id": "N153",
+      "name": "Gate 28",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 29": {
+      "node_id": "N154",
+      "name": "Gate 29",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 3": {
+      "node_id": "N98",
+      "name": "Gate 3",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 30": {
+      "node_id": "N155",
+      "name": "Gate 30",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 31": {
+      "node_id": "N156",
+      "name": "Gate 31",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 32": {
+      "node_id": "N157",
+      "name": "Gate 32",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 33": {
+      "node_id": "N158",
+      "name": "Gate 33",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 34": {
+      "node_id": "N159",
+      "name": "Gate 34",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 35": {
+      "node_id": "N160",
+      "name": "Gate 35",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 36": {
+      "node_id": "N161",
+      "name": "Gate 36",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 37": {
+      "node_id": "N162",
+      "name": "Gate 37",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 38": {
+      "node_id": "N163",
+      "name": "Gate 38",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 39": {
+      "node_id": "N164",
+      "name": "Gate 39",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 4": {
+      "node_id": "N99",
+      "name": "Gate 4",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 40": {
+      "node_id": "N165",
+      "name": "Gate 40",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 41": {
+      "node_id": "N166",
+      "name": "Gate 41",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 42": {
+      "node_id": "N167",
+      "name": "Gate 42",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 43": {
+      "node_id": "N168",
+      "name": "Gate 43",
+      "category": "business",
+      "floorId": "Third Floor"
+    },
+    "gate 5": {
+      "node_id": "N100",
+      "name": "Gate 5",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 6": {
+      "node_id": "N101",
+      "name": "Gate 6",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 7": {
+      "node_id": "N102",
+      "name": "Gate 7",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 8": {
+      "node_id": "N103",
+      "name": "Gate 8",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gate 9": {
+      "node_id": "N104",
+      "name": "Gate 9",
+      "category": "business",
+      "floorId": "Second Floor"
+    },
+    "gkb opticals - the quad": {
+      "node_id": "N11",
+      "name": "GKB Opticals - The Quad",
+      "category": "shopping",
+      "floorId": "Ground Floor"
+    },
+    "hidesign": {
+      "node_id": "N85",
+      "name": "Hidesign",
+      "category": "shopping",
+      "floorId": "Second Floor"
+    },
+    "hidesign - the quad": {
+      "node_id": "N8",
+      "name": "Hidesign - The Quad",
+      "category": "shopping",
+      "floorId": "Ground Floor"
+    },
+    "jamie oliver's pizza": {
+      "node_id": "N82",
+      "name": "Jamie Oliver's Pizza",
+      "category": "restaurant",
+      "floorId": "Second Floor"
+    },
+    "krispy kreme": {
+      "node_id": "N49",
+      "name": "Krispy Kreme",
+      "category": "restaurant",
+      "floorId": "First Floor"
+    },
+    "medical centre": {
+      "node_id": "N17",
+      "name": "Medical Centre",
+      "category": "business",
+      "floorId": "Ground Floor"
+    },
+    "multi-faith prayer room": {
+      "node_id": "N57",
+      "name": "Multi-Faith Prayer Room",
+      "category": "lounge",
+      "floorId": "First Floor"
+    },
+    "p.f. chang's": {
+      "node_id": "N134",
+      "name": "P.F. Chang's",
+      "category": "restaurant",
+      "floorId": "Third Floor"
+    },
+    "pharmacy": {
+      "node_id": "N55",
+      "name": "Pharmacy",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "prayer room": {
+      "node_id": "N145",
+      "name": "Prayer Room",
+      "category": "lounge",
+      "floorId": "Third Floor"
+    },
+    "rare planet luxe": {
+      "node_id": "N88",
+      "name": "Rare Planet Luxe",
+      "category": "shopping",
+      "floorId": "Second Floor"
+    },
+    "relay": {
+      "node_id": "N138",
+      "name": "Relay",
+      "category": "shopping",
+      "floorId": "Third Floor"
+    },
+    "restroom - central": {
+      "node_id": "N141",
+      "name": "Restroom - Central",
+      "category": "restroom",
+      "floorId": "Third Floor"
+    },
+    "restroom - east": {
+      "node_id": "N142",
+      "name": "Restroom - East",
+      "category": "restroom",
+      "floorId": "Third Floor"
+    },
+    "restroom - west": {
+      "node_id": "N140",
+      "name": "Restroom - West",
+      "category": "restroom",
+      "floorId": "Third Floor"
+    },
+    "security checkpoint - central": {
+      "node_id": "N51",
+      "name": "Security Checkpoint - Central",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "security checkpoint - east": {
+      "node_id": "N52",
+      "name": "Security Checkpoint - East",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "security checkpoint - west": {
+      "node_id": "N50",
+      "name": "Security Checkpoint - West",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "sim card kiosk": {
+      "node_id": "N53",
+      "name": "SIM Card Kiosk",
+      "category": "business",
+      "floorId": "First Floor"
+    },
+    "smoking zone": {
+      "node_id": "N144",
+      "name": "Smoking Zone",
+      "category": "smoking",
+      "floorId": "Third Floor"
+    },
+    "smoor - the quad": {
+      "node_id": "N10",
+      "name": "SMOOR - The Quad",
+      "category": "restaurant",
+      "floorId": "Ground Floor"
+    },
+    "smoor chocolatier": {
+      "node_id": "N95",
+      "name": "SMOOR Chocolatier",
+      "category": "restaurant",
+      "floorId": "Second Floor"
+    },
+    "starbucks": {
+      "node_id": "N79",
+      "name": "Starbucks",
+      "category": "restaurant",
+      "floorId": "Second Floor"
+    },
+    "swarovski - the quad": {
+      "node_id": "N7",
+      "name": "Swarovski - The Quad",
+      "category": "shopping",
+      "floorId": "Ground Floor"
+    },
+    "the coffee bean & tea leaf": {
+      "node_id": "N47",
+      "name": "The Coffee Bean & Tea Leaf",
+      "category": "restaurant",
+      "floorId": "First Floor"
+    },
+    "the irish house": {
+      "node_id": "N80",
+      "name": "The Irish House",
+      "category": "restaurant",
+      "floorId": "Second Floor"
+    },
+    "the mithai box": {
+      "node_id": "N6",
+      "name": "The Mithai Box",
+      "category": "restaurant",
+      "floorId": "Ground Floor"
+    },
+    "toilet - central": {
+      "node_id": "N141",
+      "name": "Restroom - Central",
+      "category": "restroom",
+      "floorId": "Third Floor"
+    },
+    "toilet - east": {
+      "node_id": "N20",
+      "name": "Restroom - East",
+      "category": "restroom",
+      "floorId": "Ground Floor"
+    },
+    "toilet - west": {
+      "node_id": "N19",
+      "name": "Restroom - West",
+      "category": "restroom",
+      "floorId": "Ground Floor"
+    },
+    "washroom - central": {
+      "node_id": "N141",
+      "name": "Restroom - Central",
+      "category": "restroom",
+      "floorId": "Third Floor"
+    },
+    "washroom - east": {
+      "node_id": "N20",
+      "name": "Restroom - East",
+      "category": "restroom",
+      "floorId": "Ground Floor"
+    },
+    "washroom - west": {
+      "node_id": "N19",
+      "name": "Restroom - West",
+      "category": "restroom",
+      "floorId": "Ground Floor"
+    },
+    "wolfgang puck kitchen & bar": {
+      "node_id": "N133",
+      "name": "Wolfgang Puck Kitchen & Bar",
+      "category": "restaurant",
+      "floorId": "Third Floor"
     }
   },
   "objects_by_category": {
-    "food": [
-      "N1",
-      "N3",
-      "N5"
-    ],
-    "retail": [
-      "N2",
-      "N6"
-    ],
-    "security": [
-      "N4"
-    ],
-    "bar": [
-      "N7"
-    ],
-    "staircase": [
-      "N19",
-      "N21",
-      "N23",
-      "N25"
-    ],
-    "elevator": [
-      "N27",
-      "N30",
-      "N33"
-    ],
-    "lounge": [
-      "N36",
-      "N40"
-    ],
-    "shopping": [
-      "N37"
+    "atm": [
+      "N18",
+      "N89",
+      "N139"
     ],
     "business": [
-      "N38"
-    ],
-    "entertainment": [
-      "N39"
-    ],
-    "gate": [
-      "N8",
-      "N9"
-    ],
-    "info": [
-      "N10",
-      "N11"
-    ],
-    "family": [
-      "N12",
-      "N13",
+      "N1",
+      "N2",
+      "N3",
+      "N4",
       "N14",
       "N15",
-      "N16"
-    ],
-    "medical": [
+      "N16",
       "N17",
-      "N18"
+      "N24",
+      "N42",
+      "N43",
+      "N44",
+      "N45",
+      "N50",
+      "N51",
+      "N52",
+      "N53",
+      "N54",
+      "N55",
+      "N61",
+      "N94",
+      "N96",
+      "N97",
+      "N98",
+      "N99",
+      "N100",
+      "N101",
+      "N102",
+      "N103",
+      "N104",
+      "N105",
+      "N106",
+      "N107",
+      "N108",
+      "N109",
+      "N110",
+      "N111",
+      "N143",
+      "N146",
+      "N147",
+      "N148",
+      "N149",
+      "N150",
+      "N151",
+      "N152",
+      "N153",
+      "N154",
+      "N155",
+      "N156",
+      "N157",
+      "N158",
+      "N159",
+      "N160",
+      "N161",
+      "N162",
+      "N163",
+      "N164",
+      "N165",
+      "N166",
+      "N167",
+      "N168"
+    ],
+    "concourse": [
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N40",
+      "N41",
+      "N69",
+      "N70",
+      "N71",
+      "N72",
+      "N73",
+      "N74",
+      "N75",
+      "N76",
+      "N77",
+      "N78",
+      "N119",
+      "N120",
+      "N121",
+      "N122",
+      "N123",
+      "N124",
+      "N125",
+      "N126",
+      "N127",
+      "N128",
+      "N129",
+      "N176",
+      "N177",
+      "N178",
+      "N179",
+      "N180",
+      "N181",
+      "N182",
+      "N183",
+      "N184",
+      "N185",
+      "N186",
+      "N187",
+      "N188",
+      "N189",
+      "N190"
+    ],
+    "elevator": [
+      "N25",
+      "N26",
+      "N62",
+      "N63",
+      "N112",
+      "N113",
+      "N169",
+      "N170"
+    ],
+    "entrance": [
+      "N21",
+      "N22",
+      "N23"
+    ],
+    "lounge": [
+      "N56",
+      "N57",
+      "N60",
+      "N93",
+      "N130",
+      "N131",
+      "N132",
+      "N145"
+    ],
+    "restaurant": [
+      "N5",
+      "N6",
+      "N10",
+      "N12",
+      "N46",
+      "N47",
+      "N48",
+      "N49",
+      "N79",
+      "N80",
+      "N81",
+      "N82",
+      "N95",
+      "N133",
+      "N134"
+    ],
+    "restroom": [
+      "N19",
+      "N20",
+      "N58",
+      "N59",
+      "N90",
+      "N91",
+      "N140",
+      "N141",
+      "N142"
+    ],
+    "shopping": [
+      "N7",
+      "N8",
+      "N9",
+      "N11",
+      "N13",
+      "N83",
+      "N84",
+      "N85",
+      "N86",
+      "N87",
+      "N88",
+      "N135",
+      "N136",
+      "N137",
+      "N138"
+    ],
+    "smoking": [
+      "N92",
+      "N144"
+    ],
+    "staircase": [
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N64",
+      "N65",
+      "N66",
+      "N67",
+      "N68",
+      "N114",
+      "N115",
+      "N116",
+      "N117",
+      "N118",
+      "N171",
+      "N172",
+      "N173",
+      "N174",
+      "N175"
     ]
   }
 }

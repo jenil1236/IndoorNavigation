@@ -5,14 +5,14 @@ import { useEditorStore } from "@/components/editor/useEditorStore";
 import PreviewSidebar from "./PreviewSidebar";
 import Link from "next/link";
 
-// Leaflet requires window — load client-side only
-const LeafletPreviewMap = dynamic(() => import("./LeafletPreviewMap"), {
+// MapLibre requires window — load client-side only
+const MapLibrePreviewMap = dynamic(() => import("./MapLibrePreviewMap"), {
   ssr: false,
   loading: () => (
     <div className="flex-1 flex items-center justify-center bg-[#f0ece3]">
       <div className="flex flex-col items-center gap-3 text-gray-400">
         <div className="w-8 h-8 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin" />
-        <p className="text-xs font-medium">Loading map…</p>
+        <p className="text-xs font-medium">Initializing 3D Engine…</p>
       </div>
     </div>
   ),
@@ -21,14 +21,19 @@ const LeafletPreviewMap = dynamic(() => import("./LeafletPreviewMap"), {
 export default function IndoorPreview() {
   const { loadSeed } = useEditorStore();
   const [pathNodeIds, setPathNodeIds] = useState<string[]>([]);
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => { loadSeed(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { 
+    loadSeed(); 
+    setMounted(true);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!mounted) return null;
 
   return (
     <div className="flex flex-col h-screen w-screen bg-[#f0ece3] text-gray-800 overflow-hidden">
       {/* Top bar */}
-      <header className="{h-12 shrink-0 flex items-center justify-between px-4
-        bg-white border-b border-gray-200 shadow-sm z-10}">
+      <header className="h-12 shrink-0 flex items-center justify-between px-4 bg-white border-b border-gray-200 shadow-sm z-10">
         <div className="flex items-center gap-3">
           <div className="w-7 h-7 rounded-full bg-[#2563EB] flex items-center justify-center shrink-0">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
@@ -42,9 +47,7 @@ export default function IndoorPreview() {
         </div>
         <Link
           href="/"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
-            bg-gray-100 border border-gray-200 text-gray-600
-            hover:bg-gray-200 hover:text-gray-800 transition-all"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 border border-gray-200 text-gray-600 hover:bg-gray-200 hover:text-gray-800 transition-all"
         >
           Back to Editor
         </Link>
@@ -54,7 +57,7 @@ export default function IndoorPreview() {
         <PreviewSidebar onPathChange={setPathNodeIds} />
 
         <div className="relative flex-1">
-          <LeafletPreviewMap pathNodeIds={pathNodeIds} />
+          <MapLibrePreviewMap pathNodeIds={pathNodeIds} />
 
           {/* Legend */}
           <div className="absolute bottom-4 right-4 z-[1000] flex flex-col gap-2 pointer-events-none">
@@ -84,7 +87,8 @@ export default function IndoorPreview() {
             </div>
             <div className="bg-white border border-gray-200 rounded-xl px-3 py-2 shadow-md text-[10px] text-gray-400 leading-5">
               <p>Scroll — zoom</p>
-              <p>Click + drag — pan</p>
+              <p>Left Click — pan</p>
+              <p>Right Click — rotate 3D</p>
             </div>
           </div>
         </div>
