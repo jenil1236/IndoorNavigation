@@ -27,8 +27,8 @@ export default function IndoorPreview() {
   return (
     <div className="flex flex-col h-screen w-screen bg-[#f0ece3] text-gray-800 overflow-hidden">
       {/* Top bar */}
-      <header className="h-12 shrink-0 flex items-center justify-between px-4
-        bg-white border-b border-gray-200 shadow-sm z-10">
+      <header className="{h-12 shrink-0 flex items-center justify-between px-4
+        bg-white border-b border-gray-200 shadow-sm z-10}">
         <div className="flex items-center gap-3">
           <div className="w-7 h-7 rounded-full bg-[#2563EB] flex items-center justify-center shrink-0">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
