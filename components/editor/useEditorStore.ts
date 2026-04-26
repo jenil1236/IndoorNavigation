@@ -44,6 +44,14 @@ interface EditorStore {
   navNodes: NavNode[];
   navEdges: NavEdge[];
   mapRotation: number;
+  
+  // simulation state
+  isNavigating: boolean;
+  navigationPath: string[];
+  currentUserPosition: [number, number, number] | null;
+  currentUserBearing: number;
+  currentUserFloorId: string | null;
+  navigationStepIndex: number;
 
   // floor actions
   addFloor: (label: string, level: number) => void;
@@ -85,6 +93,12 @@ interface EditorStore {
   loadSeed: () => void;
   exportJSON: () => string;
   setMapRotation: (deg: number) => void;
+  
+  // navigation simulation
+  startNavigation: (path: string[]) => void;
+  stopNavigation: () => void;
+  updateUserPosition: (pos: [number, number, number], bearing: number, floorId: string) => void;
+  setNavigationStepIndex: (index: number) => void;
 }
 
 export const useEditorStore = create<EditorStore>((set, get) => ({
@@ -96,6 +110,13 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   navEdges: [],
   hasLoadedSeed: false,
   mapRotation: 0,
+  
+  isNavigating: false,
+  navigationPath: [],
+  currentUserPosition: null,
+  currentUserBearing: 0,
+  currentUserFloorId: null,
+  navigationStepIndex: 0,
 
   // ── Floor management ──────────────────────────────────────────────────────
   addFloor: (label, level) => set((s) => {
@@ -432,4 +453,32 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     }),
 
   setMapRotation: (deg) => set({ mapRotation: deg }),
+
+  startNavigation: (path) => set({ 
+    isNavigating: true, 
+    navigationPath: path,
+    currentUserPosition: null, // will be set by simulation loop
+    currentUserBearing: 0,
+    currentUserFloorId: null,
+    navigationStepIndex: 0
+  }),
+  stopNavigation: () => set({ 
+    isNavigating: false, 
+    navigationPath: [],
+    currentUserPosition: null,
+    currentUserBearing: 0,
+    currentUserFloorId: null,
+    navigationStepIndex: 0
+  }),
+  updateUserPosition: (pos, bearing, floorId) => set((s) => {
+    // Find which node we are closest to in the path to update step index
+    // Simplified: simulation loop will pass the index if we update the action
+    return {
+      currentUserPosition: pos,
+      currentUserBearing: bearing,
+      currentUserFloorId: floorId,
+      activeFloorId: floorId !== s.activeFloorId ? floorId : s.activeFloorId
+    };
+  }),
+  setNavigationStepIndex: (index: number) => set({ navigationStepIndex: index }),
 }));

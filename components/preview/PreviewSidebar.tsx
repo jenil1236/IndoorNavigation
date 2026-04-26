@@ -17,7 +17,11 @@ export default function PreviewSidebar({
 }: {
   onPathChange: (nodeIds: string[]) => void;
 }) {
-  const { navNodes, navEdges, floors } = useEditorStore();
+  const { 
+    navNodes, navEdges, floors,
+    isNavigating, navigationStepIndex, navigationPath,
+    startNavigation, stopNavigation
+  } = useEditorStore();
 
   const [fromQuery, setFromQuery] = useState("");
   const [toQuery,   setToQuery]   = useState("");
@@ -61,6 +65,36 @@ export default function PreviewSidebar({
     setNearbyMarkerIds(result.nearbyMarkerIds);
     setSteps(generateDirections(result.nodeIds, navNodes, navEdges, floors));
   };
+
+  const handleStartNav = () => {
+    if (pathNodeIds.length > 0) {
+      startNavigation(pathNodeIds);
+    }
+  };
+
+  const activeStepIndex = useMemo(() => {
+    if (!isNavigating || steps.length === 0) return -1;
+    const currentNodeId = navigationPath[navigationStepIndex];
+    
+    // The navigationStepIndex is the index of the segment start node
+    // Steps usually start with "Start at...", then "Head North...", etc.
+    // Segment i (from path[i] to path[i+1]) corresponds to steps[i+1] (the move instruction)
+    
+    let foundIndex = -1;
+    for (let i = 0; i < steps.length; i++) {
+      if (steps[i].nodeId === currentNodeId) {
+        foundIndex = i;
+        break;
+      }
+    }
+    
+    // If we are moving between nodes, we want to highlight the next step (the move to the next node)
+    if (foundIndex !== -1 && foundIndex < steps.length - 1) {
+      return foundIndex + 1;
+    }
+    
+    return foundIndex;
+  }, [isNavigating, steps, navigationPath, navigationStepIndex]);
 
   const selectFrom = (id: string, name: string) => {
     setFromId(id); setFromQuery(name); setFromOpen(false);
@@ -162,11 +196,35 @@ export default function PreviewSidebar({
 
         <button
           onClick={handleFind}
-          disabled={!fromId || !toId}
+          disabled={!fromId || !toId || isNavigating}
           className="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#1a73e8] text-white hover:bg-[#1557b0] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm active:scale-[0.98]"
         >
           Get Directions
         </button>
+
+        {steps.length > 0 && (
+          <button
+            onClick={isNavigating ? stopNavigation : handleStartNav}
+            className={`w-full mt-2 py-2.5 rounded-xl text-sm font-semibold border transition-all shadow-sm active:scale-[0.98] flex items-center justify-center gap-2
+              ${isNavigating 
+                ? "bg-white text-red-600 border-red-200 hover:bg-red-50" 
+                : "bg-white text-[#1a73e8] border-[#1a73e8] hover:bg-blue-50"}`}
+          >
+            {isNavigating ? (
+              <>
+                <div className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                Stop Simulation
+              </>
+            ) : (
+              <>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M12 2L4.5 20.29L5.21 21L12 18L18.79 21L19.5 20.29L12 2Z" />
+                </svg>
+                Start Live Navigation
+              </>
+            )}
+          </button>
+        )}
 
         {error && (
           <div className="mt-2 flex items-center gap-2 px-3 py-2 bg-red-50 border border-red-100 rounded-lg">
@@ -217,9 +275,11 @@ export default function PreviewSidebar({
               const accent = STEP_ACCENT[step.verb] ?? "#5f6368";
               const isFirst = i === 0;
               const isLast  = i === steps.length - 1;
+              const isActive = i === activeStepIndex;
+              
               return (
                 <div key={i} className={`flex items-start gap-3 px-4 py-3 hover:bg-gray-50 transition-colors
-                  ${isFirst || isLast ? "bg-gray-50/60" : ""}`}>
+                  ${isActive ? "bg-blue-50 border-l-4 border-blue-500" : (isFirst || isLast ? "bg-gray-50/60" : "")}`}>
                   {/* Step icon */}
                   <div className="flex flex-col items-center shrink-0 mt-0.5">
                     <div className="w-7 h-7 rounded-full flex items-center justify-center text-sm"

@@ -14,7 +14,11 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
   
-  const { objects, navNodes, navEdges, activeFloorId, floors } = useEditorStore();
+  const { 
+    objects, navNodes, navEdges, activeFloorId, floors,
+    isNavigating, navigationPath, currentUserPosition, currentUserBearing, currentUserFloorId,
+    updateUserPosition, stopNavigation, setNavigationStepIndex
+  } = useEditorStore();
   const [isLoaded, setIsLoaded] = useState(false);
 
   // ── Initialize Map ────────────────────────────────────────────────────────
@@ -128,6 +132,36 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
         }
       });
       
+      // 6. Vertical Connectors (Elevators/Stairs)
+      map.addLayer({
+        id: "vertical-connector-extrusion",
+        type: "fill-extrusion",
+        source: "indoor-objects",
+        filter: ["in", ["get", "type"], ["literal", ["elevator", "staircase"]]],
+        paint: {
+          "fill-extrusion-color": [
+            "case",
+            ["==", ["get", "type"], "elevator"], "#64748b", // Slate 500 (Metallic)
+            "#94a3b8" // Slate 400
+          ],
+          "fill-extrusion-height": 4.5, // Slightly taller than rooms for visibility
+          "fill-extrusion-base": 0,
+          "fill-extrusion-opacity": 1
+        }
+      });
+
+      // Connector Top Details (Roof line)
+      map.addLayer({
+        id: "vertical-connector-outline",
+        type: "line",
+        source: "indoor-objects",
+        filter: ["in", ["get", "type"], ["literal", ["elevator", "staircase"]]],
+        paint: {
+          "line-color": "#475569",
+          "line-width": 1
+        }
+      });
+      
       // Path glow
       map.addLayer({
         id: "path-glow",
@@ -143,8 +177,137 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
     });
 
     mapRef.current = map;
-    return () => map.remove();
+    return () => {
+      if (mapRef.current) mapRef.current.remove();
+    };
   }, []);
+
+  // ── Simulation Logic ──────────────────────────────────────────────────────
+  useEffect(() => {
+    if (!isNavigating || navigationPath.length < 2) return;
+
+    const pathNodes = navigationPath.map(id => navNodes.find(n => n.id === id)).filter(Boolean) as any[];
+    if (pathNodes.length < 2) {
+      stopNavigation();
+      return;
+    }
+
+    let startTime = performance.now();
+    let animationFrameId: number;
+
+    const animate = (time: number) => {
+      const elapsedSeconds = (time - startTime) / 1000;
+      const speed = 5.0; // units per second
+      let distanceCovered = elapsedSeconds * speed;
+
+      let currentPos: [number, number, number] = pathNodes[0].position;
+      let currentBearing = 0;
+      let currentFloorId = pathNodes[0].floorId;
+      let finished = false;
+
+      let accumulatedDistance = 0;
+      for (let i = 0; i < pathNodes.length - 1; i++) {
+        const p1 = pathNodes[i].position;
+        const p2 = pathNodes[i+1].position;
+        const floorId1 = pathNodes[i].floorId;
+        const floorId2 = pathNodes[i+1].floorId;
+
+        // distance between nodes
+        const dx = p2[0] - p1[0];
+        const dz = p2[2] - p1[2];
+        const segmentDist = Math.sqrt(dx * dx + dz * dz);
+
+        if (floorId1 !== floorId2) {
+          // Floor transition - "teleport" or wait? 
+          // For simulation, we just jump to next node's floor after a small delay
+          if (distanceCovered <= accumulatedDistance + 1) { // 1 second "wait" for elevator/stairs
+             currentPos = p1;
+             currentFloorId = floorId1;
+             currentBearing = currentBearing; // keep last bearing
+             break;
+          }
+          distanceCovered -= 1; // subtract the "wait" time
+        }
+
+        if (distanceCovered <= accumulatedDistance + segmentDist) {
+          const t = (distanceCovered - accumulatedDistance) / (segmentDist || 1);
+          currentPos = [
+            p1[0] + dx * t,
+            0,
+            p1[2] + dz * t
+          ];
+          currentBearing = (Math.atan2(dx, -dz) * 180) / Math.PI;
+          currentFloorId = floorId1;
+          setNavigationStepIndex(i);
+          break;
+        }
+
+        accumulatedDistance += segmentDist;
+        if (i === pathNodes.length - 2) {
+          currentPos = p2;
+          currentFloorId = floorId2;
+          setNavigationStepIndex(i + 1);
+          finished = true;
+        }
+      }
+
+      updateUserPosition(currentPos, currentBearing, currentFloorId);
+
+      if (finished) {
+        setTimeout(() => stopNavigation(), 1000);
+      } else {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [isNavigating, navigationPath, navNodes, updateUserPosition, stopNavigation]);
+
+  // ── User Marker ──────────────────────────────────────────────────────────
+  const userMarkerRef = useRef<maplibregl.Marker | null>(null);
+  useEffect(() => {
+    if (!isLoaded || !mapRef.current) return;
+    const map = mapRef.current;
+
+    if (isNavigating && currentUserPosition && currentUserFloorId === activeFloorId) {
+      if (!userMarkerRef.current) {
+        const el = document.createElement("div");
+        el.className = "user-arrow-marker";
+        el.style.zIndex = "100";
+        el.innerHTML = `
+          <div style="width: 40px; height: 40px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));">
+            <svg viewBox="0 0 24 24" fill="none" style="width: 100%; height: 100%; transform: rotate(${currentUserBearing}deg);">
+              <circle cx="12" cy="12" r="10" fill="white" stroke="#2563EB" stroke-width="2"/>
+              <path d="M12 6L7 16L12 14L17 16L12 6Z" fill="#2563EB" stroke="#2563EB" stroke-width="1" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        `;
+        userMarkerRef.current = new maplibregl.Marker({ element: el })
+          .setLngLat(toLngLat(currentUserPosition[0], currentUserPosition[2]))
+          .addTo(map);
+      } else {
+        userMarkerRef.current.setLngLat(toLngLat(currentUserPosition[0], currentUserPosition[2]));
+        const svg = userMarkerRef.current.getElement().querySelector("svg");
+        if (svg) svg.style.transform = `rotate(${currentUserBearing}deg)`;
+      }
+      
+      // Camera Follow
+      map.easeTo({
+        center: toLngLat(currentUserPosition[0], currentUserPosition[2]),
+        bearing: currentUserBearing,
+        pitch: 60,
+        duration: 100,
+        easing: (t) => t
+      });
+
+    } else {
+      if (userMarkerRef.current) {
+        userMarkerRef.current.remove();
+        userMarkerRef.current = null;
+      }
+    }
+  }, [isLoaded, isNavigating, currentUserPosition, currentUserBearing, currentUserFloorId, activeFloorId]);
 
   // ── Sync Data to Sources ──────────────────────────────────────────────────
   useEffect(() => {
@@ -179,6 +342,26 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
             geometry: {
               type: "LineString",
               coordinates: (obj.points ?? []).map(([x, z]) => toLngLat(x, z))
+            }
+          };
+        }
+        if (obj.type === "elevator" || obj.type === "staircase") {
+          const pos = obj.position_absolute || [0, 0, 0];
+          const size = obj.type === "elevator" ? 1.5 : 2.5; // half-size in units
+          const coords = [
+            [pos[0] - size, pos[2] - size],
+            [pos[0] + size, pos[2] - size],
+            [pos[0] + size, pos[2] + size],
+            [pos[0] - size, pos[2] + size],
+            [pos[0] - size, pos[2] - size]
+          ].map(([x, z]) => toLngLat(x, z));
+          
+          return {
+            type: "Feature",
+            properties: { id: obj.id, type: obj.type, name: obj.name },
+            geometry: {
+              type: "Polygon",
+              coordinates: [coords]
             }
           };
         }
@@ -236,9 +419,41 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
 
     navNodes.filter(n => n.floorId === activeFloorId).forEach(node => {
       const el = document.createElement("div");
-      if (node.role === "poi") {
+      const onPath = pathNodeIds.includes(node.id);
+      
+      if (node.role === "connector") {
+        // 3D Connector Arrow
+        const nodeIdx = pathNodeIds.indexOf(node.id);
+        if (nodeIdx !== -1) {
+          const nextNode = pathNodeIds[nodeIdx + 1] ? navNodes.find(n => n.id === pathNodeIds[nodeIdx + 1]) : null;
+          const goingToDiffFloor = nextNode && nextNode.floorId !== node.floorId;
+
+          if (goingToDiffFloor) {
+            const targetFloorId = nextNode!.floorId;
+            const targetLevel = floors.find(f => f.id === targetFloorId)?.level ?? 0;
+            const currentLevel = floors.find(f => f.id === node.floorId)?.level ?? 0;
+            const up = targetLevel > currentLevel;
+            
+            const color = up ? '#10B981' : '#F59E0B';
+            const label = up ? 'UP' : 'DOWN';
+            
+            el.innerHTML = `
+              <div class="connector-3d-arrow" style="width: 36px; height: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: white; border-radius: 50%; border: 3px solid ${color}; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  ${up ? '<path d="M12 19V5M5 12l7-7 7 7"/>' : '<path d="M12 5v14M5 12l7 7 7-7"/>'}
+                </svg>
+                <span style="font-size: 8px; font-weight: 800; color: ${color}; margin-top: -2px;">${label}</span>
+              </div>
+            `;
+          }
+        }
+        if (!el.innerHTML) {
+          // Standard connector dot if not on path or last node
+          el.className = "w-3 h-3 rounded-full border-2 border-white shadow-sm";
+          el.style.backgroundColor = "#EF4444";
+        }
+      } else if (node.role === "poi") {
         const assetPath = getMarkerAsset(node.category);
-        const onPath = pathNodeIds.includes(node.id);
         el.className = "cursor-pointer";
         el.innerHTML = `
           <div style="display:flex;flex-direction:column;align-items:center;">
@@ -248,8 +463,16 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
             <div style="width:2px;height:6px;background:${onPath ? '#3B82F6' : '#9ca3af'};"></div>
           </div>
         `;
+        
+        // ... popup logic ...
+      } else {
+        if (!onPath) return; // Only show junction markers if they are on path
+        el.className = "w-3 h-3 rounded-full border-2 border-white shadow-sm";
+        el.style.backgroundColor = "#EF4444";
+      }
 
-        // Tooltip logic
+      // Re-add popup logic for POIs (it was clipped in the replacement)
+      if (node.role === "poi") {
         const popup = new maplibregl.Popup({
           closeButton: false,
           closeOnClick: false,
@@ -265,21 +488,31 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
             </div>
           </div>
         `);
-
         el.addEventListener("mouseenter", () => popup.setLngLat(toLngLat(node.position[0], node.position[2])).addTo(map));
         el.addEventListener("mouseleave", () => popup.remove());
-
-      } else {
-        const onPath = pathNodeIds.includes(node.id);
-        if (!onPath) return; // Only show junction markers if they are on path
-        el.className = "w-3 h-3 rounded-full border-2 border-white shadow-sm";
-        el.style.backgroundColor = "#EF4444";
       }
 
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat(toLngLat(node.position[0], node.position[2]))
         .addTo(map);
       
+      markersRef.current.push(marker);
+    });
+
+    // 5. Object Markers (Elevators/Stairs)
+    objects.filter(o => o.floorId === activeFloorId && (o.type === "elevator" || o.type === "staircase")).forEach(obj => {
+      const pos = obj.position_absolute || [0, 0, 0];
+      const el = document.createElement("div");
+      const assetPath = obj.type === "elevator" ? "/markers/elevator.png" : "/markers/staircase.png";
+      el.className = "cursor-default pointer-events-none";
+      el.innerHTML = `
+        <div style="width:24px;height:24px;background:rgba(255,255,255,0.9);border-radius:6px;border:1.5px solid #475569;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,0.2);">
+          <img src="${assetPath}" style="width:16px;height:16px;object-fit:contain;" />
+        </div>
+      `;
+      const marker = new maplibregl.Marker({ element: el })
+        .setLngLat(toLngLat(pos[0], pos[2]))
+        .addTo(map);
       markersRef.current.push(marker);
     });
 
@@ -320,6 +553,17 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
         }
         .custom-preview-popup .maplibregl-popup-tip {
           display: none;
+        }
+        .connector-3d-arrow {
+          filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+          animation: bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+        .user-arrow-marker {
+          z-index: 100;
         }
       `}</style>
       

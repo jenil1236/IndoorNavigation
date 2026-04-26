@@ -146,10 +146,10 @@ const VERB_ICON: Record<DirectionVerb, string> = {
 export { VERB_ICON };
 
 function bearing(from: [number, number, number], to: [number, number, number]): number {
-  // angle in degrees, 0 = +Z, 90 = +X (clockwise when viewed from above)
+  // angle in degrees, 0 = North (-Z), 90 = East (+X)
   const dx = to[0] - from[0];
   const dz = to[2] - from[2];
-  return (Math.atan2(dx, dz) * 180) / Math.PI;
+  return (Math.atan2(dx, -dz) * 180) / Math.PI;
 }
 
 function angleDiff(a: number, b: number): number {
