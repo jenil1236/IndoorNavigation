@@ -1,0 +1,74 @@
+{
+  "offers": [
+    {
+      "id": "offer_001",
+      "nodeId": "N79",
+      "nodeName": "Starbucks",
+      "nodeCategory": "restaurant",
+      "floorId": "Second Floor",
+      "title": "Buy 1 Get 1 Free",
+      "description": "Get a free beverage of equal or lesser value with any purchase.",
+      "discount": "50%",
+      "valid_from": "2026-05-01",
+      "valid_till": "2026-05-31",
+      "priority": "high",
+      "terms": ["Valid on beverages only", "Cannot be combined with other offers"]
+    },
+    {
+      "id": "offer_002",
+      "nodeId": "N80",
+      "nodeName": "The Irish House",
+      "nodeCategory": "restaurant",
+      "floorId": "Second Floor",
+      "title": "Happy Hour Cocktails",
+      "description": "All cocktails at half price between 3 PM and 6 PM.",
+      "discount": "50%",
+      "valid_from": "2026-05-01",
+      "valid_till": "2026-06-30",
+      "priority": "medium",
+      "terms": ["Valid 3 PM – 6 PM only", "Dine-in only"]
+    },
+    {
+      "id": "offer_003",
+      "nodeId": "N83",
+      "nodeName": "FabIndia",
+      "nodeCategory": "shopping",
+      "floorId": "Second Floor",
+      "title": "Flat 20% Off on Ethnic Wear",
+      "description": "Enjoy 20% off on all ethnic wear collections.",
+      "discount": "20%",
+      "valid_from": "2026-05-10",
+      "valid_till": "2026-05-25",
+      "priority": "medium",
+      "terms": ["Applicable on MRP", "Excludes sale items"]
+    },
+    {
+      "id": "offer_004",
+      "nodeId": "N85",
+      "nodeName": "Hidesign",
+      "nodeCategory": "shopping",
+      "floorId": "Second Floor",
+      "title": "Complimentary Wallet",
+      "description": "Get a free leather wallet on purchases above ₹5000.",
+      "discount": "Gift",
+      "valid_from": "2026-05-01",
+      "valid_till": "2026-05-31",
+      "priority": "high",
+      "terms": ["While stocks last", "One per customer"]
+    },
+    {
+      "id": "offer_005",
+      "nodeId": "N5",
+      "nodeName": "Chaayos",
+      "nodeCategory": "restaurant",
+      "floorId": "Ground Floor",
+      "title": "Morning Chai Combo",
+      "description": "Chai + snack combo at ₹99 before 10 AM.",
+      "discount": "₹99 Combo",
+      "valid_from": "2026-05-01",
+      "valid_till": "2026-07-31",
+      "priority": "low",
+      "terms": ["Valid before 10 AM only", "Limited to selected snacks"]
+    }
+  ]
+}

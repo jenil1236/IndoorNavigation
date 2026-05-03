@@ -1,5 +1,6 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { useEditorStore } from "@/components/editor/useEditorStore";
 import { dijkstra, generateDirections, VERB_ICON, DirectionStep } from "@/lib/dijkstra";
 
@@ -23,6 +24,7 @@ export default function PreviewSidebar({
     startNavigation, stopNavigation
   } = useEditorStore();
 
+  const searchParams = useSearchParams();
   const [fromQuery, setFromQuery] = useState("");
   const [toQuery,   setToQuery]   = useState("");
   const [fromId,    setFromId]    = useState<string | null>(null);
@@ -49,21 +51,25 @@ export default function PreviewSidebar({
     [namedNodes, toQuery]
   );
 
-  const handleFind = () => {
+  const runSearch = (searchFromId: string, searchToId: string) => {
     setError(null);
     setSteps([]);
     setSummary(null);
     setPathNodeIds([]);
     setNearbyMarkerIds([]);
     onPathChange([]);
-    if (!fromId || !toId) { setError("Select both From and To locations."); return; }
-    const result = dijkstra(navNodes, navEdges, fromId, toId);
+    const result = dijkstra(navNodes, navEdges, searchFromId, searchToId);
     if (!result) { setError("No path found between these two points."); return; }
     onPathChange(result.nodeIds);
     setSummary({ time: result.totalTime, dist: result.totalDistance });
     setPathNodeIds(result.nodeIds);
     setNearbyMarkerIds(result.nearbyMarkerIds);
     setSteps(generateDirections(result.nodeIds, navNodes, navEdges, floors));
+  };
+
+  const handleFind = () => {
+    if (!fromId || !toId) { setError("Select both From and To locations."); return; }
+    runSearch(fromId, toId);
   };
 
   const handleStartNav = () => {
@@ -96,6 +102,38 @@ export default function PreviewSidebar({
     return foundIndex;
   }, [isNavigating, steps, navigationPath, navigationStepIndex]);
 
+  useEffect(() => {
+    const paramFrom = searchParams.get("from")?.trim() || "";
+    const paramTo = searchParams.get("to")?.trim() || "";
+    if (!paramFrom && !paramTo) return;
+
+    const normalize = (value: string) => value.toLowerCase();
+    const matchNode = (value: string) => {
+      const normalized = normalize(value);
+      return navNodes.find((node) =>
+        node.id.toLowerCase() === normalized ||
+        node.name?.toLowerCase() === normalized ||
+        node.name?.toLowerCase().includes(normalized)
+      );
+    };
+
+    const fromNode = paramFrom ? matchNode(paramFrom) : null;
+    const toNode = paramTo ? matchNode(paramTo) : null;
+
+    if (fromNode) {
+      setFromId(fromNode.id);
+      setFromQuery(fromNode.name || fromNode.id);
+    }
+    if (toNode) {
+      setToId(toNode.id);
+      setToQuery(toNode.name || toNode.id);
+    }
+
+    if (fromNode && toNode) {
+      runSearch(fromNode.id, toNode.id);
+    }
+  }, [navNodes, searchParams]);
+
   const selectFrom = (id: string, name: string) => {
     setFromId(id); setFromQuery(name); setFromOpen(false);
   };
@@ -113,9 +151,10 @@ export default function PreviewSidebar({
   };
 
   return (
-    <aside className="w-72 shrink-0 flex flex-col bg-white border-r border-gray-200 overflow-hidden shadow-sm">
-      {/* Header — Google Maps style */}
-      <div className="px-4 pt-4 pb-3 border-b border-gray-100">
+    <>
+      <aside className="hidden md:flex w-72 shrink-0 flex-col bg-white border-r border-gray-200 overflow-hidden shadow-sm">
+        {/* Header — Google Maps style */}
+        <div className="px-4 pt-4 pb-3 border-b border-gray-100">
         <div className="flex items-center gap-2 mb-3">
           <div className="w-7 h-7 rounded-full bg-[#4285f4] flex items-center justify-center shrink-0">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
@@ -343,5 +382,58 @@ export default function PreviewSidebar({
         )}
       </div>
     </aside>
+
+      <div className="md:hidden fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white shadow-xl">
+        <div className="flex items-center justify-between gap-3 px-3 py-2">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-gray-900 truncate">Directions</p>
+            <p className="text-xs text-gray-500">Swipe left to see more steps</p>
+          </div>
+          {summary && (
+            <div className="flex items-center gap-2 text-right">
+              <div>
+                <p className="text-xs text-gray-500">Time</p>
+                <p className="text-sm font-semibold text-gray-900">{formatTime(summary.time)}</p>
+              </div>
+              <div>
+                <p className="text-xs text-gray-500">Dist</p>
+                <p className="text-sm font-semibold text-gray-900">{formatDist(summary.dist)}</p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {steps.length > 0 ? (
+          <div className="overflow-x-auto px-3 pb-3">
+            <div className="flex gap-3">
+              {steps.map((step, i) => {
+                const accent = STEP_ACCENT[step.verb] ?? "#5f6368";
+                return (
+                  <div key={i} className="inline-flex min-w-[18rem] max-w-[18rem] flex-col gap-2 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full text-white" style={{ background: accent }}>
+                        {VERB_ICON[step.verb]}
+                      </span>
+                      <p className="text-sm font-semibold text-gray-900 truncate">{step.text}</p>
+                    </div>
+                    {(step.distance_meters != null || step.time != null) && (
+                      <p className="text-[11px] text-gray-500">
+                        {step.distance_meters != null && formatDist(step.distance_meters)}
+                        {step.distance_meters != null && step.time != null && " · "}
+                        {step.time != null && formatTime(step.time)}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="px-3 pb-3 text-center text-xs text-gray-500">
+            Search a route first, then view directions here.
+          </div>
+        )}
+      </div>
+    </>
   );
 }

@@ -620,7 +620,7 @@ export default function MapLibrePreviewMap({ pathNodeIds }: { pathNodeIds: strin
       </button>
 
       {/* 3D controls reminder */}
-      <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
+      <div className="hidden md:flex absolute top-4 right-4 z-10 flex-col gap-2">
         <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-lg px-3 py-2 shadow-sm text-[10px] text-gray-500 font-medium">
           <p>🖱️ Right-click + drag to rotate 3D</p>
           <p>🖱️ Left-click + drag to pan</p>
